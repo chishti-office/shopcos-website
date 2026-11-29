@@ -8,10 +8,10 @@
   'use strict';
 
   var PLANS = {
-    starter:      { id:'starter',      name:'Starter',      tag:'🌱', usd:90,  pkr:25000  },
+    yearly: { id:'yearly', name:'Yearly', tag:'📅', usd:36, pkr:10000, lic:'1-year license' }, starter:      { id:'starter',      name:'Starter',      tag:'🌱', usd:90,  pkr:25000  },
     business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000  },
     professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000  },
-    enterprise:   { id:'enterprise',   name:'Enterprise',   tag:'🏢', usd:545, pkr:150000 }
+    distribution:   { id:'distribution',   name:'Distribution',   tag:'🏢', usd:545, pkr:150000 }
   };
 
   var KEY = 'shopcos_cart';
@@ -59,7 +59,7 @@
     if (!PLANS[planId]) return false;
     var p = PLANS[planId];
     localStorage.setItem(KEY, JSON.stringify({
-      planId: p.id, name: p.name, tag: p.tag, usd: p.usd, pkr: p.pkr,
+      planId: p.id, name: p.name, tag: p.tag, usd: p.usd, pkr: p.pkr, lic: p.lic || 'Lifetime license',
       addedAt: new Date().toISOString()
     }));
     render();
@@ -184,7 +184,7 @@
     body.innerHTML =
       '<div class="sc-d-item">' +
         '<div class="pname">' + c.tag + ' ' + c.name + ' Plan</div>' +
-        '<div class="plic">Lifetime license · Single shop · One-time payment</div>' +
+        '<div class="plic">' + (c.lic || 'Lifetime license') + ' · Single shop · One-time payment</div>' +
         '<div class="sc-d-price">' + pr.big + '</div>' +
         '<div class="sc-d-pkr">' + pr.sub + '</div>' +
       '</div>' +
