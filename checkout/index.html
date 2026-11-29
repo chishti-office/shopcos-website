@@ -178,7 +178,7 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 data-i18n="co_h1">Secure <span class="grad">Checkout</span></h1>
-    <p data-i18n="co_sub">One payment. Yours forever. No subscriptions.</p>
+    <p data-i18n="co_sub">One payment. No subscriptions.</p>
   </div>
 
   <div class="steps" id="stepsBar">
@@ -208,7 +208,7 @@ a{color:inherit;text-decoration:none}
           <span class="tag" id="planTag">💼</span>
           <div class="info">
             <h3><span id="planName">Business</span> <span data-i18n="co_plan_word">Plan</span></h3>
-            <p data-i18n="co_plan_meta">Lifetime license · Single shop · One-time payment</p>
+            <p id="planMeta" data-i18n="co_plan_meta">Lifetime license · Single shop · One-time payment</p>
           </div>
           <div class="order-price">
             <div class="usd">$<span id="planUsd">145</span> <span style="font-size:1rem">USD</span></div>
@@ -475,7 +475,7 @@ a{color:inherit;text-decoration:none}
     starter: '#',
     business: '#',
     professional: '#',
-    enterprise: '#'
+    distribution: '#', yearly: '#'
   };
 
   // hina: replace with your real USDT (TRC20) wallet address
@@ -587,7 +587,7 @@ a{color:inherit;text-decoration:none}
     var bigHtml = pr ? pr.big : ('$' + fmt(cart.usd) + ' <span style="font-size:1rem">USD</span>');
     var subHtml = pr ? pr.sub : ('Rs ' + fmt(cart.pkr) + ' PKR');
     el('planTag').textContent = cart.tag;
-    el('planName').textContent = cart.name;
+    el('planName').textContent = cart.name; var pm = el('planMeta'); if (pm) pm.textContent = (cart.lic || 'Lifetime license') + ' · Single shop · One-time payment';
     el('planUsd').parentElement.innerHTML = bigHtml;
     el('planPkr').parentElement.innerHTML = subHtml;
     var tot = (window.ShopcosCart && ShopcosCart.totalInCur) ? ShopcosCart.totalInCur(cart) : ('$' + fmt(cart.usd) + '<small>Rs ' + fmt(cart.pkr) + ' PKR</small>');
@@ -733,7 +733,7 @@ a{color:inherit;text-decoration:none}
       if (window.ShopcosCart) ShopcosCart.clear();
       // confirmation
       el('orderIdShow').textContent = oid;
-      el('donePlan').textContent = cart.tag + ' ' + cart.name + ' — Lifetime';
+      el('donePlan').textContent = cart.tag + ' ' + cart.name + ' — ' + (cart.lic || 'Lifetime');
       el('doneAmount').textContent = '$' + fmt(cart.usd) + ' USD (Rs ' + fmt(cart.pkr) + ' PKR)';
       el('doneMethod').textContent = {card:'💳 Card',crypto:'🪙 Crypto (USDT)',bank:'🏦 Bank Transfer',easypaisa:'📱 Easypaisa',jazzcash:'📱 JazzCash'}[paymentMethod] || paymentMethod;
       gotoStep('done');
