@@ -190,7 +190,7 @@
       '</div>' +
       '<p class="sc-d-note">💡 License plans are one per shop.<br>Adding a different plan replaces this one.</p>';
     foot.innerHTML =
-      '<div class="sc-d-total"><span class="t">Total (one-time)</span>' +
+      '<div class="sc-d-total"><span class="t">Total</span>' +
       '<span class="v">' + totalInCur(c) + '</span></div>' +
       '<a class="sc-btn sc-btn-gold" href="/checkout/">Proceed to Checkout →</a>' +
       '<button class="sc-btn sc-btn-ghost" id="scClearCart">Remove from cart</button>';
