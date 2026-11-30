@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checkout — shopcos soft</title>
+<meta property="og:image" content="https://shopcos.shop/img/shopcos-pos-billing.jpg">
+<meta property="og:url" content="https://shopcos.shop/checkout/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Get shopcos soft POS billing software — 7-day free trial, one-time plans from $90.">
+<meta property="og:title" content="Checkout — shopcos soft">
+<meta name="description" content="Checkout — shopcos soft POS billing software with a 7-day free trial. One-time plans from $90; Easypaisa, JazzCash, bank transfer and crypto accepted.">
+<link rel="canonical" href="https://shopcos.shop/checkout/">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../img/shopcos-logo-transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +185,7 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 data-i18n="co_h1">Secure <span class="grad">Checkout</span></h1>
-    <p data-i18n="co_sub">One payment. No subscriptions.</p>
+    <p data-i18n="co_sub">One payment. Yours forever. No subscriptions.</p>
   </div>
 
   <div class="steps" id="stepsBar">
@@ -208,7 +215,7 @@ a{color:inherit;text-decoration:none}
           <span class="tag" id="planTag">💼</span>
           <div class="info">
             <h3><span id="planName">Business</span> <span data-i18n="co_plan_word">Plan</span></h3>
-            <p id="planMeta" data-i18n="co_plan_meta">Lifetime license · Single shop · One-time payment</p>
+            <p data-i18n="co_plan_meta">Lifetime license · Single shop · One-time payment</p>
           </div>
           <div class="order-price">
             <div class="usd">$<span id="planUsd">145</span> <span style="font-size:1rem">USD</span></div>
@@ -292,6 +299,25 @@ a{color:inherit;text-decoration:none}
       <div class="card">
         <h2 data-i18n="co_pay_h">3️⃣ Payment</h2>
         <p class="sub"><span data-i18n="co_pay_lead">Choose how you'd like to pay</span> <strong>$<span id="payUsd">145</span> USD</strong> <span style="color:var(--muted-2)">(Rs <span id="payPkr">40,000</span> PKR)</span>.</p>
+
+        <!-- Category lock (2026-11-21): the buyer picks ONE shop category with
+             the plan. It is saved on the order and copied onto the license at
+             activation; the software unlocks only that category. -->
+        <div style="border:1.5px solid var(--gold);background:rgba(245,183,63,.07);border-radius:12px;padding:16px;margin:18px 0">
+          <div class="field" style="margin:0">
+            <label for="coCategory" style="font-size:1rem;color:var(--text)">🏪 Your shop category <span style="color:#ff7a7a">*</span></label>
+            <p style="font-size:.88rem;color:var(--gold-lt);margin:2px 0 10px">⚠ Choose carefully — you can select your shop category only ONCE. It cannot be changed later. Only the selected category will unlock in your software; all others will stay locked.</p>
+            <select id="coCategory">
+              <option value="">— Select your shop category —</option>
+              <option value="kiryana">🏪 Kiryana / General Store</option>
+              <option value="medical">💊 Medical Store</option>
+              <option value="garments">👕 Garments Shop</option>
+              <option value="mobile">📱 Mobile Shop</option>
+              <option value="restaurant">🍽️ Restaurant</option>
+              <option value="wholesale">🏬 Wholesale / Supermarket</option>
+            </select>
+          </div>
+        </div>
 
         <div class="pay-tabs">
           <div class="pay-tab active" data-pay="card"><span class="ic">💳</span><strong data-i18n="co_tab_card">Card</strong><small>Visa · Mastercard</small></div>
@@ -438,6 +464,7 @@ a{color:inherit;text-decoration:none}
         </div>
         <div style="text-align:center;margin-bottom:8px"><span class="status-badge pending" id="orderStatusShow" data-i18n="co_pending">⏳ Pending verification</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_plan">Plan</span><span class="v" id="donePlan">—</span></div>
+        <div class="kv"><span class="k">Shop category</span><span class="v" id="doneCategory">—</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_amount">Amount</span><span class="v" id="doneAmount">—</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_method">Payment method</span><span class="v" id="doneMethod">—</span></div>
         <div class="note" style="margin-top:18px" data-i18n="co_done_note">📩 You'll receive your <strong>license key by email</strong> once the payment is verified. You can also track the status anytime in your <a href="../dashboard/" style="color:var(--gold-lt);font-weight:600">dashboard</a>.</div>
@@ -472,10 +499,11 @@ a{color:inherit;text-decoration:none}
   // hina: create one Stripe Payment Link per plan in the Stripe Dashboard,
   // then paste the URLs here. Leave '#' until connected.
   var STRIPE_LINKS = {
+    yearly: '#',
     starter: '#',
     business: '#',
     professional: '#',
-    distribution: '#', yearly: '#'
+    enterprise: '#'
   };
 
   // hina: replace with your real USDT (TRC20) wallet address
@@ -587,7 +615,21 @@ a{color:inherit;text-decoration:none}
     var bigHtml = pr ? pr.big : ('$' + fmt(cart.usd) + ' <span style="font-size:1rem">USD</span>');
     var subHtml = pr ? pr.sub : ('Rs ' + fmt(cart.pkr) + ' PKR');
     el('planTag').textContent = cart.tag;
-    el('planName').textContent = cart.name; var pm = el('planMeta'); if (pm) pm.textContent = (cart.lic || 'Lifetime license') + ' · Single shop · One-time payment';
+    el('planName').textContent = cart.name;
+    // Yearly plan (2026-11-29): swap the lifetime wording for the
+    // subscription wording. The data-i18n keys are swapped too, so the
+    // geo-language system localizes the new strings like everything else.
+    if (cart.planId === 'yearly') {
+      var pm = document.querySelector('#pane-plan .order-item .info p');
+      if (pm) { pm.setAttribute('data-i18n', 'co_plan_meta_yearly'); pm.textContent = '1-year subscription · Single shop · No AI included'; }
+      var cs = document.querySelector('[data-i18n="co_sub"]');
+      if (cs) { cs.setAttribute('data-i18n', 'co_sub_yearly'); cs.textContent = 'One payment for a full year. The key expires after 1 year.'; }
+      var ct = document.querySelector('[data-i18n="co_total"]');
+      if (ct) { ct.setAttribute('data-i18n', 'co_total_yearly'); ct.textContent = 'Total due today (for 1 year)'; }
+      if (window.shopcosSetLang) {
+        try { window.shopcosSetLang(localStorage.getItem('shopcos_lang') || 'en'); } catch(e) {}
+      }
+    }
     el('planUsd').parentElement.innerHTML = bigHtml;
     el('planPkr').parentElement.innerHTML = subHtml;
     var tot = (window.ShopcosCart && ShopcosCart.totalInCur) ? ShopcosCart.totalInCur(cart) : ('$' + fmt(cart.usd) + '<small>Rs ' + fmt(cart.pkr) + ' PKR</small>');
@@ -697,10 +739,21 @@ a{color:inherit;text-decoration:none}
     }
   }
 
+  var CAT_NAMES = { kiryana:'🏪 Kiryana / General Store', medical:'💊 Medical Store', garments:'👕 Garments Shop', mobile:'📱 Mobile Shop', restaurant:'🍽️ Restaurant', wholesale:'🏬 Wholesale / Supermarket' };
+
   async function placeOrder(paymentMethod, proofFile){
     if (placing) return;
     if (!user) { toast('🔒 Please log in first.'); gotoStep('account'); return; }
     if (!cart) { toast('🛒 Your cart is empty.'); return; }
+    // Category lock (2026-11-21): a category MUST be picked before paying —
+    // it is a one-time choice and unlocks only that portion of the software.
+    var catSel = el('coCategory');
+    var category = catSel ? catSel.value : '';
+    if (!category) {
+      toast('⚠ Please choose your shop category first — it can only be selected once and cannot be changed later.');
+      if (catSel) { catSel.focus(); catSel.scrollIntoView({ behavior:'smooth', block:'center' }); }
+      return;
+    }
     placing = true;
 
     var proofPath = null;
@@ -715,6 +768,7 @@ a{color:inherit;text-decoration:none}
       user_id: user.id,
       user_email: user.email,
       plan: cart.planId,
+      category: category,
       amount_usd: cart.usd,
       amount_pkr: cart.pkr,
       payment_method: paymentMethod,
@@ -727,13 +781,21 @@ a{color:inherit;text-decoration:none}
     };
     try {
       var res = await sb.from('orders').insert(payload).select('id').single();
+      if (res.error && /category/.test(res.error.message || '')) {
+        // orders.category column not added yet (db/licenses-category.sql) —
+        // never lose the order: keep the pick in the notes and retry.
+        payload.notes = ((payload.notes ? payload.notes + ' · ' : '') + 'Category: ' + category);
+        delete payload.category;
+        res = await sb.from('orders').insert(payload).select('id').single();
+      }
       if (res.error) throw res.error;
       var oid = res.data.id;
       // clear cart
       if (window.ShopcosCart) ShopcosCart.clear();
       // confirmation
       el('orderIdShow').textContent = oid;
-      el('donePlan').textContent = cart.tag + ' ' + cart.name + ' — ' + (cart.lic || 'Lifetime');
+      el('donePlan').textContent = cart.tag + ' ' + cart.name + (cart.planId === 'yearly' ? ' — 1 Year' : ' — Lifetime');
+      el('doneCategory').textContent = (CAT_NAMES[category] || category) + ' 🔒';
       el('doneAmount').textContent = '$' + fmt(cart.usd) + ' USD (Rs ' + fmt(cart.pkr) + ' PKR)';
       el('doneMethod').textContent = {card:'💳 Card',crypto:'🪙 Crypto (USDT)',bank:'🏦 Bank Transfer',easypaisa:'📱 Easypaisa',jazzcash:'📱 JazzCash'}[paymentMethod] || paymentMethod;
       gotoStep('done');
