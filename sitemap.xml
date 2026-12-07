@@ -545,13 +545,21 @@
     </image:image>
   </url>
   <url>
-    <loc>https://shopcos.shop/blog/send-bill-on-whatsapp.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://shopcos.shop/blog/how-to-send-bill-on-whatsapp.html</loc>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://shopcos.shop/blog/img/wa-hero-chat.jpg</image:loc>
-      <image:title>Send bill on WhatsApp — a customer holding a smartphone with a WhatsApp chat open, the way shops now send bills and messages</image:title>
+      <image:loc>https://shopcos.shop/blog/img/blog32-hero-whatsapp.jpg</image:loc>
+      <image:title>A hand holding a smartphone displaying the WhatsApp app screen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog32-receipt-printer.jpg</image:loc>
+      <image:title>A cash register printing a receipt at a retail shop counter</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog32-chatting-phone.jpg</image:loc>
+      <image:title>A person holding a smartphone and chatting near a computer screen</image:title>
     </image:image>
   </url>
   <url>
@@ -732,6 +740,24 @@
     <image:image>
       <image:loc>https://shopcos.shop/blog/img/blog44-warehouse-aisle.jpg</image:loc>
       <image:title>A long aisle in a modern warehouse with high shelving filled with boxes and supplies</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://shopcos.shop/blog/free-invoice-generator-small-business.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog45-hero-woman-calculating-bills.jpg</image:loc>
+      <image:title>A woman calculating bills with a calculator and papers at her desk</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog45-invoice-clipboard.jpg</image:loc>
+      <image:title>A person's hand holding a company invoice on a clipboard with a pen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog45-documents-calculator-laptop.jpg</image:loc>
+      <image:title>Hands holding financial documents with a calculator and laptop on an office desk</image:title>
     </image:image>
   </url>
   <url>
