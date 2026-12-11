@@ -814,4 +814,22 @@
       <image:title>Customers paying by mobile phone at a supermarket checkout with a cashier</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://shopcos.shop/blog/free-download-vs-free-trial-billing-software.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog47-hero-shop-counter-laptop.jpg</image:loc>
+      <image:title>Shop employee sitting at a store counter typing on a laptop with clothing racks in the background</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog47-laptop-payment-terminal.jpg</image:loc>
+      <image:title>Close-up of a person using a laptop with a payment terminal and calculator on the desk</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog47-laptop-calculator-notebook.jpg</image:loc>
+      <image:title>A person working on a laptop with a smartphone calculator and notebook nearby</image:title>
+    </image:image>
+  </url>
 </urlset>
