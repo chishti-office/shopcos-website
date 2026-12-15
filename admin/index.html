@@ -440,7 +440,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
             <option value="starter" data-plan-label="starter">🌱 Starter — Rs 25,000 / $90</option>
             <option value="business" selected data-plan-label="business">💼 Business — Rs 40,000 / $145</option>
             <option value="professional" data-plan-label="professional">🚀 Professional — Rs 80,000 / $290</option>
-            <option value="enterprise" data-plan-label="enterprise">🏢 Distribution — Rs 150,000 / $545 · Rs 5,000/month</option>
           </select>
         </div>
         <div class="field" id="categoryField">
@@ -712,7 +711,6 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         <option value="starter" data-plan-label="starter">🌱 Starter — Rs 25,000 / $90</option>
         <option value="business" data-plan-label="business">💼 Business — Rs 40,000 / $145</option>
         <option value="professional" data-plan-label="professional">🚀 Professional — Rs 80,000 / $290</option>
-        <option value="enterprise" data-plan-label="enterprise">🏢 Distribution — Rs 150,000 / $545 · Rs 5,000/month</option>
       </select>
     </div>
     <div class="modal-btns">
@@ -1549,8 +1547,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       yearly: function(p){ return '📅 Yearly — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd + ' · 1 year · No AI'; },
       starter: function(p){ return '🌱 Starter — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
       business: function(p){ return '💼 Business — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
-      professional: function(p){ return '🚀 Professional — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
-      enterprise: function(p){ var m = ShopcosPrices.price('enterprise','1month'); return '🏢 Distribution — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd + (m ? ' · Rs ' + ShopcosPrices.fmt(m.pkr) + '/month' : ''); }
+      professional: function(p){ return '🚀 Professional — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; }
     };
     document.querySelectorAll('option[data-plan-label]').forEach(function(opt){
       var id = opt.getAttribute('data-plan-label');
