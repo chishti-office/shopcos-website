@@ -230,9 +230,6 @@ a{color:inherit;text-decoration:none}
 .pb-progress{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:10px;max-width:340px}
 .pb-progress i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#60a5fa);border-radius:99px;transition:width .5s}
 .pb-key{display:inline-block;margin-top:8px;font-size:.85rem;cursor:pointer}
-.pb-daily{margin-top:12px;font-size:.95rem}
-.pb-daily .key-code{font-size:1.05rem;letter-spacing:3px;cursor:pointer}
-.pb-daily-note{color:var(--muted);font-size:.85rem}
 
 /* ---------- upgrade ---------- */
 .btn-upgrade{background:var(--grad)!important;color:#1a1005!important;animation:btnPulse 2s ease-in-out infinite;border:none}
@@ -295,8 +292,10 @@ a{color:inherit;text-decoration:none}
         <div id="licBody">
           <div class="kv"><span class="k">Status</span><span class="v" id="licStatus"><span class="badge gray">Loading…</span></span></div>
           <div class="kv"><span class="k">Plan</span><span class="v" id="licType">—</span></div>
-          <div class="kv"><span class="k">License key</span><span class="v"><span class="key-code" id="licKey" title="Click to copy">—</span></span></div>
-          <div class="kv"><span class="k">Trial ends</span><span class="v" id="licTrialEnds">—</span></div>
+          <div class="kv"><span class="k">Daily license key</span><span class="v"><span class="key-code" id="licKey" title="Click to copy">—</span> <button class="btn btn-ghost btn-sm" id="copyLicKey" type="button">📋 Copy</button></span></div>
+          <p class="note" style="margin:8px 0 0">🔑 Software roz kholte waqt yehi key copy karke lagayein — key sahi ho to software us din ke liye khul jayega. License period khatam ho jaye to key kaam nahi karegi, renew karwayein.</p>
+          <div class="kv" id="licCategoryWrap" style="display:none"><span class="k">Your category</span><span class="v" id="licCategory">—</span></div>
+          <div class="kv"><span class="k">License ends</span><span class="v" id="licTrialEnds">—</span></div>
           <div style="margin-top:16px" id="licCountdownWrap">
             <div class="countdown"><span id="licDays">–</span> <small>days of trial left</small></div>
           </div>
@@ -306,36 +305,40 @@ a{color:inherit;text-decoration:none}
 
       <!-- Buy now -->
       <section class="card" style="margin-top:20px">
-        <h2>💎 Choose Your Plan</h2>
-        <p class="sub">One payment. Yours forever. No subscriptions.</p>
+        <h2>💎 Har Software — Apne Rates</h2>
+        <p class="sub">Monthly, yearly ya lifetime — har software ke apne rates. 7-day free trial har software par.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px" id="planGrid">
-          <div class="plan-card">
-            <h3>🌱 Starter</h3>
-            <div class="price-big"><span class="cur">Rs</span>25,000 <span class="per">≈ $90 USD</span></div>
-            <ul><li>👑 1 Admin</li><li>✅ All core features</li><li>✅ Free updates</li></ul>
-            <button class="btn btn-ghost btn-block" data-add-cart="starter">🛒 Add to Cart</button>
-          </div>
           <div class="plan-card featured">
             <div class="plan-tag">MOST POPULAR</div>
-            <h3>💼 Business</h3>
-            <div class="price-big"><span class="cur">Rs</span>40,000 <span class="per">≈ $145 USD</span></div>
-            <ul><li>👑 1 Admin</li><li>✏️ 1 Editor</li><li>🧾 2 Users</li><li>✅ All features + AI</li></ul>
-            <button class="btn btn-primary btn-block" data-add-cart="business">🛒 Add to Cart</button>
+            <h3>🏪 Kiryana Store (POS)</h3>
+            <div class="price-big"><span class="cur">Rs</span><span data-price="starter:lifetime:pkr">25,000</span> <span class="per">≈ $<span data-price="starter:lifetime:usd">90</span> USD lifetime</span></div>
+            <p class="sub">or Rs <span data-price="starter:1month:pkr">2,000</span>/month · Rs <span data-price="starter:1year:pkr">10,000</span>/year</p>
+            <ul><li>✅ Billing, stock, khata</li><li>✅ WhatsApp bill</li><li>✅ Offline + backup</li></ul>
+            <button class="btn btn-primary btn-block" data-add-cart="starter">🛒 Add to Cart</button>
           </div>
           <div class="plan-card">
-            <h3>🚀 Professional</h3>
-            <div class="price-big"><span class="cur">Rs</span>80,000 <span class="per">≈ $289 USD</span></div>
-            <ul><li>👑 1 Admin</li><li>✏️ 2 Editors</li><li>🧾 10 Users</li><li>✅ All features + AI</li></ul>
-            <button class="btn btn-ghost btn-block" data-add-cart="professional">🛒 Add to Cart</button>
+            <h3>🚚 Kiryana Distribution</h3>
+            <div class="price-big"><span class="cur">Rs</span><span data-price="kiryana_distribution:lifetime:pkr">50,000</span> <span class="per">≈ $<span data-price="kiryana_distribution:lifetime:usd">180</span> USD lifetime</span></div>
+            <p class="sub">or Rs <span data-price="kiryana_distribution:1month:pkr">3,000</span>/month · Rs <span data-price="kiryana_distribution:1year:pkr">15,000</span>/year</p>
+            <ul><li>✅ Order taker app</li><li>✅ Admin panel + invoice</li><li>✅ Live location</li></ul>
+            <button class="btn btn-ghost btn-block" data-add-cart="kiryana_distribution">🛒 Add to Cart</button>
           </div>
           <div class="plan-card">
-            <h3>🏢 Enterprise</h3>
-            <div class="price-big"><span class="cur">Rs</span>150,000 <span class="per">≈ $542 USD</span></div>
-            <ul><li>👑 1 Admin</li><li>✏️ 5 Editors</li><li>🧾 Unlimited Users</li><li>✅ Priority support</li></ul>
+            <h3>🏢 Distribution</h3>
+            <div class="price-big"><span class="cur">Rs</span><span data-price="enterprise:lifetime:pkr">150,000</span> <span class="per">≈ $<span data-price="enterprise:lifetime:usd">545</span> USD lifetime</span></div>
+            <p class="sub">or Rs <span data-price="enterprise:1month:pkr">5,000</span>/month</p>
+            <ul><li>✅ Routes + settlement</li><li>✅ Schemes + credit</li><li>✅ Priority support</li></ul>
             <button class="btn btn-ghost btn-block" data-add-cart="enterprise">🛒 Add to Cart</button>
           </div>
+          <div class="plan-card">
+            <h3>🍽️ Restaurant</h3>
+            <div class="price-big"><span class="cur">Rs</span><span data-price="restaurant:lifetime:pkr">25,000</span> <span class="per">≈ $<span data-price="restaurant:lifetime:usd">90</span> USD lifetime</span></div>
+            <p class="sub">or Rs <span data-price="restaurant:1month:pkr">2,000</span>/month · Rs <span data-price="restaurant:1year:pkr">10,000</span>/year</p>
+            <ul><li>🕐 Coming Soon</li><li>✅ Table billing + KOT</li></ul>
+            <button class="btn btn-ghost btn-block" disabled style="opacity:.55">Coming Soon</button>
+          </div>
         </div>
-        <p class="note">Add a plan to your cart and check out securely — your lifetime license is usually activated within a few hours.</p>
+        <p class="note">Cart mein software add karke checkout karein — license aam tor par chand ghanton mein activate ho jata hai. Mobile Shop, Medical aur Garments jald aa rahe hain.</p>
       </section>
 
       <!-- My orders -->
@@ -350,15 +353,10 @@ a{color:inherit;text-decoration:none}
         <h2>⬇️ Downloads</h2>
         <p class="sub" id="dlSub">Get shopcos soft on your devices</p>
         <div id="dlList">
-          <div class="dl-row" data-dl="windows">
-            <span class="ico">🖥️</span>
-            <div class="meta"><b>Windows Setup</b><span>Double-click to install — desktop icon included</span></div>
-            <a class="btn btn-ghost btn-sm dl-btn" href="../downloads/">Download</a>
-          </div>
-          <div class="dl-row" data-dl="apk">
-            <span class="ico">📱</span>
-            <div class="meta"><b>Android App (APK)</b><span>Companion app — connects over shop Wi-Fi</span></div>
-            <a class="btn btn-ghost btn-sm dl-btn" href="../downloads/" download>Download</a>
+          <div class="dl-row" data-dl="all">
+            <span class="ico">⬇️</span>
+            <div class="meta"><b>All Softwares</b><span>Every software card includes its Windows setup and Android app</span></div>
+            <a class="btn btn-ghost btn-sm dl-btn" href="../downloads/">Downloads</a>
           </div>
           <div class="dl-row" data-dl="guide">
             <span class="ico">📖</span>
@@ -670,6 +668,7 @@ a{color:inherit;text-decoration:none}
 
 <div id="toast"></div>
 
+<script src="../prices.js"></script>
 <script src="../cart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -707,13 +706,14 @@ a{color:inherit;text-decoration:none}
   function licenseState(lic) {
     if (!lic) return { cls: 'gray', label: 'No license', days: null };
     if (lic.status === 'revoked') return { cls: 'red', label: 'Revoked', days: null };
-    if (lic.type === 'lifetime' && lic.status === 'active') return { cls: 'green', label: 'Active', days: null };
-    if (lic.type === 'trial') {
-      if (lic.status !== 'active') return { cls: 'red', label: 'Trial expired', days: 0 };
+    if (lic.type === 'lifetime' && lic.status === 'active') return { cls: 'green', label: 'Active — Lifetime', days: null };
+    if (lic.status === 'suspended') return { cls: 'red', label: 'Suspended', days: null };
+    if (lic.type && lic.type !== 'lifetime') {
+      if (lic.status !== 'active') return { cls: 'red', label: 'Expired', days: 0 };
       var ends = lic.trial_ends_at ? new Date(lic.trial_ends_at) : null;
-      if (ends && ends < new Date()) return { cls: 'red', label: 'Trial expired', days: 0 };
+      if (ends && ends < new Date()) return { cls: 'red', label: 'Expired', days: 0 };
       var days = ends ? Math.max(0, Math.ceil((ends.getTime() - Date.now()) / 86400000)) : 7;
-      return { cls: 'yellow', label: 'Trial active', days: days };
+      return { cls: 'yellow', label: 'Active', days: days };
     }
     return { cls: 'gray', label: lic.status || 'Unknown', days: null };
   }
@@ -733,42 +733,44 @@ a{color:inherit;text-decoration:none}
     license = (res.data && res.data[0]) || null;
   }
 
-  async function activateTrial(btn) {
-    btn.disabled = true; btn.textContent = 'Activating…';
-    try {
-      var key = genKey();
-      var trialEnds = new Date(Date.now() + 7*86400000).toISOString();
-      var res = await sb.from('licenses').insert({
-        user_id: user.id, email: user.email, license_key: key,
-        type: 'trial', status: 'active', trial_ends_at: trialEnds
-      }).select();
-      if (res.error) throw res.error;
-      license = res.data[0];
-      await tryClaimReferral();
-      loadReferral();
-      renderLicense();
-      renderPlanBanner();
-      toast('🎉 7-day free trial activated!');
-    } catch(e) {
-      toast('⚠️ ' + (e.message || 'Could not activate trial'));
-      btn.disabled = false; btn.textContent = '🎁 Start 7-day Free Trial';
-    }
+  function activateTrial(btn) {
+    // One-time trial per software via purchasing -> Review -> admin
+    // approval (hina, 2026-12-15). No direct trial activation here.
+    window.location.href = '../checkout/';
   }
 
   function renderLicense() {
     var st = licenseState(license);
     document.getElementById('licStatus').innerHTML = badge(st.cls, st.label);
-    document.getElementById('licType').textContent = license ?
-      (license.type === 'lifetime' ? 'Lifetime 💎' : 'Free Trial 🎁') : '—';
+    var DUR_LABELS = { lifetime:'Lifetime 💎', '7days':'7 days', '15days':'15 days', '1month':'1 month', '6months':'6 months', '1year':'1 year', yearly:'Yearly (1 year)', trial:'Free Trial 🎁' };
+    document.getElementById('licType').textContent = license ? (DUR_LABELS[license.type] || license.type || '—') : '—';
     var keyEl = document.getElementById('licKey');
     keyEl.textContent = license && license.license_key ? license.license_key : '—';
+    var copyBtn = document.getElementById('copyLicKey');
+    if (copyBtn) copyBtn.onclick = function(){
+      if (!license || !license.license_key) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(license.license_key);
+      copyBtn.textContent = '✔ Copied';
+      setTimeout(function(){ copyBtn.textContent = '📋 Copy'; }, 2000);
+    };
     document.getElementById('licTrialEnds').textContent = license && license.trial_ends_at ?
       new Date(license.trial_ends_at).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) : '—';
+
+    // Category lock (2026-11-21): show the account's locked category when
+    // the license carries one (licenses.category — absent on legacy rows).
+    var CAT_NAMES = { kiryana:'🏪 Kiryana / General Store', general:'🏪 Kiryana / General Store', medical:'💊 Medical Store', garments:'👕 Garments Shop', mobile:'📱 Mobile Shop', restaurant:'🍽️ Restaurant', wholesale:'🏬 Wholesale / Supermarket' };
+    var catWrap = document.getElementById('licCategoryWrap');
+    if (license && license.category && CAT_NAMES[license.category]) {
+      catWrap.style.display = '';
+      document.getElementById('licCategory').textContent = CAT_NAMES[license.category] + ' — locked 🔒';
+    } else {
+      catWrap.style.display = 'none';
+    }
 
     var cw = document.getElementById('licCountdownWrap');
     var actions = document.getElementById('licActions');
     actions.innerHTML = '';
-    if (st.days !== null && license && license.type === 'trial') {
+    if (st.days !== null && license && license.type !== 'lifetime') {
       cw.style.display = 'block';
       document.getElementById('licDays').textContent = st.days;
     } else {
@@ -779,7 +781,7 @@ a{color:inherit;text-decoration:none}
       b.className = 'btn btn-primary btn-sm'; b.textContent = '🎁 Start 7-day Free Trial';
       b.onclick = function(){ activateTrial(b); };
       actions.appendChild(b);
-    } else if (st.label === 'Trial expired' || st.label === 'Revoked') {
+    } else if (st.label === 'Expired' || st.label === 'Revoked' || st.label === 'Suspended') {
       var b2 = document.createElement('a');
       b2.className = 'btn btn-primary btn-sm'; b2.textContent = '💎 Upgrade to Lifetime';
       b2.href = '#'; b2.style.display = 'inline-flex';
@@ -821,8 +823,9 @@ a{color:inherit;text-decoration:none}
   }
 
   /* ---------- orders ---------- */
-  var PLAN_LABELS = { starter:'🌱 Starter', business:'💼 Business', professional:'🚀 Professional', enterprise:'🏢 Enterprise' };
-  var METHOD_LABELS = { card:'💳 Card', crypto:'🪙 Crypto (USDT)', bank:'🏦 Bank Transfer', easypaisa:'📱 Easypaisa', jazzcash:'📱 JazzCash' };
+  var PLAN_LABELS = { starter:'🏪 POS (Kiryana Store)', business:'💼 Business', professional:'🚀 Professional', enterprise:'🏢 Distribution', distribution:'🏢 Distribution', kiryana_distribution:'🚚 Kiryana Distribution', restaurant:'🍽️ Restaurant', garments:'👕 Garments', mobile:'📱 Mobile Shop', medical:'💊 Medical Store' };
+  var DUR_LABELS = { '7days':'7-day FREE trial', '15days':'15 days', '1month':'30 days (1 month)', '6months':'6 months', '1year':'1 year', 'lifetime':'Lifetime' };
+  var METHOD_LABELS = { card:'💳 Card', crypto:'🪙 Crypto (USDT)', bank:'🏦 Bank Transfer', easypaisa:'📱 Easypaisa', jazzcash:'📱 JazzCash', free_trial:'🎁 Free Trial' };
   async function renderOrders() {
     var box = document.getElementById('ordersList');
     try {
@@ -831,18 +834,21 @@ a{color:inherit;text-decoration:none}
       var orders = res.data || [];
       allOrders = orders;
       if (!orders.length) {
-        box.innerHTML = '<div class="empty-state">No orders yet.<br>Add a plan to your cart and check out to get your lifetime license.</div>';
+        box.innerHTML = '<div class="empty-state">No orders yet.<br>Choose a software and duration in Purchasing to get your license key.</div>';
         return;
       }
       box.innerHTML = orders.map(function(o){
-        var st = o.status === 'activated' ? ['green','✅ Activated']
+        var st = o.status === 'activated' ? ['green','✅ Approved — key in your account']
           : o.status === 'rejected' ? ['red','❌ Rejected']
           : o.status === 'paid' ? ['blue','💰 Paid — activating soon']
-          : ['yellow','⏳ Pending verification'];
+          : ['yellow','⏳ In Review'];
         var d = o.created_at ? new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '—';
-        return '<div class="kv"><span class="k"><b>' + esc(PLAN_LABELS[o.plan] || o.plan) + '</b><br>' +
-          '<small style="color:var(--muted-2)">' + esc(METHOD_LABELS[o.payment_method] || o.payment_method) + ' · ' + d + '</small></span>' +
-          '<span class="v">$' + Number(o.amount_usd).toFixed(2) + '<br>' + badge(st[0], st[1]) + '</span></div>';
+        var reason = o.rejection_reason || (o.status === 'rejected' && o.notes ? o.notes : '');
+        return '<div class="kv"><span class="k"><b>' + esc(PLAN_LABELS[o.plan] || o.plan) + '</b>' +
+          (o.duration ? ' — ' + esc(DUR_LABELS[o.duration] || o.duration) : '') + '<br>' +
+          '<small style="color:var(--muted-2)">' + esc(METHOD_LABELS[o.payment_method] || o.payment_method) + ' · ' + d + '</small>' +
+          (reason ? '<br><small style="color:#f87171">' + esc(reason) + '</small>' : '') + '</span>' +
+          '<span class="v">Rs ' + Number(o.amount_pkr).toLocaleString('en-US') + '<br><small>$' + Number(o.amount_usd).toFixed(2) + '</small><br>' + badge(st[0], st[1]) + '</span></div>';
       }).join('');
     } catch(e) {
       box.innerHTML = '<div class="empty-state">Could not load orders.<br><small>Orders table may not be set up yet.</small></div>';
@@ -1296,14 +1302,6 @@ a{color:inherit;text-decoration:none}
     }, 150);
   }
 
-  function dailyCodeToday() {
-    var d = new Date(), p = function(n){ return String(n).padStart(2,'0'); };
-    var ds = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-    var s = 'shopcos-daily-v1|' + ds, h = 0x811c9dc5;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-    return String(100000 + (h % 900000));
-  }
-
   function renderPlanBanner() {
     var b = document.getElementById('planBanner');
     var st = licenseState(license);
@@ -1315,7 +1313,7 @@ a{color:inherit;text-decoration:none}
     if (!license) {
       b.className = 'plan-banner none';
       b.innerHTML = '<div class="pb-icon">📦</div>' +
-        '<div class="pb-text"><b>No active plan</b><span class="pb-sub">Start your 7-day free trial — no card required.</span></div>' +
+        '<div class="pb-text"><b>No active plan</b><span class="pb-sub">Choose a software and duration — 7-day free trial is available once per software.</span></div>' +
         '<button class="btn btn-primary btn-sm" id="pbTrialBtn">🎁 Start Free Trial</button>';
       b.style.display = 'flex';
       document.getElementById('pbTrialBtn').onclick = function(){ activateTrial(this); };
@@ -1328,13 +1326,10 @@ a{color:inherit;text-decoration:none}
       b.innerHTML = '<div class="pb-icon">🎁</div>' +
         '<div class="pb-text"><b>Trial Active — 💼 Business plan unlocked! ' + left + ' day' + (left === 1 ? '' : 's') + ' remaining</b>' +
         '<span class="pb-sub">Full Business features: 1 editor key + 2 salesman keys. Upgrade anytime to keep it forever.</span>' +
-        '<div class="pb-progress"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="pb-daily">🔑 Today\'s trial code: <span class="key-code" id="pbDailyCode" title="Click to copy">' + dailyCodeToday() + '</span> <span class="pb-daily-note">Type this code in the software to unlock it for today — a new code comes every day.</span></div></div>' +
+        '<div class="pb-progress"><i style="width:' + pct + '%"></i></div></div>' +
         '<button class="btn btn-upgrade btn-sm" id="pbUpgradeBtn">⬆️ Upgrade to Lifetime</button>';
       b.style.display = 'flex';
       document.getElementById('pbUpgradeBtn').onclick = function(){ goUpgrade('trial'); };
-      var dcEl = document.getElementById('pbDailyCode');
-      if (dcEl) dcEl.onclick = function(){ var tx = '📋 Trial code copied!'; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dcEl.textContent).then(function(){ toast(tx); }, function(){ toast(tx); }); else toast(tx); };
       return;
     }
     if (license.type === 'lifetime' && license.status === 'active') {
@@ -1510,7 +1505,7 @@ a{color:inherit;text-decoration:none}
   /* ---------- embedded AI chat ---------- */
   var DASH_WA = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Assalam-o-Alaikum! Mujhe shopcos soft ke baare mein maloomat chahiye.');
   var DASH_ANSWERS = [
-    { k: ['price', 'qemat', 'qeemat', 'cost', 'paisa', 'kitne ka', 'rate', 'plan'], a: '💰 <strong>Plans (lifetime):</strong><br>🌱 Starter — <strong>$90</strong><br>💼 Business — <strong>$145</strong> ⭐<br>🚀 Professional — <strong>$289</strong><br>🏢 Enterprise — <strong>$542</strong><br><br>7-day <strong>free trial</strong>, koi monthly fee nahi! 🚀' },
+    { k: ['price', 'qemat', 'qeemat', 'cost', 'paisa', 'kitne ka', 'rate', 'plan'], a: '💰 <strong>Plans (lifetime):</strong><br>🌱 Starter — <strong>$90</strong><br>💼 Business — <strong>$145</strong> ⭐<br>🚀 Professional — <strong>$290</strong><br>🏢 Distribution — <strong>$545</strong><br>Monthly: POS <strong>Rs 2,000</strong> · Distribution <strong>Rs 5,000</strong> · Yearly <strong>Rs 10,000</strong><br><br>7-day <strong>free trial</strong> har plan par! 🚀' },
     { k: ['trial', 'free', 'muft', 'azma'], a: '🆓 <strong>7-day free trial</strong> — koi card nahi chahiye! Sab features unlocked! ✨' },
     { k: ['apk', 'android', 'mobile', 'app'], a: '📱 <strong>Android APK</strong> available hai! Shop ke WiFi se connect karke mobile se billing karein. Plans tab → Downloads se download karein! 📥' },
     { k: ['medical', 'pharmacy', 'dawai', 'medicine', 'doctor'], a: '💊 Ji haan! <strong>Medical store</strong> ke liye perfect — batch number, generic name, expiry tracking aur expiry alerts sab included! 🏥' },
@@ -1520,7 +1515,7 @@ a{color:inherit;text-decoration:none}
     { k: ['feature', 'kya kya', 'facilities'], a: '✨ <strong>Key features:</strong><br>• ⚡ Barcode billing<br>• 📦 Smart stock + expiry alerts<br>• 📒 Khata/udhar<br>• 🤖 AI insights + Voice billing<br>• 👥 Admin / Editor / Salesman roles<br>• 🔑 Team access keys<br>• 💾 Daily backup + Google Drive<br>• 🗣️ Urdu + English' },
     { k: ['key', 'access', 'team', 'staff', 'salesman', 'editor'], a: '🔑 <strong>Software Access</strong> tab mein ja kar Editor aur Salesman keys generate karein — team ko sirf key share karni hai, password nahi! 👥' },
     { k: ['support', 'madad', 'help', 'contact', 'rabta', 'number', 'phone', 'whatsapp'], a: '💬 <strong>COS — Developer</strong><br>📱 WhatsApp: <a href="' + DASH_WA + '" target="_blank" style="color:#ffd97a"><strong>+92 326 4025618</strong></a><br>Rabta karein — Urdu ya English mein! 😊' },
-    { k: ['download', 'software', 'install'], a: '💻 <strong>Windows setup</strong> — download karke double-click karein, install ho jayega aur desktop par icon aa jayega! Plans tab → Downloads se download karein. 📥' },
+    { k: ['download', 'software', 'install'], a: '💻 <strong>Windows portable</strong> — no installation, bas unzip karke chalao! Plans tab → Downloads se download karein. 📥' },
     { k: ['language', 'urdu', 'zuban', 'bhasha'], a: '🗣️ <strong>Urdu + English</strong> dono! 28 currencies aur 31 countries supported — poori duniya ke liye! 🌍' },
     { k: ['nam', 'name', 'kaun ho', 'who are you', 'tum kaun'], a: '🤖 Main <strong>shopcos AI Assistant</strong> hoon! Software, plans ya features ke baare mein kuch bhi poochein! 😊' },
     { k: ['salam', 'assalam'], a: 'Walaikum Assalam! 👋 Main shopcos AI hoon. Software, plans ya features ke baare mein poochein! 😊' },
