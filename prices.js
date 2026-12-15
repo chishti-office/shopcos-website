@@ -20,7 +20,9 @@
    PKR rates are hina's. USD: existing figures kept; NEW monthly USD
    derived at the site rate (Rs 278 = $1) — flagged for hina.
    15-day / 6-month amounts are PLACEHOLDERS pending hina's rates.
-   Distribution plan yearly: NOT stated yet — null, never invented.
+   Akela 'Distribution' product hina ne 2026-12-15 ko khatam kar diya —
+   sirf Kiryana Distribution hai. Supabase prices table ki purani
+   enterprise rows applyRows ignore kar deta hai (PRODUCTS mein nahi).
    ============================================================ */
 (function () {
   'use strict';
@@ -40,7 +42,6 @@
   var SOFTWARE = [
     { id: 'starter',              name: 'POS (Kiryana Store)',  tag: '🏪', category: 'kiryana',    comingSoon: false },
     { id: 'kiryana_distribution', name: 'Kiryana Distribution', tag: '🚚', category: 'wholesale',  comingSoon: false },
-    { id: 'enterprise',           name: 'Distribution',         tag: '🏢', category: 'wholesale',  comingSoon: false },
     { id: 'restaurant',           name: 'Restaurant',           tag: '🍽️', category: 'restaurant', comingSoon: false },
     { id: 'garments',             name: 'Garments',             tag: '👕', category: 'garments',   comingSoon: true },
     { id: 'mobile',               name: 'Mobile Shop',          tag: '📱', category: 'mobile',     comingSoon: true },
@@ -52,7 +53,6 @@
     starter:      { name: 'Kiryana Store (POS)', tag: '🏪', prices: { '7days': [0, 0], '15days': [1000, 4], '1month': [2000, 7], '6months': [6000, 22], '1year': [10000, 36], 'lifetime': [25000, 90] } },
     business:     { name: 'Business (purana plan — existing customers)', tag: '💼', prices: { '7days': [0, 0], '15days': [1000, 4], '1month': [2000, 7], '6months': [6000, 22], '1year': [10000, 36], 'lifetime': [40000, 145] } },
     professional: { name: 'Professional (purana plan — existing customers)', tag: '🚀', prices: { '7days': [0, 0], '15days': [1000, 4], '1month': [2000, 7], '6months': [6000, 22], '1year': [10000, 36], 'lifetime': [80000, 290] } },
-    enterprise:   { name: 'Distribution', tag: '🏢', prices: { '7days': [0, 0], '15days': [2500, 9], '1month': [5000, 18], '6months': [30000, 108], '1year': null, 'lifetime': [150000, 545] } },
     yearly:       { name: 'Yearly (purana plan — existing customers)', tag: '📅', prices: { '7days': [0, 0], '1month': [2000, 7], '1year': [10000, 36], 'lifetime': null } },
     // other softwares (downloads / request flow)
     restaurant:   { name: 'Restaurant',   tag: '🍽️', prices: { '7days': [0, 0], '15days': [1000, 4], '1month': [2000, 7], '6months': [6000, 22], '1year': [10000, 36], 'lifetime': [25000, 90] } },
@@ -62,8 +62,8 @@
     mobile:       { name: 'Mobile Shop',  tag: '📱', prices: { '7days': null, '15days': null, '1month': null, '6months': null, '1year': null, 'lifetime': null } },
     medical:      { name: 'Medical Store',tag: '💊', prices: { '7days': null, '15days': null, '1month': null, '6months': null, '1year': null, 'lifetime': null } }
   };
-  // 'distribution' is the display name; DB/cart id stays 'enterprise'.
-  var ALIASES = { distribution: 'enterprise' };
+  // Akela 'Distribution' khatam (hina, 2026-12-15) — koi alias nahi.
+  var ALIASES = {};
 
   function norm(id) { id = String(id || '').toLowerCase(); return ALIASES[id] || id; }
   function price(id, duration) {
@@ -86,7 +86,7 @@
     if (softwareById(plan)) return plan;
     var cat = String(r.category || '').toLowerCase();
     for (var i = 0; i < SOFTWARE.length; i++) {
-      if (SOFTWARE[i].category === cat && SOFTWARE[i].id !== 'enterprise') return SOFTWARE[i].id;
+      if (SOFTWARE[i].category === cat) return SOFTWARE[i].id;
     }
     if (cat === 'general') return 'starter';
     return null;

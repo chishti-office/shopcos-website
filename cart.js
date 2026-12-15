@@ -12,7 +12,6 @@
     starter:      { id:'starter',      name:'Kiryana Store (POS)', tag:'🏪', usd:90,  pkr:25000,  term:'Lifetime license · Single shop · One-time payment' },
     business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000,  term:'Lifetime license · Single shop · One-time payment' },
     professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000,  term:'Lifetime license · Single shop · One-time payment' },
-    enterprise:   { id:'enterprise',   name:'Distribution',   tag:'🏢', usd:545, pkr:150000, term:'Lifetime license · Single shop · One-time payment' },
     kiryana_distribution: { id:'kiryana_distribution', name:'Kiryana Distribution', tag:'🚚', usd:180, pkr:50000, term:'Lifetime license · Single business · One-time payment' },
     restaurant: { id:'restaurant', name:'Restaurant', tag:'🍽️', usd:90, pkr:25000, term:'Lifetime license · Single restaurant · One-time payment' }
   };
@@ -53,18 +52,13 @@
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
       var c = JSON.parse(raw);
-      if (c && c.planId === 'distribution') c.planId = 'enterprise';
       if (!c || !c.planId || !PLANS[c.planId]) return null;
       return c;
     } catch(e){ return null; }
   }
 
   function set(planId, duration){
-    // 'distribution' (display name) = 'enterprise' (DB id). FIX 2026-12-15:
-    // homepage Distribution button sent 'distribution', which PLANS did not
-    // have, so Add to Cart silently did nothing.
     if (window.ShopcosPrices) planId = ShopcosPrices.norm(planId);
-    else if (planId === 'distribution') planId = 'enterprise';
     if (!PLANS[planId]) return false;
     var p = PLANS[planId];
     duration = duration || (planId === 'yearly' ? '1year' : 'lifetime');
