@@ -135,6 +135,18 @@ a{color:inherit;text-decoration:none}
 .status-badge{display:inline-block;padding:6px 16px;border-radius:999px;font-size:.82rem;font-weight:700}
 .status-badge.pending{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#fbbf24}
 
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.pick-card{position:relative;text-align:left;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:14px;padding:18px;color:var(--text);cursor:pointer;font-family:var(--font-b);transition:.2s;width:100%}
+.pick-card:hover{border-color:var(--gold)}
+.pick-card.selected{border-color:var(--gold);background:rgba(245,183,63,.1);box-shadow:0 0 20px rgba(245,183,63,.15)}
+.pick-card:disabled{opacity:.55;cursor:not-allowed}
+.pick-card .pick-tag{font-size:2rem;display:block;margin-bottom:8px}
+.pick-card .pick-name{font-weight:800;font-size:1.02rem;display:block}
+.pick-card .pick-sub{color:var(--muted);font-size:.84rem;display:block;margin-top:4px}
+.pick-card .pick-price{color:var(--gold-lt);font-weight:800;display:block;margin-top:10px}
+.pick-badge{position:absolute;top:12px;right:12px;background:rgba(245,183,63,.15);border:1px solid rgba(245,183,63,.45);color:var(--gold-lt);border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800}
+.proof-preview{display:none;max-width:260px;max-height:220px;border-radius:12px;border:1px solid var(--border);margin-top:12px;object-fit:contain}
+.review-note{background:rgba(245,183,63,.08);border:1px solid rgba(245,183,63,.35);border-radius:12px;padding:14px 16px;font-size:.9rem;color:var(--muted);margin:16px 0}
 .empty-state{text-align:center;padding:60px 20px}
 .empty-state .big{font-size:4rem;margin-bottom:14px}
 .empty-state h2{margin-bottom:8px}
@@ -173,6 +185,7 @@ a{color:inherit;text-decoration:none}
         <select class="nav-select" id="langSelect" aria-label="Language" style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font-b)">
       <option value="en">🌍 EN</option>
       <option value="ur">🌍 اردو</option>
+      <option value="roman">🌍 Roman Urdu</option>
       <option value="ar">🌍 العربية</option>
       <option value="es">🌍 Español</option>
       <option value="fr">🌍 Français</option>
@@ -185,53 +198,66 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 data-i18n="co_h1">Secure <span class="grad">Checkout</span></h1>
-    <p data-i18n="co_sub">One payment. Yours forever. No subscriptions.</p>
+    <p data-i18n="co_sub">Select software and duration, pay, upload your screenshot — then it goes to Review.</p>
   </div>
 
   <div class="steps" id="stepsBar">
-    <div class="step active" data-n="1" data-s="plan" data-i18n="co_step_plan">Plan</div>
-    <div class="step" data-n="2" data-s="account" data-i18n="co_step_account">Account</div>
-    <div class="step" data-n="3" data-s="payment" data-i18n="co_step_payment">Payment</div>
-    <div class="step" data-n="4" data-s="done" data-i18n="co_step_done">Done</div>
-  </div>
-
-  <div id="emptyCart" class="card" style="display:none">
-    <div class="empty-state">
-      <div class="big">🛒</div>
-      <h2 data-i18n="co_empty_h">Your cart is empty</h2>
-      <p data-i18n="co_empty_p">Pick a lifetime plan to continue with checkout.</p>
-      <a href="../index.html#pricing" class="btn btn-primary" data-i18n="co_view_plans">View Plans →</a>
-    </div>
+    <div class="step active" data-n="1" data-s="software">Software</div>
+    <div class="step" data-n="2" data-s="duration">Duration</div>
+    <div class="step" data-n="3" data-s="account" data-i18n="co_step_account">Account</div>
+    <div class="step" data-n="4" data-s="payment" data-i18n="co_step_payment">Payment</div>
+    <div class="step" data-n="5" data-s="done">Review</div>
   </div>
 
   <div id="checkoutFlow" style="display:none">
 
-    <!-- STEP 1: PLAN -->
-    <div class="step-pane active" id="pane-plan">
+    <!-- STEP 1: SOFTWARE LIST (hina, 2026-12-15) -->
+    <div class="step-pane active" id="pane-software">
       <div class="card">
-        <h2 data-i18n="co_plan_h">1️⃣ Review your plan</h2>
-        <p class="sub" data-i18n="co_plan_sub">Confirm the license you're purchasing.</p>
+        <h2 data-i18n="co_sw_h">1️⃣ Which software do you want?</h2>
+        <p class="sub" data-i18n="co_sw_sub">First select your software — then choose the duration.</p>
+        <div class="pick-grid" id="softwareGrid"></div>
+        <div class="btn-row">
+          <a href="../index.html#pricing" class="btn btn-ghost">← Back</a>
+          <button class="btn btn-primary" id="toDuration" disabled data-i18n="co_next_dur">Next: Duration →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: DURATION -->
+    <div class="step-pane" id="pane-duration">
+      <div class="card">
+        <h2 data-i18n="co_dur_h">2️⃣ Select duration</h2>
+        <p class="sub" id="durationSub">The 7-day trial is available <b>only once</b> — never again after that.</p>
         <div class="order-item">
-          <span class="tag" id="planTag">💼</span>
+          <span class="tag" id="planTag">🏪</span>
           <div class="info">
-            <h3><span id="planName">Business</span> <span data-i18n="co_plan_word">Plan</span></h3>
-            <p data-i18n="co_plan_meta">Lifetime license · Single shop · One-time payment</p>
+            <h3 id="planName">POS (Kiryana Store)</h3>
+            <p id="planMeta">Select a software</p>
           </div>
           <div class="order-price">
-            <div class="usd">$<span id="planUsd">145</span> <span style="font-size:1rem">USD</span></div>
-            <div class="pkr">Rs <span id="planPkr">40,000</span> PKR</div>
+            <div class="usd">$<span id="planUsd">0</span> <span style="font-size:1rem">USD</span></div>
+            <div class="pkr">Rs <span id="planPkr">0</span> PKR</div>
           </div>
         </div>
+        <div class="pick-grid" id="durationGrid"></div>
+        <p id="trialNote" style="color:var(--muted);font-size:.9rem"></p>
+        <div style="margin:16px 0">
+          <label for="coPhone" style="font-weight:700;display:block;margin:14px 0 6px">Phone / WhatsApp number *</label>
+          <input id="coPhone" type="tel" placeholder="03XX-XXXXXXX" style="width:100%;padding:12px;border-radius:10px">
+          <label for="coCity" style="font-weight:700;display:block;margin:14px 0 6px">City</label>
+          <input id="coCity" type="text" placeholder="e.g. Samundri, Faisalabad" style="width:100%;padding:12px;border-radius:10px">
+        </div>
         <div class="total-row">
-          <span class="t" data-i18n="co_total">Total due today (one-time)</span>
-          <span class="v">$<span id="totalUsd">145</span><small>Rs <span id="totalPkr">40,000</span> PKR</small></span>
+          <span class="t" id="totalLabel">Total</span>
+          <span class="v">$<span id="totalUsd">0</span><small>Rs <span id="totalPkr">0</span> PKR</small></span>
         </div>
         <div id="refDiscountNote" style="display:none;margin-top:14px;background:rgba(245,183,63,.09);border:1px solid rgba(245,183,63,.4);border-radius:12px;padding:12px 16px;font-size:.92rem">
-          <span data-i18n="co_ref">🎁 <b>Referral discount applied — 10% OFF!</b></span> <span id="refDiscountDetail" style="color:var(--muted)"></span>
+          <span>🎁 <b>Referral discount applied — 10% OFF!</b></span> <span id="refDiscountDetail" style="color:var(--muted)"></span>
         </div>
         <div class="btn-row">
-          <a href="../index.html#pricing" class="btn btn-ghost" data-i18n="co_change">← Change plan</a>
-          <button class="btn btn-primary" id="toAccount" data-i18n="co_continue">Continue →</button>
+          <button class="btn btn-ghost" id="backToSoftware" data-i18n="co_back_sw">← Change software</button>
+          <button class="btn btn-primary" id="toAccount" disabled>Continue →</button>
         </div>
       </div>
     </div>
@@ -239,7 +265,7 @@ a{color:inherit;text-decoration:none}
     <!-- STEP 2: ACCOUNT -->
     <div class="step-pane" id="pane-account">
       <div class="card">
-        <h2 data-i18n="co_acct_h">2️⃣ Your account</h2>
+        <h2>3️⃣ Your account</h2>
         <p class="sub" data-i18n="co_acct_sub">Your license will be linked to this account.</p>
         <div id="acctLoggedIn" style="display:none">
           <div class="order-item">
@@ -297,8 +323,8 @@ a{color:inherit;text-decoration:none}
     <!-- STEP 3: PAYMENT -->
     <div class="step-pane" id="pane-payment">
       <div class="card">
-        <h2 data-i18n="co_pay_h">3️⃣ Payment</h2>
-        <p class="sub"><span data-i18n="co_pay_lead">Choose how you'd like to pay</span> <strong>$<span id="payUsd">145</span> USD</strong> <span style="color:var(--muted-2)">(Rs <span id="payPkr">40,000</span> PKR)</span>.</p>
+        <h2>4️⃣ Payment</h2>
+        <p class="sub"><span data-i18n="co_pay_lead">Choose how you'd like to pay</span> <strong id="payMainWrap">$145 USD</strong> <span id="paySubWrap" style="color:var(--muted-2)">(Rs 40,000 PKR)</span>.</p>
 
         <!-- Category lock (2026-11-21): the buyer picks ONE shop category with
              the plan. It is saved on the order and copied onto the license at
@@ -319,7 +345,11 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
 
-        <div class="pay-tabs">
+        <div id="trialPayPane" style="display:none">
+          <div class="review-note">🎁 <strong>7-day FREE trial</strong> — no payment needed. When you submit, your request goes to <strong>Review</strong>; after admin approval, your 7-day license key will appear in your account. This trial is available only once.</div>
+          <button class="btn btn-primary" id="trialDoneBtn" style="width:100%">🎁 Submit Free Trial Request</button>
+        </div>
+        <div class="pay-tabs" id="payTabs">
           <div class="pay-tab active" data-pay="card"><span class="ic">💳</span><strong data-i18n="co_tab_card">Card</strong><small>Visa · Mastercard</small></div>
           <div class="pay-tab" data-pay="mobile"><img src="../img/pay/easypaisa-logo.png" alt="Easypaisa" style="height:28px;object-fit:contain;margin-bottom:4px"><strong data-i18n="co_tab_mobile">Mobile Money</strong><small>Easypaisa · JazzCash</small></div>
           <div class="pay-tab" data-pay="crypto"><span class="ic">🪙</span><strong data-i18n="co_tab_crypto">Crypto</strong><small>USDT · BTC</small></div>
@@ -373,6 +403,12 @@ a{color:inherit;text-decoration:none}
               <img src="../img/pay/btc-qr.png" alt="BTC QR" style="width:170px;border-radius:12px;border:1px solid var(--border)">
             </div>
           </div>
+          <div class="file-row">
+            <label style="font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:7px">📤 Upload payment screenshot *</label>
+            <input type="file" id="cryptoProof" accept="image/*,.pdf">
+            <img class="proof-preview" id="cryptoProofPreview" alt="Payment screenshot preview">
+            <div class="file-hint">After uploading the screenshot, your order goes to Review.</div>
+          </div>
           <button class="btn btn-primary" id="cryptoDoneBtn" style="width:100%;margin-top:8px" data-i18n="co_sent">✅ I've sent the payment</button>
         </div>
 
@@ -389,8 +425,9 @@ a{color:inherit;text-decoration:none}
             <div style="font-size:.78rem;color:var(--muted);margin-top:6px" data-i18n="co_scan_bank">🏦 Scan with any bank app</div>
           </div>
           <div class="file-row">
-            <label style="font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:7px" data-i18n="lbl_upload_bank">📤 Upload payment receipt (screenshot / PDF)</label>
+            <label style="font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:7px" data-i18n="lbl_upload_bank">📤 Upload payment screenshot *</label>
             <input type="file" id="bankProof" accept="image/*,.pdf">
+            <img class="proof-preview" id="bankProofPreview" alt="Payment screenshot preview">
             <div class="file-hint" data-i18n="file_hint">JPG, PNG or PDF · max 5 MB</div>
           </div>
           <button class="btn btn-primary" id="bankDoneBtn" style="width:100%" data-i18n="co_sent">✅ I've sent the payment</button>
@@ -437,8 +474,9 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
           <div class="file-row">
-            <label style="font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:7px" data-i18n="lbl_upload_mobile">📤 Upload payment receipt (screenshot)</label>
+            <label style="font-size:.85rem;font-weight:600;color:var(--muted);display:block;margin-bottom:7px" data-i18n="lbl_upload_mobile">📤 Upload payment screenshot *</label>
             <input type="file" id="mobileProof" accept="image/*,.pdf">
+            <img class="proof-preview" id="mobileProofPreview" alt="Payment screenshot preview">
             <div class="file-hint" data-i18n="file_hint">JPG, PNG or PDF · max 5 MB</div>
           </div>
           <button class="btn btn-primary" id="mobileDoneBtn" style="width:100%" data-i18n="co_sent">✅ I've sent the payment</button>
@@ -455,19 +493,19 @@ a{color:inherit;text-decoration:none}
       <div class="card">
         <div class="confirm-hero">
           <div class="big">🎉</div>
-          <h2 data-i18n="co_done_h">Order received!</h2>
-          <p data-i18n="co_done_p">Thank you for your purchase. Our team will verify your payment and activate your lifetime license — usually within a few hours.</p>
+          <h2>⏳ In Review</h2>
+          <p>Your order with the payment screenshot is now in <strong>Review</strong>. When the admin approves it, a license key for exactly the duration you selected will appear in your account.</p>
         </div>
         <div class="order-id-box">
           <div class="lbl" data-i18n="lbl_order_id">Order ID</div>
           <div class="val" id="orderIdShow">—</div>
         </div>
-        <div style="text-align:center;margin-bottom:8px"><span class="status-badge pending" id="orderStatusShow" data-i18n="co_pending">⏳ Pending verification</span></div>
+        <div style="text-align:center;margin-bottom:8px"><span class="status-badge pending" id="orderStatusShow">⏳ In Review</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_plan">Plan</span><span class="v" id="donePlan">—</span></div>
         <div class="kv"><span class="k">Shop category</span><span class="v" id="doneCategory">—</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_amount">Amount</span><span class="v" id="doneAmount">—</span></div>
         <div class="kv"><span class="k" data-i18n="lbl_method">Payment method</span><span class="v" id="doneMethod">—</span></div>
-        <div class="note" style="margin-top:18px" data-i18n="co_done_note">📩 You'll receive your <strong>license key by email</strong> once the payment is verified. You can also track the status anytime in your <a href="../dashboard/" style="color:var(--gold-lt);font-weight:600">dashboard</a>.</div>
+        <div class="note" style="margin-top:18px">📩 After admin approval, your <strong>license key will show in your site account (dashboard)</strong>. You can also track the status there: <a href="../dashboard/" style="color:var(--gold-lt);font-weight:600">dashboard</a>.</div>
         <div class="btn-row">
           <a href="../dashboard/" class="btn btn-primary" data-i18n="co_go_dash">Go to Dashboard →</a>
           <a href="../index.html" class="btn btn-ghost" data-i18n="back_home">← Back to Home</a>
@@ -486,6 +524,7 @@ a{color:inherit;text-decoration:none}
 <div id="coToast"></div>
 
 <script src="/i18n.js"></script>
+<script src="../prices.js"></script>
 <script src="../cart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -537,8 +576,8 @@ a{color:inherit;text-decoration:none}
     var pr = (window.ShopcosCart && ShopcosCart.priceInCur) ? ShopcosCart.priceInCur(cart) : null;
     var bigHtml = pr ? pr.big : ('$' + fmt(cart.usd) + ' <span style="font-size:1rem">USD</span>');
     var subHtml = pr ? pr.sub : ('Rs ' + fmt(cart.pkr) + ' PKR');
-    setHtml('#pane-plan .order-price .usd', 'planUsd', bigHtml);
-    setHtml('#pane-plan .order-price .pkr', 'planPkr', subHtml);
+    setHtml('#pane-duration .order-price .usd', 'planUsd', bigHtml);
+    setHtml('#pane-duration .order-price .pkr', 'planPkr', subHtml);
     var tot = (window.ShopcosCart && ShopcosCart.totalInCur) ? ShopcosCart.totalInCur(cart) : ('$' + fmt(cart.usd) + '<small>Rs ' + fmt(cart.pkr) + ' PKR</small>');
     setHtml('.total-row .v', 'totalUsd', tot);
     var payMain, paySub;
@@ -550,8 +589,8 @@ a{color:inherit;text-decoration:none}
       payMain = (syms[cc] || cc) + ' ' + fmt(Math.round(cart.usd * (rates[cc] || 1))) + ' ' + cc;
       paySub = '$' + fmt(cart.usd) + ' USD';
     }
-    setHtml('#pane-payment .sub strong', 'payUsd', payMain);
-    setHtml('#pane-payment .sub > span', 'payPkr', '(' + paySub + ')');
+    if (el('payMainWrap')) el('payMainWrap').textContent = payMain;
+    if (el('paySubWrap')) el('paySubWrap').textContent = '(' + paySub + ')';
     document.querySelectorAll('.payUsdEcho').forEach(function(x){ x.textContent = fmt(cart.usd); });
     document.querySelectorAll('.payPkrEcho').forEach(function(x){ x.textContent = fmt(cart.pkr); });
   }
@@ -588,7 +627,7 @@ a{color:inherit;text-decoration:none}
   function gotoStep(name){
     document.querySelectorAll('.step-pane').forEach(function(p){ p.classList.remove('active'); });
     el('pane-' + name).classList.add('active');
-    var order = ['plan','account','payment','done'];
+    var order = ['software','duration','account','payment','done'];
     var idx = order.indexOf(name);
     document.querySelectorAll('#stepsBar .step').forEach(function(s){
       var si = order.indexOf(s.getAttribute('data-s'));
@@ -598,64 +637,166 @@ a{color:inherit;text-decoration:none}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------- purchasing: software -> duration (hina, 2026-12-15) ---------- */
+  var selectedSoftware = null, selectedDuration = null;
+  var trialUsed = {}; // softwareId -> true once account history is checked
+
+  function durLabel(d){
+    return ({ '7days':'7-day FREE trial', '15days':'15 days', '1month':'30 days (1 month)',
+      '6months':'6 months', '1year':'1 year', 'lifetime':'Lifetime' })[d] || d;
+  }
+  function renderSoftwareGrid(){
+    var grid = el('softwareGrid');
+    if (!grid || !window.ShopcosPrices) return;
+    grid.innerHTML = ShopcosPrices.SOFTWARE.map(function(sw){
+      var from = ShopcosPrices.price(sw.id, '1month');
+      var sub = sw.comingSoon ? 'Coming soon — price not set yet'
+        : (from ? 'Rs ' + fmt(from.pkr) + '/month · 7-day free trial (once only)' : '');
+      return '<button type="button" class="pick-card' + (selectedSoftware === sw.id ? ' selected' : '') + '"' +
+        ' data-software="' + sw.id + '"' + (sw.comingSoon ? ' disabled' : '') + '>' +
+        (sw.comingSoon ? '<span class="pick-badge">Coming Soon</span>' : '') +
+        '<span class="pick-tag">' + sw.tag + '</span>' +
+        '<span class="pick-name">' + esc(sw.name) + '</span>' +
+        '<span class="pick-sub">' + esc(sub) + '</span></button>';
+    }).join('');
+    grid.querySelectorAll('[data-software]').forEach(function(b){
+      b.addEventListener('click', function(){ selectSoftware(b.getAttribute('data-software')); });
+    });
+    el('toDuration').disabled = !selectedSoftware;
+  }
+  function selectSoftware(id){
+    var sw = window.ShopcosPrices && ShopcosPrices.softwareById(id);
+    if (!sw || sw.comingSoon) return;
+    selectedSoftware = id;
+    if (!selectedDuration || !ShopcosPrices.price(id, selectedDuration)) selectedDuration = '1month';
+    if (selectedDuration === '7days' && trialUsed[id]) selectedDuration = '1month';
+    syncCart();
+    renderSoftwareGrid();
+    renderDurationGrid();
+  }
+  function syncCart(){
+    if (!selectedSoftware || !selectedDuration || !window.ShopcosCart) return false;
+    if (!ShopcosCart.set(selectedSoftware, selectedDuration)) return false;
+    cart = ShopcosCart.get();
+    refDiscount = null;
+    var note = el('refDiscountNote'); if (note) note.style.display = 'none';
+    var sw = ShopcosPrices.softwareById(selectedSoftware);
+    el('planTag').textContent = sw.tag;
+    el('planName').textContent = sw.name;
+    el('planMeta').textContent = durLabel(selectedDuration) +
+      (selectedDuration === '7days' ? ' · once only' : ' · pay, upload the screenshot, then Review');
+    el('totalLabel').textContent = selectedDuration === '7days' ? 'Total (FREE trial)' : 'Total — pay exactly this amount';
+    // category lock follows the software (POS buyer may still change it)
+    var cat = el('coCategory');
+    if (cat && selectedSoftware !== 'starter') cat.value = sw.category;
+    refreshAmounts();
+    renderPaymentMode();
+    return true;
+  }
+  function renderDurationGrid(){
+    var grid = el('durationGrid');
+    if (!grid || !selectedSoftware || !window.ShopcosPrices) return;
+    var sw = ShopcosPrices.softwareById(selectedSoftware);
+    el('durationSub').innerHTML = '<b>' + esc(sw.name) + '</b> — select a duration. The 7-day trial is available <b>only once</b>.';
+    grid.innerHTML = ShopcosPrices.PURCHASE_DURATIONS.map(function(d){
+      var pr = ShopcosPrices.price(selectedSoftware, d);
+      if (!pr) return '<button type="button" class="pick-card" disabled><span class="pick-name">' + durLabel(d) + '</span><span class="pick-sub">Price not set yet</span></button>';
+      var used = d === '7days' && trialUsed[selectedSoftware];
+      var priceTxt = d === '7days' ? 'FREE' : 'Rs ' + fmt(pr.pkr) + ' / $' + fmt(pr.usd);
+      var sub = used ? 'Trial already used'
+        : d === '7days' ? 'Only once — never again'
+        : d === 'lifetime' ? 'One payment, yours forever' : 'Key runs for that many days, then expires';
+      return '<button type="button" class="pick-card' + (selectedDuration === d ? ' selected' : '') + '"' +
+        ' data-duration="' + d + '"' + (used ? ' disabled' : '') + '>' +
+        (d === '7days' ? '<span class="pick-badge">FREE · Once only</span>' : '') +
+        '<span class="pick-name">' + durLabel(d) + '</span>' +
+        '<span class="pick-price">' + priceTxt + '</span>' +
+        '<span class="pick-sub">' + sub + '</span></button>';
+    }).join('');
+    grid.querySelectorAll('[data-duration]').forEach(function(b){
+      b.addEventListener('click', function(){
+        selectedDuration = b.getAttribute('data-duration');
+        syncCart();
+        renderDurationGrid();
+      });
+    });
+    el('trialNote').textContent = trialUsed[selectedSoftware]
+      ? '⚠️ You have already used the 7-day trial for this software — please select a paid duration.'
+      : (user ? '' : 'ℹ️ Whether your trial is already used will be checked after login.');
+    el('toAccount').disabled = !cart;
+  }
+  function renderPaymentMode(){
+    var trial = selectedDuration === '7days';
+    var tp = el('trialPayPane'), tabs = el('payTabs');
+    if (tp) tp.style.display = trial ? 'block' : 'none';
+    if (tabs) tabs.style.display = trial ? 'none' : '';
+    document.querySelectorAll('.pay-pane').forEach(function(p){
+      if (trial) p.classList.remove('active');
+    });
+    if (!trial) {
+      var active = document.querySelector('.pay-tab.active');
+      var pane = active && el('pay-' + active.getAttribute('data-pay'));
+      if (pane) pane.classList.add('active');
+    }
+  }
+  // One-time trial: check every record the account can read. The durable
+  // record is trial_history (db/trial-history.sql); licenses/orders are
+  // the fallback until that SQL runs. Admin approval re-checks.
+  async function checkTrialUsed(){
+    if (!sb || !user || !window.ShopcosPrices) return;
+    var rows = [];
+    var queries = [
+      sb.from('trial_history').select('*').eq('user_id', user.id),
+      sb.from('licenses').select('type,plan,category,status').eq('user_id', user.id),
+      sb.from('orders').select('plan,duration,category,status').eq('user_id', user.id)
+    ];
+    for (var i = 0; i < queries.length; i++) {
+      try { var r = await queries[i]; if (!r.error && r.data) rows = rows.concat(r.data); } catch(e) {}
+    }
+    ShopcosPrices.SOFTWARE.forEach(function(sw){
+      trialUsed[sw.id] = ShopcosPrices.trialUsedInRows(rows, sw.id);
+    });
+    if (selectedDuration === '7days' && trialUsed[selectedSoftware]) {
+      selectedDuration = '1month';
+      syncCart();
+      toast('⚠️ Trial already used — please select a paid duration.');
+    }
+    renderDurationGrid();
+  }
+
   /* ---------- init ---------- */
   function init(){
-    cart = (window.ShopcosCart && ShopcosCart.get()) || null;
-    if (!cart) {
-      el('emptyCart').style.display = 'block';
-      el('checkoutFlow').style.display = 'none';
-      return;
-    }
-    el('emptyCart').style.display = 'none';
     el('checkoutFlow').style.display = 'block';
-
-    // fill plan summary — in the user's selected currency
-    var cc = (window.ShopcosCart && ShopcosCart.curCode) ? ShopcosCart.curCode() : 'USD';
-    var pr = (window.ShopcosCart && ShopcosCart.priceInCur) ? ShopcosCart.priceInCur(cart) : null;
-    var bigHtml = pr ? pr.big : ('$' + fmt(cart.usd) + ' <span style="font-size:1rem">USD</span>');
-    var subHtml = pr ? pr.sub : ('Rs ' + fmt(cart.pkr) + ' PKR');
-    el('planTag').textContent = cart.tag;
-    el('planName').textContent = cart.name;
-    // Yearly plan (2026-11-29): swap the lifetime wording for the
-    // subscription wording. The data-i18n keys are swapped too, so the
-    // geo-language system localizes the new strings like everything else.
-    if (cart.planId === 'yearly') {
-      var pm = document.querySelector('#pane-plan .order-item .info p');
-      if (pm) { pm.setAttribute('data-i18n', 'co_plan_meta_yearly'); pm.textContent = '1-year subscription · Single shop · No AI included'; }
-      var cs = document.querySelector('[data-i18n="co_sub"]');
-      if (cs) { cs.setAttribute('data-i18n', 'co_sub_yearly'); cs.textContent = 'One payment for a full year. The key expires after 1 year.'; }
-      var ct = document.querySelector('[data-i18n="co_total"]');
-      if (ct) { ct.setAttribute('data-i18n', 'co_total_yearly'); ct.textContent = 'Total due today (for 1 year)'; }
-      if (window.shopcosSetLang) {
-        try { window.shopcosSetLang(localStorage.getItem('shopcos_lang') || 'en'); } catch(e) {}
-      }
+    cart = (window.ShopcosCart && ShopcosCart.get()) || null;
+    if (cart && window.ShopcosPrices && ShopcosPrices.softwareById(cart.planId) &&
+        !ShopcosPrices.softwareById(cart.planId).comingSoon) {
+      selectedSoftware = cart.planId;
+      selectedDuration = cart.duration || 'lifetime';
+      if (!ShopcosPrices.price(selectedSoftware, selectedDuration)) selectedDuration = '1month';
     }
-    el('planUsd').parentElement.innerHTML = bigHtml;
-    el('planPkr').parentElement.innerHTML = subHtml;
-    var tot = (window.ShopcosCart && ShopcosCart.totalInCur) ? ShopcosCart.totalInCur(cart) : ('$' + fmt(cart.usd) + '<small>Rs ' + fmt(cart.pkr) + ' PKR</small>');
-    el('totalUsd').parentElement.innerHTML = tot;
-    // payment step header
-    var payMain, paySub;
-    if (cc === 'USD') { payMain = '$' + fmt(cart.usd) + ' USD'; paySub = 'Rs ' + fmt(cart.pkr) + ' PKR'; }
-    else if (cc === 'PKR') { payMain = '₨ ' + fmt(cart.pkr) + ' PKR'; paySub = '$' + fmt(cart.usd) + ' USD'; }
-    else {
-      var rates = { EUR:0.92, GBP:0.79, INR:84, AED:3.67, SAR:3.75, BDT:119 };
-      var syms = { EUR:'€', GBP:'£', INR:'₹', AED:'د.إ', SAR:'ر.س', BDT:'৳' };
-      payMain = (syms[cc] || cc) + ' ' + fmt(Math.round(cart.usd * (rates[cc] || 1))) + ' ' + cc;
-      paySub = '$' + fmt(cart.usd) + ' USD';
-    }
-    el('payUsd').parentElement.innerHTML = payMain;
-    el('payPkr').parentElement.innerHTML = '(' + paySub + ')';
-    document.querySelectorAll('.payUsdEcho').forEach(function(s){ s.textContent = fmt(cart.usd); });
-    document.querySelectorAll('.payPkrEcho').forEach(function(s){ s.textContent = fmt(cart.pkr); });
+    renderSoftwareGrid();
+    if (selectedSoftware) { syncCart(); renderDurationGrid(); }
     el('usdtAddr').textContent = USDT_ADDRESS;
-
-    // Bind pay tabs FIRST (before supabase - so buttons always work)
+    if (window.ShopcosPrices) ShopcosPrices.onReady(function(){
+      renderSoftwareGrid();
+      if (selectedSoftware) { syncCart(); renderDurationGrid(); }
+    });
+    var langSel = el('langSelect');
+    if (langSel) langSel.addEventListener('change', function(){
+      if (window.shopcosSetLang) window.shopcosSetLang(langSel.value, true);
+      renderSoftwareGrid();
+      if (selectedSoftware) renderDurationGrid();
+    });
+    // Navigation must work even if the Supabase CDN is slow/blocked.
+    el('toDuration').addEventListener('click', function(){ if (selectedSoftware) gotoStep('duration'); });
+    el('backToSoftware').addEventListener('click', function(){ gotoStep('software'); });
+    el('toAccount').addEventListener('click', function(){ gotoStep('account'); });
+    ['backToPlan1','backToPlan2','backToPlan3'].forEach(function(id){
+      var b = el(id); if (b) b.addEventListener('click', function(){ gotoStep('duration'); });
+    });
     bindPayTabs();
-    // supabase (non-blocking)
     if (typeof supabase === 'undefined') { setTimeout(initSupabase, 500); }
     else { initSupabase(); }
-    return; // rest moved to initSupabase
   }
   function bindPayTabs(){
     if (window._payTabsBound) return;
@@ -721,7 +862,7 @@ a{color:inherit;text-decoration:none}
     var logged = !!user;
     el('acctLoggedIn').style.display = logged ? 'block' : 'none';
     el('acctLoginForm').style.display = logged ? 'none' : 'block';
-    if (logged) { el('acctEmailShow').textContent = user.email; applyReferralDiscount(); }
+    if (logged) { el('acctEmailShow').textContent = user.email; if (selectedDuration !== '7days') applyReferralDiscount(); checkTrialUsed(); }
   }
 
   /* ---------- order placement ---------- */
@@ -744,7 +885,16 @@ a{color:inherit;text-decoration:none}
   async function placeOrder(paymentMethod, proofFile){
     if (placing) return;
     if (!user) { toast('🔒 Please log in first.'); gotoStep('account'); return; }
-    if (!cart) { toast('🛒 Your cart is empty.'); return; }
+    if (!cart || !selectedSoftware || !selectedDuration) { toast('⚠ Please select a software and duration first.'); gotoStep('software'); return; }
+    var isTrial = selectedDuration === '7days';
+    if (isTrial && trialUsed[selectedSoftware]) {
+      toast('⚠️ Trial already used for this software — please select a paid duration.');
+      gotoStep('duration'); return;
+    }
+    if (!isTrial && paymentMethod !== 'card' && !proofFile) {
+      toast('⚠ Please upload your payment screenshot — your order goes to Review after upload.');
+      return;
+    }
     // Category lock (2026-11-21): a category MUST be picked before paying —
     // it is a one-time choice and unlocks only that portion of the software.
     var catSel = el('coCategory');
@@ -754,13 +904,21 @@ a{color:inherit;text-decoration:none}
       if (catSel) { catSel.focus(); catSel.scrollIntoView({ behavior:'smooth', block:'center' }); }
       return;
     }
+    var phoneVal = (el('coPhone') ? el('coPhone').value.trim() : '');
+    if (!phoneVal) { toast('⚠ Phone / WhatsApp number is required.'); if (el('coPhone')) el('coPhone').focus(); gotoStep('duration'); return; }
     placing = true;
 
-    var proofPath = null;
+    var proofPath = null, proofFlag = '';
     if (proofFile) {
-      toast('⏳ Uploading receipt…');
+      toast('⏳ Uploading payment screenshot…');
       proofPath = await uploadProof(proofFile);
       if (proofPath === 'TOO_LARGE') { placing = false; return; }
+      if (!proofPath) {
+        // Storage not ready (db/orders-schema.sql bucket) — never lose the
+        // screenshot silently: flag it on the order for admin follow-up.
+        if (!confirm('⚠️ Screenshot upload nahi ho saka / could not upload.\n\nOrder phir bhi Review mein bhejein? Admin aap se WhatsApp par screenshot mangega.\nSubmit anyway? The admin will ask for the screenshot on WhatsApp.')) { placing = false; return; }
+        proofFlag = '⚠️ SCREENSHOT UPLOAD FAILED — ask customer on WhatsApp';
+      }
     }
 
     toast('⏳ Placing your order…');
@@ -768,19 +926,34 @@ a{color:inherit;text-decoration:none}
       user_id: user.id,
       user_email: user.email,
       plan: cart.planId,
+      duration: cart.duration || (cart.planId === 'yearly' ? '1year' : 'lifetime'),
+      phone: phoneVal,
+      city: (el('coCity') ? el('coCity').value.trim() : '') || null,
       category: category,
       amount_usd: cart.usd,
       amount_pkr: cart.pkr,
       payment_method: paymentMethod,
-      status: 'pending',
+      status: 'review',
       proof_url: proofPath,
       notes: [
-        proofFile && !proofPath ? 'receipt upload failed — customer will send via support' : '',
+        proofFlag,
         refDiscount ? ('Referral ' + refDiscount.code + ': ' + refDiscount.pct + '% OFF applied (was $' + fmt(refDiscount.origUsd) + ' / Rs ' + fmt(refDiscount.origPkr) + ')') : ''
       ].filter(Boolean).join(' · ') || null
     };
     try {
       var res = await sb.from('orders').insert(payload).select('id').single();
+      if (res.error && /phone|city/.test(res.error.message || '')) {
+        payload.notes = ((payload.notes ? payload.notes + ' · ' : '') + 'Phone: ' + payload.phone + (payload.city ? ' · City: ' + payload.city : ''));
+        delete payload.phone; delete payload.city;
+        res = await sb.from('orders').insert(payload).select('id').single();
+      }
+      if (res.error && /duration/.test(res.error.message || '')) {
+        // orders.duration column not added yet (db/orders-duration.sql) —
+        // keep the chosen duration in notes, never lose the order.
+        payload.notes = ((payload.notes ? payload.notes + ' · ' : '') + 'Duration: ' + payload.duration);
+        delete payload.duration;
+        res = await sb.from('orders').insert(payload).select('id').single();
+      }
       if (res.error && /category/.test(res.error.message || '')) {
         // orders.category column not added yet (db/licenses-category.sql) —
         // never lose the order: keep the pick in the notes and retry.
@@ -788,18 +961,37 @@ a{color:inherit;text-decoration:none}
         delete payload.category;
         res = await sb.from('orders').insert(payload).select('id').single();
       }
+      if (res.error && /status|plan|payment_method/.test(res.error.message || '')) {
+        // db/orders-purchasing.sql not run yet — keep the order, note it.
+        payload.notes = ((payload.notes ? payload.notes + ' · ' : '') +
+          'Software: ' + payload.plan + ' · Duration: ' + (payload.duration || '') + ' · Method: ' + payload.payment_method + ' · Status: review');
+        if (['starter','business','professional','enterprise'].indexOf(payload.plan) < 0) payload.plan = 'starter';
+        if (['card','crypto','bank','easypaisa','jazzcash'].indexOf(payload.payment_method) < 0) payload.payment_method = 'easypaisa';
+        payload.status = 'pending';
+        res = await sb.from('orders').insert(payload).select('id').single();
+      }
       if (res.error) throw res.error;
       var oid = res.data.id;
+      // One-time trial: claim the durable history row (unique per
+      // account+software). If it already exists, admin approval is blocked.
+      if (isTrial) {
+        try {
+          await sb.from('trial_history').insert({
+            user_id: user.id, email: user.email, software: selectedSoftware,
+            source: 'checkout', source_id: String(oid)
+          });
+        } catch(e) { /* table not created yet — admin re-checks licenses/orders */ }
+      }
       // clear cart
       if (window.ShopcosCart) ShopcosCart.clear();
       // confirmation
       el('orderIdShow').textContent = oid;
-      el('donePlan').textContent = cart.tag + ' ' + cart.name + (cart.planId === 'yearly' ? ' — 1 Year' : ' — Lifetime');
+      el('donePlan').textContent = cart.tag + ' ' + cart.name + ' — ' + ((window.ShopcosPrices && ShopcosPrices.DURATIONS[cart.duration]) ? ShopcosPrices.DURATIONS[cart.duration].label : (cart.planId === 'yearly' ? '1 Year' : 'Lifetime'));
       el('doneCategory').textContent = (CAT_NAMES[category] || category) + ' 🔒';
       el('doneAmount').textContent = '$' + fmt(cart.usd) + ' USD (Rs ' + fmt(cart.pkr) + ' PKR)';
-      el('doneMethod').textContent = {card:'💳 Card',crypto:'🪙 Crypto (USDT)',bank:'🏦 Bank Transfer',easypaisa:'📱 Easypaisa',jazzcash:'📱 JazzCash'}[paymentMethod] || paymentMethod;
+      el('doneMethod').textContent = {card:'💳 Card',crypto:'🪙 Crypto (USDT)',bank:'🏦 Bank Transfer',easypaisa:'📱 Easypaisa',jazzcash:'📱 JazzCash',free_trial:'🎁 Free Trial'}[paymentMethod] || paymentMethod;
       gotoStep('done');
-      toast('🎉 Order placed successfully!');
+      toast('⏳ Order submitted — now in Review.');
     } catch(e) {
       console.error(e);
       toast('❌ Could not place order: ' + (e.message || 'try again'));
@@ -809,10 +1001,18 @@ a{color:inherit;text-decoration:none}
 
   /* ---------- events ---------- */
   function wireEvents(){
-    el('toAccount').addEventListener('click', function(){ gotoStep('account'); });
-    ['backToPlan1','backToPlan2','backToPlan3'].forEach(function(id){
-      el(id).addEventListener('click', function(){ gotoStep('plan'); });
+    // payment screenshot previews
+    [['cryptoProof','cryptoProofPreview'],['bankProof','bankProofPreview'],['mobileProof','mobileProofPreview']].forEach(function(pair){
+      var inp = el(pair[0]), img = el(pair[1]);
+      if (!inp || !img) return;
+      inp.addEventListener('change', function(){
+        var f = inp.files && inp.files[0];
+        if (f && /^image\//.test(f.type)) { img.src = URL.createObjectURL(f); img.style.display = 'block'; }
+        else { img.removeAttribute('src'); img.style.display = 'none'; }
+      });
     });
+    var trialBtn = el('trialDoneBtn');
+    if (trialBtn) trialBtn.addEventListener('click', function(){ placeOrder('free_trial', null); });
     el('toPayment').addEventListener('click', function(){
       if (!user) { toast('🔒 Please log in first.'); return; }
       gotoStep('payment');
@@ -848,16 +1048,8 @@ a{color:inherit;text-decoration:none}
       if (res.error) { msg.classList.add('err'); msg.textContent = res.error.message; }
       else {
         msg.classList.add('ok'); msg.textContent = '✅ Account created! Check your email to verify.';
-        try {
-          var uid = res.data.user && res.data.user.id;
-          if (uid) {
-            await sb.from('licenses').insert({
-              user_id: uid, email: email, type: 'trial', status: 'active',
-              license_key: 'TRIAL-' + Math.random().toString(36).slice(2,10).toUpperCase(),
-              trial_ends_at: new Date(Date.now() + 7*86400000).toISOString()
-            });
-          }
-        } catch(e){ /* trial row optional — don't block */ }
+        // No auto-trial: 7-day trial is one-time per software and goes
+        // through purchasing -> Review -> admin approval (hina, 2026-12-15).
       }
     });
 
@@ -909,7 +1101,7 @@ a{color:inherit;text-decoration:none}
       var v = e.target.value.replace(/\D/g,'').slice(0,4);
       e.target.value = v.length > 2 ? v.slice(0,2) + '/' + v.slice(2) : v;
     });
-    el('cryptoDoneBtn').addEventListener('click', function(){ placeOrder('crypto', null); });
+    el('cryptoDoneBtn').addEventListener('click', function(){ placeOrder('crypto', el('cryptoProof').files[0] || null); });
 
     // bank
     el('bankDoneBtn').addEventListener('click', function(){
@@ -934,7 +1126,6 @@ a{color:inherit;text-decoration:none}
   else init();
 })();
 </script>
-<script src="/cookie-consent.js" defer></script>
 <script src="/mobile.js" defer></script>
 </body>
 </html>
