@@ -94,6 +94,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;white-space:nowrap}
 .b-trial{background:rgba(59,130,246,.14);color:#93c5fd;border:1px solid rgba(59,130,246,.3)}
 .b-lifetime{background:rgba(245,183,63,.14);color:var(--gold-lt);border:1px solid rgba(245,183,63,.35)}
+.b-yearly{background:rgba(45,212,191,.13);color:#5eead4;border:1px solid rgba(45,212,191,.35)}
 .b-active{background:rgba(52,211,153,.13);color:var(--green);border:1px solid rgba(52,211,153,.3)}
 .b-revoked{background:rgba(248,113,113,.13);color:var(--red);border:1px solid rgba(248,113,113,.35)}
 .b-suspended{background:rgba(245,183,63,.13);color:#f5b73f;border:1px solid rgba(245,183,63,.4)}
@@ -259,6 +260,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="nav-link" data-sec="users"><span class="ico">👥</span><span class="txt">Users &amp; Licenses</span></div>
     <div class="nav-link" data-sec="create"><span class="ico">🔑</span><span class="txt">Create License</span></div>
     <div class="nav-link" data-sec="requests"><span class="ico">📨</span><span class="txt">Activation Requests</span><span class="badge" id="reqBadge" style="display:none"></span></div>
+    <div class="nav-link" data-sec="payments"><span class="ico">💳</span><span class="txt">Payments</span></div>
     <div class="nav-link" data-sec="remote"><span class="ico">📢</span><span class="txt">Remote Config</span></div>
     <div class="nav-link" data-sec="notif"><span class="ico">🔔</span><span class="txt">Notifications</span><span class="badge" id="notifBadge" style="display:none"></span></div>
     <div class="nav-link" data-sec="outreach"><span class="ico">📣</span><span class="txt">Outreach</span></div>
@@ -313,10 +315,11 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <!-- ORDERS -->
     <div class="section" id="sec-orders">
       <div class="card">
-        <h2>🧾 Customer orders</h2>
-        <p style="color:var(--muted);font-size:.92rem;margin-bottom:18px">Orders placed through the website checkout. Verify the payment, then activate the lifetime license.</p>
+        <h2>🧾 Orders — Review Queue</h2>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:18px">Purchasing orders with payment screenshots. Check the screenshot, amount, software and duration — Approve generates a license key for exactly that duration in the customer account. Reject asks for a reason.</p>
         <div class="toolbar">
           <select class="filter" id="orderStatusFilter">
+            <option value="review">⏳ In Review</option>
             <option value="pending">Pending</option>
             <option value="">All statuses</option>
             <option value="paid">Paid</option>
@@ -327,7 +330,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </div>
         <div class="table-wrap"><table>
           <thead><tr>
-            <th>Order</th><th>Customer</th><th>Plan</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th>Actions</th>
+            <th>Order / Screenshot</th><th>Customer</th><th>Software / Duration</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th>Actions</th>
           </tr></thead>
           <tbody id="ordersBody"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
         </table></div>
@@ -344,7 +347,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </div>
         <div class="table-wrap"><table>
           <thead><tr>
-            <th>Email</th><th>Shop</th><th>Phone</th><th>Category</th><th>Plan</th><th>Date</th><th>Status</th><th>Actions</th>
+            <th>Email</th><th>Shop</th><th>Phone</th><th>Category</th><th>Plan</th><th>Duration / Amount</th><th>Date</th><th>Status</th><th>Actions</th>
           </tr></thead>
           <tbody id="reqBody"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
         </table></div>
@@ -380,6 +383,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
             <option value="">All types</option>
             <option value="trial">Trial</option>
             <option value="lifetime">Lifetime</option>
+            <option value="yearly">Yearly</option>
           </select>
           <select class="filter" id="statusFilter">
             <option value="">All statuses</option>
@@ -392,9 +396,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </div>
         <div class="table-wrap"><table>
           <thead><tr>
-            <th>Email</th><th>Shop / Brand</th><th>Phone</th><th>Signed up</th><th>License key</th><th>Type</th><th>Plan</th><th>Status</th><th>Trial ends</th><th>Actions</th>
+            <th>Email</th><th>Name / Shop</th><th>Phone</th><th>Location</th><th>Activated</th><th>License key</th><th>Type / Duration</th><th>Plan</th><th>Status</th><th>Expiry</th><th>Actions</th>
           </tr></thead>
-          <tbody id="usersBody"><tr><td colspan="10" class="empty">Loading…</td></tr></tbody>
+          <tbody id="usersBody"><tr><td colspan="11" class="empty">Loading…</td></tr></tbody>
         </table></div>
       </div>
     </div>
@@ -402,8 +406,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <!-- CREATE LICENSE -->
     <div class="section" id="sec-create">
       <div class="card" style="max-width:560px">
-        <h2>🔑 Create lifetime license</h2>
-        <p style="color:var(--muted);font-size:.92rem;margin-bottom:20px">Generate a paid lifetime license key for a customer after payment is confirmed. The key is saved to the <b>licenses</b> table.</p>
+        <h2>🔑 Create license</h2>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:20px">Generate a paid license key for a customer after payment is confirmed — <b>Lifetime</b>, or the <b>Yearly</b> subscription (Rs 10,000, 1 year, key expires). The key is saved to the <b>licenses</b> table.</p>
         <div class="field">
           <label>Customer email</label>
           <input type="email" id="newLicEmail" placeholder="customer@example.com">
@@ -419,17 +423,35 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         <div class="field">
           <label>License type</label>
           <select id="newLicType">
-            <option value="lifetime">Lifetime (paid)</option>
+            <option value="7days">7 days</option>
+            <option value="15days">15 days</option>
+            <option value="1month">1 month (30 days)</option>
+            <option value="6months">6 months (180 days)</option>
+            <option value="lifetime" selected>Lifetime (paid — period kabhi khatam nahi)</option>
+            <option value="yearly">Yearly (1 year — Rs 15,000, key expires)</option>
             <option value="trial">Trial (7 days)</option>
           </select>
+          <p style="color:var(--muted);font-size:.88rem;margin:6px 0 0">Jo duration select karenge, usi ki license key user ke site account (dashboard) mein show hogi. User roz software kholte waqt wohi key copy karke lagayega (daily key) — period khatam ho to key kaam nahi karegi.</p>
         </div>
         <div class="field" id="planField">
           <label>Plan</label>
           <select id="newLicPlan">
-            <option value="starter">🌱 Starter — Rs 25,000 / $90</option>
-            <option value="business" selected>💼 Business — Rs 40,000 / $145</option>
-            <option value="professional">🚀 Professional — Rs 80,000 / $290</option>
-            <option value="enterprise">🏢 Enterprise — Rs 150,000 / $545</option>
+            <option value="yearly" data-plan-label="yearly">📅 Yearly — Rs 10,000 / $36 · 1 year · No AI</option>
+            <option value="starter" data-plan-label="starter">🌱 Starter — Rs 25,000 / $90</option>
+            <option value="business" selected data-plan-label="business">💼 Business — Rs 40,000 / $145</option>
+            <option value="professional" data-plan-label="professional">🚀 Professional — Rs 80,000 / $290</option>
+            <option value="enterprise" data-plan-label="enterprise">🏢 Distribution — Rs 150,000 / $545 · Rs 5,000/month</option>
+          </select>
+        </div>
+        <div class="field" id="categoryField">
+          <label>Shop category — 🔒 one-time lock (sirf ye category unlock hogi, baqi locked rahengi; customer baad mein change nahi kar sakta)</label>
+          <select id="newLicCategory">
+            <option value="kiryana" selected>🏪 Kiryana / General Store</option>
+            <option value="medical">💊 Medical Store</option>
+            <option value="garments">👕 Garments Shop</option>
+            <option value="mobile">📱 Mobile Shop</option>
+            <option value="restaurant">🍽️ Restaurant</option>
+            <option value="wholesale">🏬 Wholesale / Supermarket</option>
           </select>
         </div>
         <div class="field">
@@ -449,6 +471,20 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
         </div>
       </div>
     </div>
+    <!-- PAYMENTS (admin-editable prices, hina 2026-12-15) -->
+    <div class="section" id="sec-payments">
+      <div class="card">
+        <h2>💳 Payments — Prices</h2>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:6px">Yahan jo price edit karke <b>Save</b> karengi, wahi price <b>har jagah</b> ho jayegi — homepage cards, cart, checkout, dashboard, downloads aur software ki request screen. Site dobara publish karne ki zaroorat nahi.</p>
+        <p id="payStoreNote" style="font-size:.9rem;margin-bottom:14px"></p>
+        <div id="payTableWrap"><p class="hint">Loading prices…</p></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="paySaveBtn">💾 Save all prices</button>
+          <span id="payMsg" style="font-size:.92rem"></span>
+        </div>
+      </div>
+    </div>
+
     <!-- REMOTE CONFIG -->
     <div class="section" id="sec-remote">
       <div class="card" style="max-width:640px">
@@ -672,10 +708,11 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <label>Plan</label>
       <select id="planPick">
         <option value="">— No plan —</option>
-        <option value="starter">🌱 Starter — Rs 25,000 / $90</option>
-        <option value="business">💼 Business — Rs 40,000 / $145</option>
-        <option value="professional">🚀 Professional — Rs 80,000 / $290</option>
-        <option value="enterprise">🏢 Enterprise — Rs 150,000 / $545</option>
+        <option value="yearly" data-plan-label="yearly">📅 Yearly — Rs 10,000 / $36 · 1 year · No AI</option>
+        <option value="starter" data-plan-label="starter">🌱 Starter — Rs 25,000 / $90</option>
+        <option value="business" data-plan-label="business">💼 Business — Rs 40,000 / $145</option>
+        <option value="professional" data-plan-label="professional">🚀 Professional — Rs 80,000 / $290</option>
+        <option value="enterprise" data-plan-label="enterprise">🏢 Distribution — Rs 150,000 / $545 · Rs 5,000/month</option>
       </select>
     </div>
     <div class="modal-btns">
@@ -711,6 +748,7 @@ a=bw(aw(t.messages[0].data)[1][0].data);n=Pw({deps:[1],location:r[a].location,ty
 t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="array";return R(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return Ek(Ug(e,t),t);case"slk":;case"sylk":return Ek(Ql.from_sheet(e.Sheets[e.SheetNames[n]],t,e),t);case"htm":;case"html":return Ek(Sb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return Ck(Uk(e.Sheets[e.SheetNames[n]],t),t);case"csv":return Ek(Mk(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return Ek(eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return _k(ql.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return Ek(to.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return Ek(Ko(e.Sheets[e.SheetNames[n]],t),t);case"eth":return Ek(ro.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return Ek(Hb(e,t),t);case"wk1":return _k(no.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return _k(no.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return _k(kb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return yk(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return kk(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function Ok(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function Ik(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return xk(e,a)}function Rk(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return Sk(e,a)}function Nk(e,r,t,a){var n=t||{};n.type="file";n.file=e;Ok(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return er.writeFile(e,xk(r,n),i)}function Fk(e,r,t,a,n,i,s){var f=Wa(t);var l=s.defval,o=s.raw||!Object.prototype.hasOwnProperty.call(s,"raw");var c=true,h=e["!data"]!=null;var u=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(u,"__rowNum__",{value:t,enumerable:false})}catch(d){u.__rowNum__=t}else u.__rowNum__=t}if(!h||e["!data"][t])for(var v=r.s.c;v<=r.e.c;++v){var p=h?(e["!data"][t]||[])[v]:e[a[v]+f];if(p==null||p.t===undefined){if(l===undefined)continue;if(i[v]!=null){u[i[v]]=l}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"b":;case"n":if(!p.z||!Le(p.z))break;m=vr(m);if(typeof m=="number")break;case"d":if(!(s&&(s.UTC||s.raw===false)))m=Fr(new Date(m));break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)u[i[v]]=null;else if(l!==undefined)u[i[v]]=l;else if(o&&m===null)u[i[v]]=null;else continue}else{u[i[v]]=(p.t==="n"&&typeof s.rawNumbers==="boolean"?s.rawNumbers:o)?m:tn(p,m,s)}if(m!=null)c=false}}return{row:u,isempty:c}}function Dk(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var l={s:{r:0,c:0},e:{r:0,c:0}};var o=r||{};var c=o.range!=null?o.range:e["!ref"];if(o.header===1)a=1;else if(o.header==="A")a=2;else if(Array.isArray(o.header))a=3;else if(o.header==null)a=0;switch(typeof c){case"string":l=en(c);break;case"number":l=en(e["!ref"]);l.s.r=c;break;default:l=c;}if(a>0)n=0;var h=Wa(l.s.r);var u=[];var d=[];var v=0,p=0;var m=e["!data"]!=null;var g=l.s.r,b=0;var w={};if(m&&!e["!data"][g])e["!data"][g]=[];var k=o.skipHidden&&e["!cols"]||[];var A=o.skipHidden&&e["!rows"]||[];for(b=l.s.c;b<=l.e.c;++b){if((k[b]||{}).hidden)continue;u[b]=$a(b);t=m?e["!data"][g][b]:e[u[b]+h];switch(a){case 1:i[b]=b-l.s.c;break;case 2:i[b]=u[b];break;case 3:i[b]=o.header[b-l.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=tn(t,null,o);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[b]=f;}}for(g=l.s.r+n;g<=l.e.r;++g){if((A[g]||{}).hidden)continue;var T=Fk(e,l,g,u,a,i,o);if(T.isempty===false||(a===1?o.blankrows!==false:!!o.blankrows))d[v++]=T.row}d.length=v;return d}var Pk=/"/g;function Lk(e,r,t,a,n,i,s,f,l){var o=true;var c=[],h="",u=Wa(t);var d=e["!data"]!=null;var v=d&&e["!data"][t]||[];for(var p=r.s.c;p<=r.e.c;++p){if(!a[p])continue;var m=d?v[p]:e[a[p]+u];if(m==null)h="";else if(m.v!=null){o=false;h=""+(l.rawNumbers&&m.t=="n"?m.v:tn(m,null,l));for(var g=0,b=0;g!==h.length;++g)if((b=h.charCodeAt(g))===n||b===i||b===34||l.forceQuotes){h='"'+h.replace(Pk,'""')+'"';break}if(h=="ID"&&f==0&&c.length==0)h='"ID"'}else if(m.f!=null&&!m.F){o=false;h="="+m.f;if(h.indexOf(",")>=0)h='"'+h.replace(Pk,'""')+'"'}else h="";c.push(h)}if(l.strip)while(c[c.length-1]==="")--c.length;if(l.blankrows===false&&o)return null;return c.join(s)}function Mk(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=0;for(var p=n.s.r;p<=n.e.r;++p){if((u[p]||{}).hidden)continue;o=Lk(e,n,p,c,s,l,i,v,a);if(o==null){continue}if(o||a.blankrows!==false)t.push((v++?f:"")+o)}return t.join("")}function Uk(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=Mk(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function Bk(e,r){var t="",a,n="";if(e==null||e["!ref"]==null)return[];var i=en(e["!ref"]),s="",f=[],l;var o=[];var c=e["!data"]!=null;for(l=i.s.c;l<=i.e.c;++l)f[l]=$a(l);for(var h=i.s.r;h<=i.e.r;++h){s=Wa(h);for(l=i.s.c;l<=i.e.c;++l){t=f[l]+s;a=c?(e["!data"][h]||[])[l]:e[t];n="";if(a===undefined)continue;else if(a.F!=null){t=a.F;if(!a.f)continue;n=a.f;if(t.indexOf(":")==-1)t=t+":"+t}if(a.f!=null)n=a.f;else if(r&&r.values===false)continue;else if(a.t=="z")continue;else if(a.t=="n"&&a.v!=null)n=""+a.v;else if(a.t=="b")n=a.v?"TRUE":"FALSE";else if(a.w!==undefined)n="'"+a.w;else if(a.v===undefined)continue;else if(a.t=="s")n="'"+a.v;else n=""+a.v;o[o.length]=t+"="+n}}return o}function Wk(e,r,t){var a=t||{};var n=e?e["!data"]!=null:a.dense;if(b!=null&&n==null)n=b;var i=+!a.skipHeader;var s=e||{};if(!e&&n)s["!data"]=[];var f=0,l=0;if(s&&a.origin!=null){if(typeof a.origin=="number")f=a.origin;else{var o=typeof a.origin=="string"?Ka(a.origin):a.origin;f=o.r;l=o.c}}var c={s:{c:0,r:0},e:{c:l,r:f+r.length-1+i}};if(s["!ref"]){var h=en(s["!ref"]);c.e.c=Math.max(c.e.c,h.e.c);c.e.r=Math.max(c.e.r,h.e.r);if(f==-1){f=h.e.r+1;c.e.r=f+r.length-1+i}}else{if(f==-1){f=0;c.e.r=r.length-1+i}}var u=a.header||[],d=0;var v=[];r.forEach(function(e,r){if(n&&!s["!data"][f+r+i])s["!data"][f+r+i]=[];if(n)v=s["!data"][f+r+i];ir(e).forEach(function(t){if((d=u.indexOf(t))==-1)u[d=u.length]=t;var o=e[t];var c="z";var h="";var p=n?"":$a(l+d)+Wa(f+r+i);var m=n?v[l+d]:s[p];if(o&&typeof o==="object"&&!(o instanceof Date)){if(n)v[l+d]=o;else s[p]=o}else{if(typeof o=="number")c="n";else if(typeof o=="boolean")c="b";else if(typeof o=="string")c="s";else if(o instanceof Date){c="d";if(!a.UTC)o=Dr(o);if(!a.cellDates){c="n";o=dr(o)}h=m!=null&&m.z&&Le(m.z)?m.z:a.dateNF||q[14]}else if(o===null&&a.nullError){c="e";o=0}if(!m){if(!n)s[p]=m={t:c,v:o};else v[l+d]=m={t:c,v:o}}else{m.t=c;m.v=o;delete m.w;delete m.R;if(h)m.z=h}if(h)m.z=h}})});c.e.c=Math.max(c.e.c,l+u.length-1);var p=Wa(f);if(n&&!s["!data"][f])s["!data"][f]=[];if(i)for(d=0;d<u.length;++d){if(n)s["!data"][f][d+l]={t:"s",v:u[d]};else s[$a(d+l)+p]={t:"s",v:u[d]}}s["!ref"]=Ja(c);return s}function zk(e,r){return Wk(null,e,r)}function Hk(e,r,t){if(typeof r=="string"){if(e["!data"]!=null){var a=Ka(r);if(!e["!data"][a.r])e["!data"][a.r]=[];return e["!data"][a.r][a.c]||(e["!data"][a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Hk(e,Ya(r));return Hk(e,$a(t||0)+Wa(r))}function Vk(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function $k(e,r){var t={SheetNames:[],Sheets:{}};if(e)Xk(t,e,r||"Sheet1");return t}function Xk(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0&&t.length<32){var i=t.match(/\d+$/);n=i&&+i[0]||0;var s=i&&t.slice(0,i.index)||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Fm(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Gk(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Vk(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function jk(e,r){e.z=r;return e}function Kk(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Yk(e,r,t){return Kk(e,"#"+r,t)}function Zk(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Jk(e,r,t,a){var n=typeof r!="string"?r:en(r);var i=typeof r=="string"?r:Ja(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var l=Hk(e,s,f);l.t="n";l.F=i;delete l.v;if(s==n.s.r&&f==n.s.c){l.f=t;if(a)l.D=true}}var o=Za(e["!ref"]);if(o.s.r>n.s.r)o.s.r=n.s.r;if(o.s.c>n.s.c)o.s.c=n.s.c;if(o.e.r<n.e.r)o.e.r=n.e.r;if(o.e.c<n.e.c)o.e.c=n.e.c;e["!ref"]=Ja(o);return e}var qk={encode_col:$a,encode_row:Wa,encode_cell:Ya,encode_range:Ja,decode_col:Va,decode_row:Ba,split_cell:ja,decode_cell:Ka,decode_range:Za,format_cell:tn,sheet_new:nn,sheet_add_aoa:sn,sheet_add_json:Wk,sheet_add_dom:xb,aoa_to_sheet:fn,json_to_sheet:zk,table_to_sheet:Ob,table_to_book:Ib,sheet_to_csv:Mk,sheet_to_txt:Uk,sheet_to_json:Dk,sheet_to_html:Sb,sheet_to_formulae:Bk,sheet_to_row_object_array:Dk,sheet_get_cell:Hk,book_new:$k,book_append_sheet:Xk,book_set_sheet_visibility:Gk,cell_set_number_format:jk,cell_set_hyperlink:Kk,cell_set_internal_link:Yk,cell_add_comment:Zk,sheet_set_array_formula:Jk,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Qk;function eA(e){Qk=e}function rA(e,r){var t=Qk();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=n.s.r;var p=false,m=0;t._read=function(){if(!p){p=true;return t.push("\ufeff")}while(v<=n.e.r){++v;if((u[v-1]||{}).hidden)continue;o=Lk(e,n,v-1,c,s,l,i,m,a);if(o!=null){if(o||a.blankrows!==false)return t.push((m++?f:"")+o)}}return t.push(null)};return t}function tA(e,r){var t=Qk();var a=r||{};var n=a.header!=null?a.header:yb;var i=a.footer!=null?a.footer:Eb;t.push(n);var s=Za(e["!ref"]);t.push(_b(e,s,a));var f=s.s.r;var l=false;t._read=function(){if(f>s.e.r){if(!l){l=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Tb(e,s,f,a));++f;break}};return t}function aA(e,r){var t=Qk({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,l="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var h=c.range!=null?c.range:e["!ref"];if(c.header===1)n=1;else if(c.header==="A")n=2;else if(Array.isArray(c.header))n=3;switch(typeof h){case"string":o=en(h);break;case"number":o=en(e["!ref"]);o.s.r=h;break;default:o=h;}if(n>0)i=0;var u=Wa(o.s.r);var d=[];var v=0;var p=e["!data"]!=null;var m=o.s.r,g=0;var b={};if(p&&!e["!data"][m])e["!data"][m]=[];var w=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((w[g]||{}).hidden)continue;d[g]=$a(g);a=p?e["!data"][m][g]:e[d[g]+u];switch(n){case 1:s[g]=g-o.s.c;break;case 2:s[g]=d[g];break;case 3:s[g]=c.header[g-o.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};l=f=tn(a,null,c);v=b[f]||0;if(!v)b[f]=1;else{do{l=f+"_"+v++}while(b[l]);b[f]=v;b[l]=1}s[g]=l;}}m=o.s.r+i;t._read=function(){while(m<=o.e.r){if((k[m-1]||{}).hidden)continue;var r=Fk(e,o,m,d,n,s,c);++m;if(r.isempty===false||(n===1?c.blankrows!==false:!!c.blankrows)){t.push(r.row);return}}return t.push(null)};return t}function nA(e,r){var t=Qk();var a=r==null?{}:r;var n=+a.stride||10;if(!e.SSF)e.SSF=Ar(q);if(e.SSF){$e();Ve(e.SSF);a.revssf=lr(e.SSF);a.revssf[e.SSF[65535]]=0;a.ssf=e.SSF;a.cellXfs=[];Tv(a.cellXfs,{},{revssf:{General:0}})}e.SheetNames.forEach(function(r){var t=e.Sheets[r];if(!t||!t["!ref"])return;var n=Za(t["!ref"]);var i=t["!data"]!=null;var s=i?t["!data"]:[];var f={r:0,c:0};for(var l=n.s.r;l<=n.e.r;++l){f.r=l;if(i&&!s[l])continue;for(var o=n.s.c;o<=n.e.c;++o){f.c=o;var c=i?s[l][o]:t[$a(o)+Wa(l)];if(!c)continue;if(c.t=="d"&&c.z==null){c=Ar(c);c.z=q[14]}void Tv(a.cellXfs,c,a)}}});var i=xg(e,a);var s=0,f=0,l=e.Sheets[e.SheetNames[f]],o=en(l),c=-1,h=false;var u=[],d=0,v=false,p=[],m={r:0,c:0};t._read=function(){switch(s){case 0:{s=1;t.push(at);t.push("<Workbook"+Ut({xmlns:Gt.ss,"xmlns:o":Gt.o,"xmlns:x":Gt.x,"xmlns:ss":Gt.ss,"xmlns:dt":Gt.dt,"xmlns:html":Gt.html})+">")}break;case 1:{s=2;t.push(_g(e,a));t.push(Sg(e,a))}break;case 2:{s=3;t.push(i);t.push(Ig(e,a))}break;case 3:{h=false;if(f>=e.SheetNames.length){s=-1;t.push("");break}t.push("<Worksheet"+Ut({"ss:Name":bt(e.SheetNames[f])})+">");l=e.Sheets[e.SheetNames[f]];if(!l){t.push("</Worksheet>");return void++f}var r=Rg(l,a,f,e);if(r.length)t.push("<Names>"+r+"</Names>");if(!l["!ref"])return s=5;o=en(l["!ref"]);c=o.s.r;s=4}break;case 4:{if(c<0||c>o.e.r){if(h)t.push("</Table>");return void(s=5)}if(c<=o.s.r){if(l["!cols"])l["!cols"].forEach(function(e,r){oc(e);var a=!!e.width;var n=kv(r,e);var i={"ss:Index":r+1};if(a)i["ss:Width"]=nc(n.width);if(e.hidden)i["ss:Hidden"]="1";if(!h){h=true;t.push("<Table>")}t.push(Bt("Column",null,i))});v=l["!data"]!=null;if(v)p=l["!data"];m.r=m.c=0}for(var g=0;c<=o.e.r&&g<n;++c,++g){var b=[Pg(c,(l["!rows"]||[])[c])];m.r=c;if(!(v&&!p[c]))for(var w=o.s.c;w<=o.e.c;++w){m.c=w;var k=false;for(d=0;d!=u.length;++d){if(u[d].s.c>w)continue;if(u[d].s.r>c)continue;if(u[d].e.c<w)continue;if(u[d].e.r<c)continue;if(u[d].s.c!=w||u[d].s.r!=c)k=true;break}if(k)continue;var A=$a(w)+Wa(c),T=v?p[c][w]:l[A];b.push(Dg(T,A,l,a,f,e,m))}b.push("</Row>");if(!h){h=true;t.push("<Table>")}t.push(b.join(""))}}break;case 5:{t.push(Ng(l,a,f,e));if(l&&l["!autofilter"])t.push('<AutoFilter x:Range="'+nu(qa(l["!autofilter"].ref),{r:0,c:0})+'" xmlns="urn:schemas-microsoft-com:office:excel"></AutoFilter>');t.push("</Worksheet>");f++;c=-1;return void(s=3)};case-1:{s=-2;t.push("</Workbook>")}break;case-2:t.push(null);break;}};return t}var iA={to_json:aA,to_html:tA,to_csv:rA,to_xlml:nA,set_readable:eA};if(typeof Kg!=="undefined")e.parse_xlscfb=Kg;e.parse_zip=nk;e.read=mk;e.readFile=gk;e.readFileSync=gk;e.write=xk;e.writeFile=Ik;e.writeFileSync=Ik;e.writeFileAsync=Nk;e.utils=qk;e.writeXLSX=Sk;e.writeFileXLSX=Rk;e.set_fs=rr;e.set_cptable=g;e.SSF=Xe;if(typeof iA!=="undefined")e.stream=iA;if(typeof Qe!=="undefined")e.CFB=Qe;if(typeof require!=="undefined"){var sA=undefined;if((sA||{}).Readable)eA(sA.Readable);try{er=undefined}catch(au){}}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 
 </script>
+<script src="../prices.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -733,6 +771,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     for (var i = 0; i < 3; i++){ k += '-'; for (var j = 0; j < 4; j++) k += chars[Math.floor(Math.random()*chars.length)]; }
     return k;
   }
+  // Har user ki alag key (hina, 2026-12-15): nayi key kabhi kisi maujooda
+  // account ki key se match nahi karegi — collision ho to dobara banao.
+  function genUniqueKey(){
+    var taken = {};
+    (allLicenses || []).forEach(function(r){ if (r.license_key) taken[String(r.license_key).toUpperCase()] = true; });
+    var k = genKey();
+    while (taken[k]) k = genKey();
+    return k;
+  }
 
   function fmtDate(iso){
     if (!iso) return '—';
@@ -744,7 +791,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     if (row.status === 'revoked') return 'revoked';
     if (row.status === 'suspended') return 'suspended';
     if (row.status === 'review') return 'review';
-    if (row.type === 'trial' && row.trial_ends_at && new Date(row.trial_ends_at) < new Date()) return 'expired';
+    if ((row.type === 'trial' || row.type === 'yearly') && row.trial_ends_at && new Date(row.trial_ends_at) < new Date()) return 'expired';
     return 'active';
   }
 
@@ -786,7 +833,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function enterApp(user){
     hide('gate'); el('app').style.display = 'block';
     el('adminEmailShow').textContent = user.email;
-    bindNav(); bindToolbar(); bindCreate(); bindModal(); bindOrders(); bindRemote(); bindLogout(); bindReferrals(); bindRequests();
+    bindNav(); bindToolbar(); bindCreate(); bindModal(); bindOrders(); bindRemote(); bindLogout(); bindReferrals(); bindRequests(); bindPayments();
     loadData();
   }
 
@@ -877,9 +924,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function badgeFor(row){
-    var typeCls = row.type === 'lifetime' ? 'b-lifetime' : 'b-trial';
+    var typeCls = row.type === 'lifetime' ? 'b-lifetime' : (row.type === 'yearly' ? 'b-yearly' : 'b-trial');
     return '<span class="badge ' + typeCls + '">' + esc(row.type) + '</span> ' + statusBadge(row);
   }
+  function typeBadgeCls(t){ return t === 'lifetime' ? 'b-lifetime' : (t === 'yearly' ? 'b-yearly' : 'b-trial'); }
 
   function renderRecent(){
     var rows = allLicenses.slice(0, 8);
@@ -887,7 +935,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     el('recentBody').innerHTML = rows.map(function(r){
       return '<tr><td class="email-cell">' + esc(r.email) + '</td>' +
         '<td class="date-cell">' + fmtDate(r.created_at) + '</td>' +
-        '<td><span class="badge ' + (r.type === 'lifetime' ? 'b-lifetime' : 'b-trial') + '">' + esc(r.type) + '</span></td>' +
+        '<td><span class="badge ' + typeBadgeCls(r.type) + '">' + esc(r.type) + '</span></td>' +
         '<td>' + statusBadge(r) + '</td></tr>';
     }).join('');
   }
@@ -897,7 +945,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     var tf = el('typeFilter').value;
     var sf = el('statusFilter').value;
     return allLicenses.filter(function(r){
-      if (q){ var hay = ((r.email || '') + ' ' + (r.shop_name || '') + ' ' + (r.phone || '') + ' ' + (r.license_key || '')).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      if (q){ var hay = ((r.email || '') + ' ' + (r.shop_name || '') + ' ' + (r.phone || '') + ' ' + (r.license_key || '') + ' ' + (r.category || '') + ' ' + (r.city || '') + ' ' + (r.location || '')).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       if (tf && r.type !== tf) return false;
       if (sf && licStatus(r) !== sf) return false;
       return true;
@@ -906,11 +954,11 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
   function renderUsers(){
     var rows = filteredRows();
-    if (!rows.length){ el('usersBody').innerHTML = '<tr><td colspan="10" class="empty">No matching records.</td></tr>'; return; }
+    if (!rows.length){ el('usersBody').innerHTML = '<tr><td colspan="11" class="empty">No matching records.</td></tr>'; return; }
     el('usersBody').innerHTML = rows.map(function(r){
       var s = licStatus(r);
       var canRevoke = s === 'active';
-      var canExtend = r.type === 'trial';
+      var canExtend = ['trial','yearly','7days','15days','1month','6months','1year'].indexOf(r.type) >= 0;
       var canSuspend = s === 'active';
       var canUnsuspend = s === 'suspended';
       var canReview = s === 'active';
@@ -918,16 +966,19 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return '<tr>' +
         '<td class="email-cell">' + esc(r.email) + '</td>' +
         '<td>' + esc(r.shop_name || '—') + '</td>' +
-        '<td>' + esc(r.phone || '—') + '</td>' +
-        '<td class="date-cell">' + fmtDate(r.created_at) + '</td>' +
+        '<td>' + (r.phone ? '<a href="https://wa.me/' + esc(String(r.phone).replace(/[^0-9]/g, '').replace(/^0/, '92')) + '" target="_blank" rel="noopener">' + esc(r.phone) + '</a>' : '—') + '</td>' +
+        '<td>' + esc(r.city || r.location || '—') + '</td>' +
+        '<td class="date-cell">' + fmtDate(r.activated_at || r.starts_at || r.created_at) + '</td>' +
         '<td><span class="key-cell">' + esc(r.license_key) + '</span></td>' +
-        '<td><span class="badge ' + (r.type === 'lifetime' ? 'b-lifetime' : 'b-trial') + '">' + esc(r.type) + '</span></td>' +
-        '<td>' + (r.plan ? esc(ORDER_PLANS[r.plan] || r.plan) : '—') + '</td>' +
+        '<td><span class="badge ' + typeBadgeCls(r.type) + '">' + esc(r.type) + '</span></td>' +
+        '<td>' + (r.plan ? esc(ORDER_PLANS[r.plan] || r.plan) : '—') + (r.category ? '<br><small style="color:var(--gold-lt)">' + esc(LIC_CATEGORIES[r.category] || r.category) + ' 🔒</small>' : '') + '</td>' +
         '<td><span class="badge ' + (s === 'active' ? 'b-active' : (s === 'revoked' ? 'b-revoked' : (s === 'suspended' ? 'b-suspended' : (s === 'review' ? 'b-review' : 'b-expired')))) + '">' + (s === 'review' ? 'REVIEW' : s) + '</span></td>' +
-        '<td class="date-cell">' + (r.type === 'trial' ? fmtDate(r.trial_ends_at) : '—') + '</td>' +
+        '<td class="date-cell">' + (r.type === 'lifetime' ? 'Lifetime' : fmtDate(r.trial_ends_at)) + '</td>' +
         '<td><div class="actions">' +
           (canExtend ? '<button class="btn btn-ghost btn-sm" data-act="extend" data-id="' + r.id + '">⏳ Extend</button>' : '') +
           '<button class="btn btn-ghost btn-sm" data-act="plan" data-id="' + r.id + '">🏷 Plan</button>' +
+        '<button class="btn btn-ghost btn-sm" data-act="changekey" data-id="' + r.id + '">🔑 Key Change</button>' +
+        (s === 'active' ? '<button class="btn btn-danger btn-sm" data-act="expire" data-id="' + r.id + '">⏰ Expire</button>' : '') +
           '<button class="btn btn-ghost btn-sm" data-act="medical" data-id="' + r.id + '">' + (r.medical ? '💊 Medical: ON' : '💊 Medical: OFF') + '</button>' +
           (canSuspend ? '<button class="btn btn-ghost btn-sm" data-act="suspend" data-id="' + r.id + '">⏸ Suspend</button>' : '') +
           (canUnsuspend ? '<button class="btn btn-ghost btn-sm" data-act="unsuspend" data-id="' + r.id + '">▶️ Unsuspend</button>' : '') +
@@ -962,6 +1013,18 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       el('planPick').value = row.plan || '';
       el('actionConfirm').textContent = 'Save plan';
       el('actionConfirm').className = 'btn btn-primary';
+    } else if (kind === 'changekey'){
+      el('actionTitle').textContent = '🔑 License key change karein';
+      el('actionDesc').innerHTML = '<b>' + esc(row.email) + '</b> ki license key <b>badal</b> dein?<br>Purani key foran bekaar ho jayegi (software ke aglay sync/login par). Nayi key user ke site account (dashboard) mein show hogi — wahan se copy karke software mein lagayega. Lifetime wale ko nayi key sirf ek dafa lagani hogi, baqi ko roz.';
+      el('extendField').style.display = 'none';
+      el('actionConfirm').textContent = 'Nayi key banayein';
+      el('actionConfirm').className = 'btn btn-primary';
+    } else if (kind === 'expire'){
+      el('actionTitle').textContent = '⏰ License expire karein';
+      el('actionDesc').innerHTML = '<b>' + esc(row.email) + '</b> ki license <b>EXPIRE</b> kar dein?<br>Software band ho jayega aur key accept nahi hogi (aglay sync/login par, online ho to ghante ke andar). Data delete nahi hoga — dobara active karne par sab wapas chalega.';
+      el('extendField').style.display = 'none';
+      el('actionConfirm').textContent = 'Expire kar dein';
+      el('actionConfirm').className = 'btn btn-danger';
     } else if (kind === 'medical'){
       pendingAction.medicalTarget = !row.medical;
       el('actionTitle').textContent = '💊 Medical activation';
@@ -1008,12 +1071,15 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       el('actionConfirm').textContent = 'Delete permanently';
       el('actionConfirm').className = 'btn btn-danger';
     } else {
-      el('actionTitle').textContent = '⏳ Extend trial';
-      el('actionDesc').innerHTML = 'Set a new trial end date for <b>' + esc(row.email) + '</b>.';
+      var isYearlyRow = row.type === 'yearly';
+      el('actionTitle').textContent = isYearlyRow ? '⏳ Renew / extend Yearly' : '⏳ Extend trial';
+      el('actionDesc').innerHTML = isYearlyRow
+        ? 'Set a new expiry date for the <b>Yearly</b> subscription of <b>' + esc(row.email) + '</b> (renewal = aaj se 1 saal aage ki date rakhein).'
+        : 'Set a new trial end date for <b>' + esc(row.email) + '</b>.';
       el('extendField').style.display = 'block';
-      var d = new Date(Date.now() + 7*86400000);
+      var d = new Date(Date.now() + (isYearlyRow ? 365 : 7)*86400000);
       el('extendDate').value = d.toISOString().slice(0, 10);
-      el('actionConfirm').textContent = 'Extend trial';
+      el('actionConfirm').textContent = isYearlyRow ? 'Save expiry date' : 'Extend trial';
       el('actionConfirm').className = 'btn btn-primary';
     }
     el('actionOv').classList.add('open');
@@ -1024,12 +1090,29 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     var btn = el('actionConfirm');
     btn.disabled = true; btn.textContent = 'Working…';
     var ok = false;
-    if (pendingAction.kind === 'medical'){
+    if (pendingAction.kind === 'changekey'){
+      var nk = genUniqueKey();
+      var rk = await sb.from('licenses').update({ license_key: nk }).eq('email', pendingAction.row.email);
+      ok = !rk.error;
+      if (rk.error) alert('Failed: ' + rk.error.message);
+      else alert('✅ Nayi license key ban gayi ' + pendingAction.row.email + ' ke liye:\n\n' + nk + '\n\nYe key user ke dashboard mein bhi show hogi. Purani key ab nahi chalegi.');
+    } else if (pendingAction.kind === 'expire'){
+      var re = await sb.from('licenses').update({ status: 'expired' }).eq('email', pendingAction.row.email);
+      ok = !re.error;
+      if (re.error) alert('Failed: ' + re.error.message);
+    } else if (pendingAction.kind === 'medical'){
       var rm = await sb.from('licenses').update({ medical: !!pendingAction.medicalTarget }).eq('email', pendingAction.row.email);
       ok = !rm.error;
       if (rm.error) alert('Failed: ' + rm.error.message + '\n\nPehle Supabase mein db/licenses-medical.sql chalain (sirf ek line hai).');
     } else if (pendingAction.kind === 'plan'){
-      var r6 = await sb.from('licenses').update({ plan: el('planPick').value }).eq('email', pendingAction.row.email);
+      var newPlan = el('planPick').value;
+      var planPayload = { plan: newPlan };
+      // Yearly transitions carry type + expiry with them (2026-11-29):
+      // switching TO yearly starts a fresh 1-year term; switching a yearly
+      // row to a paid lifetime plan makes it lifetime again.
+      if (newPlan === 'yearly'){ planPayload.type = 'yearly'; planPayload.trial_ends_at = new Date(Date.now() + 365*86400000).toISOString(); }
+      else if (pendingAction.row.type === 'yearly' && newPlan){ planPayload.type = 'lifetime'; planPayload.trial_ends_at = null; }
+      var r6 = await sb.from('licenses').update(planPayload).eq('email', pendingAction.row.email);
       ok = !r6.error;
       if (r6.error) alert('Failed: ' + r6.error.message);
     } else if (pendingAction.kind === 'revoke'){
@@ -1087,14 +1170,27 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     var type = el('newLicType').value;
     var shop = el('newLicShop').value.trim();
     var phone = el('newLicPhone').value.trim();
-    var plan = (type === 'lifetime') ? el('newLicPlan').value : '';
+    var plan = (type === 'lifetime') ? el('newLicPlan').value : (type === 'yearly' ? 'yearly' : '');
     var btn = el('createLicBtn');
     if (!email || email.indexOf('@') < 0){ alert('Please enter a valid customer email.'); return; }
     btn.disabled = true; btn.textContent = 'Generating…';
-    var key = genKey();
+    var key = genUniqueKey();
+    // Category lock (2026-11-21): category and the medical flag must agree —
+    // category 'medical' implies medical=true; medical=true implies category medical.
+    var category = el('newLicCategory').value;
+    var medical = !!el('newLicMedical').checked;
+    if (category === 'medical') medical = true;
+    if (medical) category = 'medical';
     var payload = { email: email, license_key: key, type: type, status: 'active',
-                    plan: plan, shop_name: shop, phone: phone, medical: !!el('newLicMedical').checked };
-    if (type === 'trial') payload.trial_ends_at = new Date(Date.now() + 7*86400000).toISOString();
+                    plan: plan, shop_name: shop, phone: phone, medical: medical };
+    if (type !== 'trial') payload.category = category;
+    // Duration licenses (hina 2026-12-15): 7/15/30/180 din ya lifetime.
+    // Period ka end trial_ends_at mein jata hai (software isi se expiry
+    // enforce karta hai); lifetime par null = kabhi khatam nahi.
+    var DUR_DAYS = { '7days': 7, '15days': 15, '1month': 30, '6months': 180, 'trial': 7, 'yearly': 365 };
+    payload.duration_days = DUR_DAYS[type] || null;
+    payload.starts_at = new Date().toISOString();
+    if (DUR_DAYS[type]) payload.trial_ends_at = new Date(Date.now() + DUR_DAYS[type]*86400000).toISOString();
     else payload.trial_ends_at = null;
     var needsSql = false, res, upgradedCount = 0;
     async function save(pl){
@@ -1109,7 +1205,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       return await sb.from('licenses').insert(p2).select();
     }
     res = await save(payload);
-    if (res.error && /plan|shop_name|phone|medical/.test(res.error.message || '')){
+    if (res.error && /plan|shop_name|phone|medical|category|duration_days|starts_at/.test(res.error.message || '')){
       // New columns not in the table yet — save the key anyway, warn admin.
       needsSql = true;
       var basic = { email: email, license_key: key, type: type, status: 'active', trial_ends_at: payload.trial_ends_at };
@@ -1119,19 +1215,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     if (res.error){ alert('Failed: ' + res.error.message); return; }
     el('createResultKey').textContent = key;
     var meta = (upgradedCount ? 'Existing license upgraded · ' : 'New license · ') +
-      (type === 'lifetime' ? (ORDER_PLANS[plan] || plan) + ' plan' : 'Trial (7 days)') +
+      (type === 'lifetime' ? (ORDER_PLANS[plan] || plan) + ' plan · Lifetime' : ({'7days':'7 days','15days':'15 days','1month':'1 month','6months':'6 months','yearly':'📅 Yearly','trial':'Trial (7 days)'}[type] || type) + (payload.trial_ends_at ? ' · expires ' + fmtDate(payload.trial_ends_at) : '')) +
+      (type !== 'trial' ? ' · ' + (LIC_CATEGORIES[category] || category) + ' 🔒' : '') +
       (shop ? ' · ' + shop : '') + (payload.medical ? ' · 💊 Medical ACTIVE' : '') + ' · ' + email;
     el('createResultMeta').textContent = meta;
     var wa = el('waKeyBtn');
     var num = waNumber(phone);
     if (num){
-      var msg = 'Assalam-o-Alaikum! Aapke shopcos soft ' + (type === 'lifetime' ? '(' + (ORDER_PLANS[plan] || plan) + ') lifetime' : 'trial') +
-        ' license ki key: ' + key + '\nSoftware mein ye key laga dein. Shukriya! — Team COS (shopcos.shop)';
+      var msg = 'Assalam-o-Alaikum! Aapke shopcos soft ' + (type === 'lifetime' ? '(' + (ORDER_PLANS[plan] || plan) + ') lifetime' : (type === 'yearly' ? '(Yearly) 1-year' : 'trial')) +
+        ' license ki key: ' + key + '\nYe key aap ke site account (dashboard) mein bhi show hogi. Software roz kholte waqt yehi key copy karke lagayein (daily key). Shukriya! — Team COS (shopcos.shop)';
       wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
       wa.style.display = '';
     } else { wa.style.display = 'none'; }
     var warn = el('createWarn');
-    if (needsSql){ warn.style.display = 'block'; warn.textContent = '⚠️ Key ban gayi hai, lekin kuch fields save nahi hue — Supabase mein db/licenses-admin-upgrade.sql aur db/licenses-medical.sql chalana baqi hai.'; }
+    if (needsSql){ warn.style.display = 'block'; warn.textContent = '⚠️ Key ban gayi hai, lekin kuch fields save nahi hue — Supabase mein db/licenses-admin-upgrade.sql, db/licenses-medical.sql aur db/licenses-category.sql chalana baqi hai.'; }
     else { warn.style.display = 'none'; }
     el('createResult').classList.add('show');
     el('newLicEmail').value = ''; el('newLicShop').value = ''; el('newLicPhone').value = '';
@@ -1139,8 +1236,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   /* ---------- orders ---------- */
-  var ORDER_PLANS = { starter:'🌱 Starter', business:'💼 Business', professional:'🚀 Professional', enterprise:'🏢 Enterprise' };
-  var ORDER_METHODS = { card:'💳 Card', crypto:'🪙 Crypto', bank:'🏦 Bank', easypaisa:'📱 Easypaisa', jazzcash:'📱 JazzCash' };
+  var ORDER_PLANS = { yearly:'📅 Yearly', starter:'🏪 POS (Kiryana Store)', business:'💼 Business', professional:'🚀 Professional', enterprise:'🏢 Distribution', distribution:'🏢 Distribution', kiryana_distribution:'🚚 Kiryana Distribution', restaurant:'🍽️ Restaurant', garments:'👕 Garments', mobile:'📱 Mobile Shop', medical:'💊 Medical Store' };
+  var LIC_CATEGORIES = { kiryana:'🏪 Kiryana / General Store', general:'🏪 Kiryana / General Store', medical:'💊 Medical Store', garments:'👕 Garments Shop', mobile:'📱 Mobile Shop', restaurant:'🍽️ Restaurant', wholesale:'🏬 Wholesale / Supermarket' };
+  var ORDER_METHODS = { card:'💳 Card', crypto:'🪙 Crypto', bank:'🏦 Bank', easypaisa:'📱 Easypaisa', jazzcash:'📱 JazzCash', free_trial:'🎁 Free Trial' };
+  var DUR_LABELS = { '7days':'7-day FREE trial', '15days':'15 days', '1month':'30 days (1 month)', '6months':'6 months', '1year':'1 year', 'lifetime':'Lifetime' };
   var allOrders = [];
 
   async function loadOrders(){
@@ -1161,13 +1260,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     if (st === 'activated') return '<span class="badge green">✅ Activated</span>';
     if (st === 'rejected') return '<span class="badge red">❌ Rejected</span>';
     if (st === 'paid') return '<span class="badge blue">💰 Paid</span>';
+    if (st === 'review') return '<span class="badge yellow">⏳ In Review</span>';
     return '<span class="badge yellow">⏳ Pending</span>';
   }
 
   function renderOrders(){
     var body = el('ordersBody');
     var f = el('orderStatusFilter').value;
-    var rows = f ? allOrders.filter(function(o){ return o.status === f; }) : allOrders;
+    var rows = f ? allOrders.filter(function(o){ return f === 'review' ? (o.status === 'review' || o.status === 'pending') : o.status === f; }) : allOrders;
     if (!rows.length){
       body.innerHTML = '<tr><td colspan="8" class="empty">No orders found.</td></tr>';
       return;
@@ -1175,16 +1275,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     body.innerHTML = rows.map(function(o){
       var shortId = String(o.id).slice(0, 8) + '…';
       var proof = o.proof_url
-        ? '<a href="#" class="proof-link" data-proof="' + esc(o.proof_url) + '" style="color:var(--gold-lt)">View</a>'
-        : '<span style="color:var(--muted-2)">—</span>';
-      var actions = (o.status === 'pending' || o.status === 'paid')
-        ? '<button class="btn btn-primary btn-sm" data-activate="' + o.id + '">✅ Activate</button> ' +
+        ? '<a href="#" class="proof-link" data-proof="' + esc(o.proof_url) + '" style="color:var(--gold-lt)">📷 Screenshot</a>'
+        : (o.duration === '7days' ? '<span style="color:var(--muted-2)">Free trial</span>'
+          : '<span style="color:#f87171">⚠️ No screenshot</span>');
+      var actions = (o.status === 'review' || o.status === 'pending' || o.status === 'paid')
+        ? '<button class="btn btn-primary btn-sm" data-activate="' + o.id + '">✅ Approve</button> ' +
           '<button class="btn btn-danger btn-sm" data-reject="' + o.id + '">Reject</button>'
         : '<span style="color:var(--muted-2)">—</span>';
       return '<tr>' +
         '<td title="' + esc(o.id) + '"><code style="font-size:.78rem">' + esc(shortId) + '</code><br>' + proof + '</td>' +
-        '<td>' + esc(o.user_email) + '</td>' +
-        '<td>' + esc(ORDER_PLANS[o.plan] || o.plan) + '</td>' +
+        "<td>" + esc(o.user_email) + (o.phone ? '<br><small>' + esc(o.phone) + '</small>' : '') + (o.city ? '<br><small style=\"color:var(--muted)\">📍 ' + esc(o.city) + '</small>' : '') + '</td>' +
+        "<td><b>" + esc(ORDER_PLANS[o.plan] || o.plan) + '</b>' + (o.duration ? '<br><small style=\"color:var(--gold-lt)\">' + esc(DUR_LABELS[o.duration] || o.duration) + '</small>' : '') + (o.category ? '<br><small>' + esc(LIC_CATEGORIES[o.category] || o.category) + ' 🔒</small>' : '') + (o.notes ? '<br><small style=\"color:#fbbf24\">' + esc(o.notes) + '</small>' : '') + '</td>' +
         '<td><b>$' + Number(o.amount_usd).toFixed(0) + '</b><br><small style="color:var(--muted-2)">Rs ' + Number(o.amount_pkr).toLocaleString() + '</small></td>' +
         '<td>' + esc(ORDER_METHODS[o.payment_method] || o.payment_method) + '</td>' +
         '<td>' + orderStatusBadge(o.status) + '</td>' +
@@ -1194,30 +1295,76 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     }).join('');
   }
 
+
+  // One-time trial (hina, 2026-12-15): a second 7-day trial for the same
+  // account + software must never be approved. Checks the durable
+  // trial_history first, then licenses/orders/requests as fallback.
+  async function trialAlreadyUsed(email, userId, software, excludeOrderId){
+    if (!window.ShopcosPrices) return false;
+    var rows = [];
+    var qs = [
+      sb.from('trial_history').select('*').eq('email', email),
+      sb.from('licenses').select('type,plan,category,status').eq('email', email),
+      sb.from('orders').select('id,plan,duration,category,status').eq('user_email', email),
+      sb.from('activation_requests').select('plan,duration,category,status').eq('email', email)
+    ];
+    for (var i = 0; i < qs.length; i++) {
+      try { var r = await qs[i]; if (!r.error && r.data) rows = rows.concat(r.data); } catch(e) {}
+    }
+    rows = rows.filter(function(r){ return !excludeOrderId || String(r.id || '') !== String(excludeOrderId); });
+    // A history row created by THIS order's checkout claim is not a prior use.
+    rows = rows.filter(function(r){ return !(r.source_id && excludeOrderId && String(r.source_id) === String(excludeOrderId)); });
+    return ShopcosPrices.trialUsedInRows(rows, software);
+  }
+  async function recordTrialHistory(email, userId, software, source, sourceId){
+    try {
+      await sb.from('trial_history').insert({
+        user_id: userId || null, email: email, software: software,
+        source: source, source_id: sourceId ? String(sourceId) : null
+      });
+    } catch(e) { /* table not created yet — licenses/orders remain the record */ }
+  }
+
   async function activateOrder(orderId){
     var o = null;
     for (var i = 0; i < allOrders.length; i++) if (allOrders[i].id === orderId) o = allOrders[i];
     if (!o) return;
-    if (!confirm('Activate lifetime license for ' + o.user_email + ' (' + (ORDER_PLANS[o.plan] || o.plan) + ')?')) return;
+    // Yearly orders (2026-11-29) activate a 1-year subscription license
+    // (type 'yearly', expiry in trial_ends_at) — everything else lifetime.
+    var isYearlyOrder = o.plan === 'yearly' || o.duration === '1year';
+    var ORD_DUR_DAYS = { '7days':7, '15days':15, '1month':30, '6months':180, '1year':365 };
+    var ordDuration = o.duration || (isYearlyOrder ? '1year' : 'lifetime');
+    if (ordDuration === '7days' && await trialAlreadyUsed(o.user_email, o.user_id, o.plan, o.id)) {
+      alert('⛔ Trial already used\n\n' + o.user_email + ' has already used the 7-day free trial for ' + (ORDER_PLANS[o.plan] || o.plan) + '. The trial is available only once — this order cannot be approved as a trial. Reject it or ask the customer to buy a paid duration.');
+      return;
+    }
+    if (!confirm('Approve ' + (ORDER_PLANS[o.plan] || o.plan) + ' — ' + (DUR_LABELS[ordDuration] || ordDuration) + ' for ' + o.user_email + '?\n\nA license key for exactly this duration will be generated in the customer account' + (ORD_DUR_DAYS[ordDuration] ? ' and will expire after ' + ORD_DUR_DAYS[ordDuration] + ' days.' : ' (lifetime — never expires).'))) return;
     try {
-      // 1. create / upgrade the customer's license to lifetime
-      var key = genKey();
+      // 1. create / upgrade the customer's license
+      var key = genUniqueKey();
+      var licType = (o.duration && o.duration !== 'lifetime') ? o.duration : (isYearlyOrder ? 'yearly' : 'lifetime');
+      var licEnds = ORD_DUR_DAYS[licType] ? new Date(Date.now() + ORD_DUR_DAYS[licType]*86400000).toISOString() : (isYearlyOrder ? new Date(Date.now() + 365*86400000).toISOString() : null);
+      var licPayload = { type: licType, status: 'active', license_key: key, trial_ends_at: licEnds,
+        plan: o.plan, category: o.category || null, medical: o.category === 'medical',
+        duration_days: ORD_DUR_DAYS[licType] || null, starts_at: new Date().toISOString(),
+        activated_at: new Date().toISOString(), phone: o.phone || null, city: o.city || null };
       var licRes = await sb.from('licenses').select('id').eq('user_id', o.user_id).limit(1);
       if (licRes.error) throw licRes.error;
-      if (licRes.data && licRes.data.length) {
-        var up = await sb.from('licenses').update({ type: 'lifetime', status: 'active', license_key: key, trial_ends_at: null }).eq('id', licRes.data[0].id);
-        if (up.error) throw up.error;
-      } else {
-        var ins = await sb.from('licenses').insert({ user_id: o.user_id, email: o.user_email, type: 'lifetime', status: 'active', license_key: key, trial_ends_at: null });
-        if (ins.error) throw ins.error;
+      var writeLic = async function(payload){
+        if (licRes.data && licRes.data.length) return sb.from('licenses').update(payload).eq('id', licRes.data[0].id);
+        return sb.from('licenses').insert(Object.assign({ user_id: o.user_id, email: o.user_email }, payload));
+      };
+      var wr = await writeLic(licPayload);
+      if (wr.error && /plan|category|medical|duration_days|starts_at|activated_at|phone|city/.test(wr.error.message || '')) {
+        // Optional columns not added yet — core key/duration still lands.
+        wr = await writeLic({ type: licType, status: 'active', license_key: key, trial_ends_at: licEnds });
       }
-      // 1b. best-effort: record which plan was bought on the license row
-      // (ignored if the plan column has not been added yet — see db/licenses-admin-upgrade.sql)
-      try { await sb.from('licenses').update({ plan: o.plan }).eq('user_id', o.user_id); } catch(e) {}
+      if (wr.error) throw wr.error;
+      if (ordDuration === '7days') await recordTrialHistory(o.user_email, o.user_id, o.plan, 'order', o.id);
       // 2. mark order activated
       var or = await sb.from('orders').update({ status: 'activated' }).eq('id', orderId);
       if (or.error) throw or.error;
-      alert('✅ License activated!\n\nKey: ' + key + '\n\nSend this key to the customer.');
+      alert('✅ Approved! ' + (DUR_LABELS[ordDuration] || ordDuration) + ' license key generated in the customer account:\n\n' + key + (licEnds ? '\n\nExpires: ' + new Date(licEnds).toLocaleDateString('en-GB') : '\n\nLifetime — never expires.'));
       loadOrders(); loadData();
     } catch(e) {
       alert('❌ Activation failed: ' + e.message);
@@ -1225,10 +1372,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   async function rejectOrder(orderId){
-    if (!confirm('Reject this order? The customer will need to contact support.')) return;
-    var res = await sb.from('orders').update({ status: 'rejected' }).eq('id', orderId);
+    var reason = prompt('Reject this order? Reason likhein — customer ko dashboard mein show hoga / Write the reason (shown to the customer):');
+    if (reason === null) return;
+    reason = reason.trim() || 'Payment could not be verified. Please contact COS on WhatsApp.';
+    var o = null;
+    for (var i = 0; i < allOrders.length; i++) if (allOrders[i].id === orderId) o = allOrders[i];
+    var payload = { status: 'rejected', rejection_reason: reason,
+      notes: ((o && o.notes) ? o.notes + ' · ' : '') + 'Rejected: ' + reason };
+    var res = await sb.from('orders').update(payload).eq('id', orderId);
+    if (res.error && /rejection_reason/.test(res.error.message || '')) {
+      delete payload.rejection_reason;
+      res = await sb.from('orders').update(payload).eq('id', orderId);
+    }
     if (res.error) alert('❌ ' + res.error.message);
-    else { alert('Order rejected.'); loadOrders(); }
+    else { alert('Order rejected. Reason customer ke dashboard mein show hoga.'); loadOrders(); }
   }
 
   function bindOrders(){
@@ -1312,6 +1469,96 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       msg.textContent = '❌ ' + (e.message || 'Push failed. Did you run the SQL schema?');
     }
   }
+
+  /* ---------- Payments: admin-editable prices (hina, 2026-12-15) ----------
+     Prices live in the Supabase `prices` table (db/prices.sql). Editing
+     here updates homepage/cart/checkout/dashboard/downloads + software.
+     Until the SQL is run, defaults from prices.js show and Save explains. */
+  var payUpdatedAt = {};
+  function bindPayments(){
+    var b = el('paySaveBtn');
+    if (b) b.addEventListener('click', savePayments);
+  }
+  async function loadPayments(){
+    var wrap = el('payTableWrap'), note = el('payStoreNote');
+    if (!window.ShopcosPrices) { wrap.innerHTML = '<p class="hint">prices.js load nahi hua.</p>'; return; }
+    var storeOk = false;
+    try {
+      var res = await sb.from('prices').select('*');
+      if (res.error) throw res.error;
+      payUpdatedAt = {};
+      (res.data || []).forEach(function(r){ payUpdatedAt[r.product + ':' + r.duration] = r.updated_at; });
+      ShopcosPrices.applyRows(res.data || []);
+      storeOk = true;
+    } catch(e) { storeOk = false; }
+    note.innerHTML = storeOk
+      ? '✅ Price store connected hai. Jo edit karke Save karengi, wahi har jagah show hoga.'
+      : '⚠️ <b>Ek database step baqi hai:</b> Supabase mein <code>db/prices.sql</code> chalana hai. Tab tak neeche default prices show ho rahi hain aur site par bhi yahi chal rahi hain — SQL chalte hi yahan se edit hona shuru ho jayega.';
+    note.style.color = storeOk ? '#4ade80' : '#fbbf24';
+    var P = ShopcosPrices.PRODUCTS, D = ShopcosPrices.DURATIONS;
+    var html = '';
+    Object.keys(P).forEach(function(pid){
+      html += '<h3 style="margin:18px 0 8px">' + P[pid].tag + ' ' + P[pid].name + '</h3>';
+      html += '<div class="table-wrap"><table><thead><tr><th>Duration</th><th>Price (PKR)</th><th>Price (USD)</th><th>Last updated</th></tr></thead><tbody>';
+      Object.keys(D).forEach(function(d){
+        var v = P[pid].prices[d];
+        if (!v) {
+          html += '<tr><td>' + D[d].label + '</td><td colspan="3" style="color:var(--muted)">— not offered / rate abhi tay nahi —</td></tr>';
+          return;
+        }
+        var upd = payUpdatedAt[pid + ':' + d];
+        html += '<tr><td>' + D[d].label + '</td>' +
+          '<td><input type="number" min="0" step="1" class="pay-in" data-pay-pkr="' + pid + ':' + d + '" value="' + v[0] + '" style="width:130px"></td>' +
+          '<td><input type="number" min="0" step="1" class="pay-in" data-pay-usd="' + pid + ':' + d + '" value="' + v[1] + '" style="width:110px"></td>' +
+          '<td style="color:var(--muted);font-size:.88rem">' + (upd ? new Date(upd).toLocaleString() : 'default') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    });
+    wrap.innerHTML = html;
+  }
+  async function savePayments(){
+    var msg = el('payMsg');
+    var rows = [];
+    var bad = null;
+    document.querySelectorAll('[data-pay-pkr]').forEach(function(inp){
+      var key = inp.getAttribute('data-pay-pkr').split(':');
+      var usdInp = document.querySelector('[data-pay-usd="' + key[0] + ':' + key[1] + '"]');
+      var pkr = Number(inp.value), usd = Number(usdInp ? usdInp.value : 0);
+      if (!isFinite(pkr) || !isFinite(usd) || pkr < 0 || usd < 0) { bad = key.join(' / '); return; }
+      rows.push({ product: key[0], duration: key[1], amount_pkr: Math.round(pkr), amount_usd: Math.round(usd), updated_at: new Date().toISOString() });
+    });
+    if (bad) { msg.style.color = '#f87171'; msg.textContent = '❌ Ghalat price: ' + bad + ' — price 0 ya us se zyada honi chahiye.'; return; }
+    msg.style.color = 'var(--muted)'; msg.textContent = 'Saving…';
+    try {
+      var res = await sb.from('prices').upsert(rows, { onConflict: 'product,duration' }).select();
+      if (res.error) throw res.error;
+      if (window.ShopcosPrices) ShopcosPrices.applyRows(rows);
+      msg.style.color = '#4ade80';
+      msg.textContent = '✅ Save ho gaya! Ab har jagah yahi prices show hongi (page refresh par).';
+      loadPayments();
+      relabelPlanOptions();
+    } catch(e) {
+      msg.style.color = '#f87171';
+      msg.textContent = '❌ Save nahi hua: ' + (e.message || e) + ' — agar prices table nahi bani to pehle Supabase mein db/prices.sql chalayein.';
+    }
+  }
+  // Plan select labels in Create License / edit modal follow the store.
+  function relabelPlanOptions(){
+    if (!window.ShopcosPrices) return;
+    var labels = {
+      yearly: function(p){ return '📅 Yearly — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd + ' · 1 year · No AI'; },
+      starter: function(p){ return '🌱 Starter — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
+      business: function(p){ return '💼 Business — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
+      professional: function(p){ return '🚀 Professional — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd; },
+      enterprise: function(p){ var m = ShopcosPrices.price('enterprise','1month'); return '🏢 Distribution — Rs ' + ShopcosPrices.fmt(p.pkr) + ' / $' + p.usd + (m ? ' · Rs ' + ShopcosPrices.fmt(m.pkr) + '/month' : ''); }
+    };
+    document.querySelectorAll('option[data-plan-label]').forEach(function(opt){
+      var id = opt.getAttribute('data-plan-label');
+      var p = ShopcosPrices.price(id, id === 'yearly' ? '1year' : 'lifetime');
+      if (p && labels[id]) opt.textContent = labels[id](p);
+    });
+  }
+  if (window.ShopcosPrices) ShopcosPrices.onReady(relabelPlanOptions);
 
   async function loadRemoteConfigs(){
     var body = el('rcBody');
@@ -1434,7 +1681,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       allRequests = res.data || [];
     } catch(e) {
       allRequests = [];
-      body.innerHTML = '<tr><td colspan="8" class="empty">Could not load requests — run db/activation-requests.sql in Supabase first.</td></tr>';
+      body.innerHTML = '<tr><td colspan="9" class="empty">Could not load requests — run db/activation-requests.sql in Supabase first.</td></tr>';
       return;
     }
     renderRequests();
@@ -1447,7 +1694,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     var badge = el('reqBadge');
     if (badge){ badge.style.display = pend.length ? '' : 'none'; badge.textContent = pend.length; }
     var rows = pend.concat(done);
-    if (!rows.length){ body.innerHTML = '<tr><td colspan="8" class="empty">No activation requests yet.</td></tr>'; return; }
+    if (!rows.length){ body.innerHTML = '<tr><td colspan="9" class="empty">No activation requests yet.</td></tr>'; return; }
     body.innerHTML = rows.map(function(r){
       var st = r.status === 'approved' ? '<span class="badge green">✅ Approved</span>'
         : r.status === 'rejected' ? '<span class="badge red">❌ Rejected</span>'
@@ -1459,8 +1706,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         '<td class="email-cell">' + esc(r.email) + '</td>' +
         '<td>' + esc(r.shop_name || '—') + '</td>' +
         '<td>' + esc(r.phone || '—') + '</td>' +
-        '<td>' + (r.category === 'medical' ? '💊 Medical' : '🏪 General') + '</td>' +
+        '<td>' + (r.category === 'medical' ? '💊 Medical' : r.category === 'mobile' ? '📱 Mobile' : '🏪 General') + '</td>' +
         '<td>' + esc(ORDER_PLANS[r.plan] || r.plan) + '</td>' +
+        '<td>' + (r.duration ? esc(({ '7days':'7 days (Free)','15days':'15 days','1month':'1 month','6months':'6 months','1year':'1 year','lifetime':'Lifetime' })[r.duration] || r.duration) + (r.amount_pkr ? '<br><small>Rs ' + Number(r.amount_pkr).toLocaleString('en-US') + '</small>' : '') : '—') + '</td>' +
         '<td class="date-cell">' + fmtDate(r.created_at) + '</td>' +
         '<td>' + st + '</td>' +
         '<td style="white-space:nowrap">' + acts + '</td></tr>';
@@ -1472,18 +1720,31 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     for (var i = 0; i < allRequests.length; i++){ if (String(allRequests[i].id) === String(id)){ r = allRequests[i]; break; } }
     if (!r) return;
     if (approve){
-      if (!confirm('Approve ' + (ORDER_PLANS[r.plan] || r.plan) + ' (' + (r.category === 'medical' ? 'Medical' : 'General') + ') for ' + r.email + '?\n\nIs account ke saare license records lifetime + ' + (ORDER_PLANS[r.plan] || r.plan) + ' ho jayenge' + (r.category === 'medical' ? ', Medical ACTIVE ke saath' : '') + '.')) return;
+      // Yearly requests (2026-11-29) approve into a 1-year subscription
+      // (type 'yearly' + expiry), NOT a lifetime license.
+      var reqYearly = r.plan === 'yearly' || r.duration === '1year';
+      var DUR_DAYS_REQ = { '7days':7, '15days':15, '1month':30, '6months':180, '1year':365 };
+      var reqDays = r.duration_days || DUR_DAYS_REQ[r.duration] || (reqYearly ? 365 : null);
+      var reqType = (!r.duration || r.duration === 'lifetime') ? (reqYearly ? 'yearly' : 'lifetime') : r.duration;
+      if (r.duration === '7days' && await trialAlreadyUsed(r.email, null, r.plan, null)) {
+        alert('⛔ Trial already used\n\n' + r.email + ' has already used the 7-day free trial for ' + (ORDER_PLANS[r.plan] || r.plan) + '. The trial is available only once — this request cannot be approved as a trial.');
+        return;
+      }
+      if (!confirm('Approve ' + (ORDER_PLANS[r.plan] || r.plan) + ' (' + (r.category === 'medical' ? 'Medical' : 'General') + ') for ' + r.email + '?\n\nIs account ke saare license records ' + (reqYearly ? 'YEARLY (1 saal) + ' : 'lifetime + ') + (ORDER_PLANS[r.plan] || r.plan) + ' ho jayenge' + (r.category === 'medical' ? ', Medical ACTIVE ke saath' : '') + '.')) return;
       // Same by-email upgrade pattern as Create License / Medical toggle:
       // EVERY license row for this email gets the plan + medical flag.
-      var payload = { plan: r.plan, type: 'lifetime', status: 'active', medical: r.category === 'medical' };
+      // Category lock (2026-11-21): the request's portion becomes the
+      // license category ('medical' → medical, 'general' → kiryana).
+      var payload = { plan: r.plan, type: reqType, status: 'active', medical: r.category === 'medical', category: r.category === 'medical' ? 'medical' : r.category === 'mobile' ? 'mobile' : 'kiryana', trial_ends_at: reqDays ? new Date(Date.now() + reqDays*86400000).toISOString() : null };
       var up = await sb.from('licenses').update(payload).eq('email', r.email);
-      if (up.error && /medical/.test(up.error.message || '')){
-        // medical column not in the table yet — apply the plan anyway, warn.
-        var basic = { plan: r.plan, type: 'lifetime', status: 'active' };
+      if (up.error && /medical|category/.test(up.error.message || '')){
+        // medical/category column not in the table yet — apply the plan anyway, warn.
+        var basic = { plan: r.plan, type: reqType, status: 'active', trial_ends_at: payload.trial_ends_at };
         up = await sb.from('licenses').update(basic).eq('email', r.email);
-        if (!up.error) alert('⚠️ Plan approve ho gaya, lekin Medical flag save nahi hua — Supabase mein db/licenses-medical.sql chalain.');
+        if (!up.error) alert('⚠️ Plan approve ho gaya, lekin Medical flag / category save nahi hui — Supabase mein db/licenses-medical.sql aur db/licenses-category.sql chalain.');
       }
       if (up.error){ alert('❌ License update failed: ' + up.error.message); return; }
+      if (r.duration === '7days') await recordTrialHistory(r.email, null, r.plan, 'activation_request', r.id);
     } else {
       if (!confirm('Reject this request from ' + r.email + '?')) return;
     }
@@ -1512,6 +1773,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     users: ['Users &amp; <span class="grad">Licenses</span>', 'Search, filter and manage every account.'],
     create: ['Create <span class="grad">License</span>', 'Issue a new license key for a customer.'],
     requests: ['Activation <span class="grad">Requests</span>', 'Software se aayi plan requests — approve karein to license usi hisaab se activate ho jata hai.'],
+    payments: ['Payments — <span class="grad">Prices</span>', 'Har plan ki price yahan se edit karein — har jagah wahi ho jayegi.'],
     remote: ['Remote <span class="grad">Config</span>', 'Push updates to shop software remotely.'],
     outreach: ['Outreach <span class="grad">Helper</span>', 'Dukano ko WhatsApp par message bhejein — ahista aur mehfooz tareeqe se.']
   };
@@ -1530,6 +1792,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         if (sec === 'outreach') orOnOpen();
         if (sec === 'referrals') loadAdminReferrals();
         if (sec === 'requests') loadActivationRequests();
+        if (sec === 'payments') loadPayments();
         window.scrollTo(0, 0);
       });
     }
@@ -1555,9 +1818,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       }); }
     });
     el('newLicType').addEventListener('change', function(){
-      var trial = el('newLicType').value === 'trial';
-      el('newLicPlan').disabled = trial;
+      var v = el('newLicType').value;
+      var trial = v === 'trial';
+      if (v === 'yearly') el('newLicPlan').value = 'yearly';
+      el('newLicPlan').disabled = trial || v === 'yearly';
       el('planField').style.opacity = trial ? '.45' : '1';
+    });
+    // Category <-> medical checkbox stay consistent (2026-11-21):
+    // category 'medical' implies the flag; the flag implies category medical.
+    el('newLicCategory').addEventListener('change', function(){
+      if (el('newLicCategory').value === 'medical') el('newLicMedical').checked = true;
+    });
+    el('newLicMedical').addEventListener('change', function(){
+      if (el('newLicMedical').checked) el('newLicCategory').value = 'medical';
+      else if (el('newLicCategory').value === 'medical') el('newLicCategory').value = 'kiryana';
     });
   }
   function bindModal(){
