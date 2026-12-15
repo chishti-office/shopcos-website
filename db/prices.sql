@@ -10,7 +10,10 @@
 -- hina already edited are never overwritten.
 
 create table if not exists public.prices (
-  product    text not null,          -- starter/business/professional/enterprise/yearly/restaurant/kiryana_distribution
+  product    text not null,          -- starter/business/professional/yearly/restaurant/kiryana_distribution
+-- NOTE (2026-12-15): akela 'Distribution' (enterprise) hina ne khatam kar
+-- diya. Live prices table mein purani enterprise rows reh sakti hain —
+-- site unhe ignore karti hai, dobara SQL chalana lazmi nahi.
   duration   text not null,          -- 7days/15days/1month/6months/1year/lifetime
   amount_pkr integer not null check (amount_pkr >= 0),
   amount_usd integer not null check (amount_usd >= 0),
@@ -50,7 +53,6 @@ insert into public.prices (product, duration, amount_pkr, amount_usd) values
   ('starter','7days',0,0),('starter','15days',1000,4),('starter','1month',2000,7),('starter','6months',6000,22),('starter','1year',10000,36),('starter','lifetime',25000,90),
   ('business','7days',0,0),('business','15days',1000,4),('business','1month',2000,7),('business','6months',6000,22),('business','1year',10000,36),('business','lifetime',40000,145),
   ('professional','7days',0,0),('professional','15days',1000,4),('professional','1month',2000,7),('professional','6months',6000,22),('professional','1year',10000,36),('professional','lifetime',80000,290),
-  ('enterprise','7days',0,0),('enterprise','15days',2500,9),('enterprise','1month',5000,18),('enterprise','6months',30000,108),('enterprise','lifetime',150000,545),
   ('yearly','7days',0,0),('yearly','1month',2000,7),('yearly','1year',10000,36),
   ('restaurant','7days',0,0),('restaurant','15days',1000,4),('restaurant','1month',2000,7),('restaurant','6months',6000,22),('restaurant','1year',10000,36),('restaurant','lifetime',25000,90),
   ('kiryana_distribution','7days',0,0),('kiryana_distribution','15days',1500,5),('kiryana_distribution','1month',3000,11),('kiryana_distribution','6months',7500,27),('kiryana_distribution','1year',15000,54),('kiryana_distribution','lifetime',50000,180)
