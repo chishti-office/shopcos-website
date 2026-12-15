@@ -141,7 +141,7 @@
       faq4_q: 'What if my computer breaks? Is my data safe?<span class="faq-x">+</span>',
       faq4_a: 'The software takes an automatic backup every single day and keeps 30 days of history. Connect your own Google account once and backups also upload to your Google Drive automatically.',
       faq5_q: 'Is the license really lifetime? Any renewal?<span class="faq-x">+</span>',
-      faq5_a: 'Yes — plans start at <span data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $145, Professional $290, Distribution $545 — or the equivalent in your currency), one-time per shop, and it\'s yours forever including free updates. The key validates once online, then the software works offline indefinitely.',
+      faq5_a: 'Yes — plans start at <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $<span data-price="business:lifetime:usd">145</span>, Professional $<span data-price="professional:lifetime:usd">290</span>, Distribution $<span data-price="enterprise:lifetime:usd">545</span> — or the equivalent in your currency), one-time per shop, and it\'s yours forever including free updates. The key validates once online, then the software works offline indefinitely.',
       faq6_q: 'How do I get support?<span class="faq-x">+</span>',
       faq6_a: 'Direct WhatsApp support is included with your license. Message us anytime and the COS team will help you — in Urdu or English, whichever you prefer.',
       foot_p: 'Smart Shop Management Software — billing, stock, credit ledger and AI insights for the modern retail shop, in 31 countries.',
@@ -229,8 +229,8 @@
       tm_s2_h: '2. The Software and Your License',
       tm_s2_p: 'shopcos soft is billing and shop-management software that runs on your own computer or phone. When you buy a plan, we grant you a license to use the software for your own shop or business, under the plan you purchased:',
       tm_s2_li1: 'Your license key is linked to the email address of your shopcos.shop account. It works only for that account.',
-      tm_s2_li2: 'Paid plans are lifetime licenses for the version range included in your plan — you pay once, there is no monthly fee.',
-      tm_s2_li3: 'Some features are included only in higher plans. For example, the AI Helper is included in the Business plan and above, and is not part of the Starter plan. The features of each plan are shown on our pricing page at the time of purchase.',
+      tm_s2_li2: 'Most paid plans are lifetime licenses for the version range included in your plan — you pay once, there is no monthly fee. The Yearly plan is different: it is a one-year subscription license, and its key expires one year after activation.',
+      tm_s2_li3: 'Some features are included only in higher plans. For example, the AI Helper is included in the Business plan and above, and is not part of the Starter plan or the Yearly plan. The features of each plan are shown on our pricing page at the time of purchase.',
       tm_s2_li4: 'You may not share, sell, rent, or transfer your license key to another person or business, and you may not use one license for multiple unrelated businesses.',
       tm_s3_h: '3. Free Trial',
       tm_s3_p: 'New users receive a 7-day free trial of the software. During the trial, the software may ask you to enter the free daily code shown on our homepage. When the trial ends, a paid license is required to continue using the software. Your shop data is never deleted when a trial or license expires — it stays on your computer and becomes available again when you activate a license.',
@@ -263,12 +263,20 @@
       tm_s13_p2: 'See also our <a href="../privacy/">Privacy Policy</a>.',
       co_home: '🏠 Home',
       co_h1: 'Secure <span class="grad">Checkout</span>',
-      co_sub: 'One payment. Yours forever. No subscriptions.',
+      co_sub: 'Select software and duration, pay, upload your screenshot — then it goes to Review.',
       co_step_plan: 'Plan', co_step_account: 'Account', co_step_payment: 'Payment', co_step_done: 'Done',
       co_empty_h: 'Your cart is empty', co_empty_p: 'Pick a lifetime plan to continue with checkout.', co_view_plans: 'View Plans →',
       co_plan_h: '1️⃣ Review your plan', co_plan_sub: 'Confirm the license you\'re purchasing.',
       co_plan_word: 'Plan', co_plan_meta: 'Lifetime license · Single shop · One-time payment',
       co_total: 'Total due today (one-time)',
+      co_plan_meta_yearly: '1-year subscription · Single shop · No AI included',
+      co_sub_yearly: 'One payment for a full year. The key expires after 1 year.',
+      co_total_yearly: 'Total due today (for 1 year)',
+      yr_title: 'Yearly',
+      yr_note: 'Single shop · 1-year subscription license',
+      yr_noai: 'No AI assistant (AI is in Business & above)',
+      yr_exp: 'License key expires after 1 year — renew to continue',
+      yr_per: 'per year',
       co_ref: '🎁 <b>Referral discount applied — 10% OFF!</b>',
       co_change: '← Change plan', co_continue: 'Continue →',
       co_acct_h: '2️⃣ Your account', co_acct_sub: 'Your license will be linked to this account.',
@@ -283,7 +291,7 @@
       ph_min6: 'Min. 6 characters',
       co_create_btn: 'Create Account',
       co_have_acct: 'Already have an account?', co_login_link: 'Login',
-      co_pay_h: '3️⃣ Payment', co_pay_lead: 'Choose how you\'d like to pay',
+      co_pay_h: '4️⃣ Payment', co_pay_lead: 'Choose how you\'d like to pay',
       co_tab_card: 'Card', co_tab_mobile: 'Mobile Money', co_tab_crypto: 'Crypto', co_tab_bank: 'Bank Transfer',
       co_card_note: '💳 Pay securely by <strong>credit/debit card</strong> — best for international customers.',
       lbl_cardnum: 'Card number', lbl_expiry: 'Expiry', lbl_cvc: 'CVC', lbl_cardname: 'Name on card', ph_cardname: 'Your name',
@@ -295,7 +303,7 @@
       co_bank_note: '🏦 Transfer <strong>Rs <span class="payPkrEcho">40,000</span></strong> to the account below, then upload your receipt.',
       lbl_bank: 'Bank', lbl_acct_title: 'Account title', lbl_acct_num: 'Account number', lbl_iban: 'IBAN', lbl_branch: 'Branch',
       co_scan_bank: '🏦 Scan with any bank app',
-      lbl_upload_bank: '📤 Upload payment receipt (screenshot / PDF)', lbl_upload_mobile: '📤 Upload payment receipt (screenshot)',
+      lbl_upload_bank: '📤 Upload payment screenshot *', lbl_upload_mobile: '📤 Upload payment screenshot *',
       file_hint: 'JPG, PNG or PDF · max 5 MB',
       co_mobile_note: '📱 Send <strong>Rs <span class="payPkrEcho">40,000</span></strong> via Easypaisa or JazzCash, then upload your receipt.',
       lbl_provider: 'Choose provider', lbl_ep_num: 'Easypaisa number', lbl_jc_num: 'JazzCash number',
@@ -445,7 +453,7 @@
       faq4_q: 'اگر میرا کمپیوٹر خراب ہو جائے؟ کیا میرا ڈیٹا محفوظ ہے؟<span class="faq-x">+</span>',
       faq4_a: 'سافٹ ویئر ہر روز خودکار بیک اپ لیتا ہے اور 30 دن کی تاریخ رکھتا ہے۔ اپنا گوگل اکاؤنٹ ایک بار جوڑیں اور بیک اپ خودکار طور پر آپ کے گوگل ڈرائیو پر بھی اپ لوڈ ہو جاتے ہیں۔',
       faq5_q: 'کیا لائسنس واقعی لائف ٹائم ہے؟ کوئی تجدید؟<span class="faq-x">+</span>',
-      faq5_a: 'جی ہاں — پلانز <span data-usd-inline="90" data-pkr-inline="25000">$90</span> سے شروع ہوتے ہیں (Starter؛ Business $145، Professional $290، Distribution $545 — یا آپ کی کرنسی میں مساوی)، فی دکان ایک بار، اور یہ ہمیشہ کے لیے آپ کا ہے، مفت اپڈیٹس سمیت۔ کی ایک بار آن لائن تصدیق ہوتی ہے، پھر سافٹ ویئر غیر معینہ مدت تک آف لائن کام کرتا ہے۔',
+      faq5_a: 'جی ہاں — پلانز <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> سے شروع ہوتے ہیں (Starter؛ Business $<span data-price="business:lifetime:usd">145</span>، Professional $<span data-price="professional:lifetime:usd">290</span>، Distribution $<span data-price="enterprise:lifetime:usd">545</span> — یا آپ کی کرنسی میں مساوی)، فی دکان ایک بار، اور یہ ہمیشہ کے لیے آپ کا ہے، مفت اپڈیٹس سمیت۔ کی ایک بار آن لائن تصدیق ہوتی ہے، پھر سافٹ ویئر غیر معینہ مدت تک آف لائن کام کرتا ہے۔',
       faq6_q: 'مجھے سپورٹ کیسے ملے گی؟<span class="faq-x">+</span>',
       faq6_a: 'آپ کے لائسنس کے ساتھ براہ راست WhatsApp سپورٹ شامل ہے۔ کسی بھی وقت پیغام بھیجیں اور COS ٹیم آپ کی مدد کرے گی — اردو یا انگریزی میں، جو آپ پسند کریں۔',
       foot_p: 'اسمارٹ شاپ مینجمنٹ سافٹ ویئر — جدید ریٹیل شاپ کے لیے بلنگ، اسٹاک، کریڈٹ لیجر اور AI انسائٹس، 31 ممالک میں۔',
@@ -533,8 +541,8 @@
       tm_s2_h: '2. سافٹ ویئر اور آپ کا لائسنس',
       tm_s2_p: 'shopcos soft بلنگ اور شاپ مینجمنٹ سافٹ ویئر ہے جو آپ کے اپنے کمپیوٹر یا فون پر چلتا ہے۔ جب آپ پلان خریدتے ہیں، ہم آپ کو آپ کی خریدی گئی اسکیم کے تحت، اپنی دکان یا کاروبار کے لیے سافٹ ویئر استعمال کرنے کا لائسنس دیتے ہیں:',
       tm_s2_li1: 'آپ کی لائسنس کی آپ کے shopcos.shop اکاؤنٹ کے ای میل ایڈریس سے منسلک ہے۔ یہ صرف اسی اکاؤنٹ کے لیے کام کرتی ہے۔',
-      tm_s2_li2: 'ادا شدہ پلانز آپ کے پلان میں شامل ورژن رینج کے لیے لائف ٹائم لائسنس ہیں — آپ ایک بار ادائیگی کرتے ہیں، کوئی ماہانہ فیس نہیں۔',
-      tm_s2_li3: 'کچھ فیچرز صرف اعلیٰ پلانز میں شامل ہیں۔ مثال کے طور پر، AI ہیلپر Business پلان اور اس سے اوپر میں شامل ہے، اور Starter پلان کا حصہ نہیں ہے۔ ہر پلان کے فیچرز خریداری کے وقت ہماری قیمت والے صفحے پر دکھائے جاتے ہیں۔',
+      tm_s2_li2: 'زیادہ تر ادا شدہ پلانز آپ کے پلان میں شامل ورژن رینج کے لیے لائف ٹائم لائسنس ہیں — آپ ایک بار ادائیگی کرتے ہیں، کوئی ماہانہ فیس نہیں۔ Yearly پلان مختلف ہے: یہ ایک سالہ سبسکرپشن لائسنس ہے، اور اس کی کی ایکٹیویشن کے ایک سال بعد ختم ہو جاتی ہے۔',
+      tm_s2_li3: 'کچھ فیچرز صرف اعلیٰ پلانز میں شامل ہیں۔ مثال کے طور پر، AI ہیلپر Business پلان اور اس سے اوپر میں شامل ہے، اور Starter پلان یا Yearly پلان کا حصہ نہیں ہے۔ ہر پلان کے فیچرز خریداری کے وقت ہماری قیمت والے صفحے پر دکھائے جاتے ہیں۔',
       tm_s2_li4: 'آپ اپنی لائسنس کی کسی دوسرے شخص یا کاروبار کے ساتھ شیئر، فروخت، کرائے پر یا منتقل نہیں کر سکتے، اور ایک لائسنس متعدد غیر متعلقہ کاروباروں کے لیے استعمال نہیں کر سکتے۔',
       tm_s3_h: '3. مفت ٹرائل',
       tm_s3_p: 'نئے صارفین کو سافٹ ویئر کا 7 دن کا مفت ٹرائل ملتا ہے۔ ٹرائل کے دوران، سافٹ ویئر آپ سے ہمارے ہوم پیج پر دکھایا گیا مفت روزانہ کوڈ درج کرنے کو کہہ سکتا ہے۔ ٹرائل ختم ہونے پر، سافٹ ویئر استعمال جاری رکھنے کے لیے ادا شدہ لائسنس ضروری ہے۔ ٹرائل یا لائسنس ختم ہونے پر آپ کی دکان کا ڈیٹا کبھی حذف نہیں ہوتا — یہ آپ کے کمپیوٹر پر رہتا ہے اور لائسنس فعال کرتے ہی دوبارہ دستیاب ہو جاتا ہے۔',
@@ -573,6 +581,14 @@
       co_plan_h: '1️⃣ اپنے پلان کا جائزہ لیں', co_plan_sub: 'جو لائسنس آپ خرید رہے ہیں اس کی تصدیق کریں۔',
       co_plan_word: 'پلان', co_plan_meta: 'لائف ٹائم لائسنس · ایک دکان · ایک بار ادائیگی',
       co_total: 'آج کل قابل ادائیگی (ایک بار)',
+      co_plan_meta_yearly: '1 سالہ سبسکرپشن · ایک دکان · AI شامل نہیں',
+      co_sub_yearly: 'پورے ایک سال کے لیے ایک ادائیگی۔ کی ایک سال بعد ختم ہو جائے گی۔',
+      co_total_yearly: 'آج کل قابل ادائیگی (1 سال کے لیے)',
+      yr_title: 'سالانہ',
+      yr_note: 'ایک دکان · 1 سالہ سبسکرپشن لائسنس',
+      yr_noai: 'AI اسسٹنٹ نہیں (AI صرف Business اور اوپر کے پلانز میں ہے)',
+      yr_exp: 'لائسنس کی ایک سال بعد ختم ہو جائے گی — جاری رکھنے کے لیے تجدید کریں',
+      yr_per: 'فی سال',
       co_ref: '🎁 <b>ریفرل رعایت لاگو ہو گئی — 10% چھوٹ!</b>',
       co_change: 'پلان بدلیں →', co_continue: '← جاری رکھیں',
       co_acct_h: '2️⃣ آپ کا اکاؤنٹ', co_acct_sub: 'آپ کا لائسنس اس اکاؤنٹ سے منسلک ہوگا۔',
@@ -749,7 +765,7 @@
       faq4_q: 'ماذا لو تعطّل جهازي؟ هل بياناتي آمنة؟<span class="faq-x">+</span>',
       faq4_a: 'يأخذ البرنامج نسخة احتياطية تلقائية كل يوم ويحتفظ بسجل 30 يوماً. اربط حساب Google الخاص بك مرة واحدة وستُرفع النسخ الاحتياطية أيضاً إلى Google Drive الخاص بك تلقائياً.',
       faq5_q: 'هل الترخيص مدى الحياة فعلاً؟ أي تجديد؟<span class="faq-x">+</span>',
-      faq5_a: 'نعم — تبدأ الخطط من <span data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter؛ Business $145، Professional $290، Distribution $545 — أو ما يعادلها بعملتك)، دفعة واحدة لكل متجر، وهي لك إلى الأبد بما في ذلك التحديثات المجانية. يتحقق المفتاح مرة واحدة عبر الإنترنت، ثم يعمل البرنامج دون إنترنت إلى أجل غير مسمى.',
+      faq5_a: 'نعم — تبدأ الخطط من <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter؛ Business $<span data-price="business:lifetime:usd">145</span>، Professional $<span data-price="professional:lifetime:usd">290</span>، Distribution $<span data-price="enterprise:lifetime:usd">545</span> — أو ما يعادلها بعملتك)، دفعة واحدة لكل متجر، وهي لك إلى الأبد بما في ذلك التحديثات المجانية. يتحقق المفتاح مرة واحدة عبر الإنترنت، ثم يعمل البرنامج دون إنترنت إلى أجل غير مسمى.',
       faq6_q: 'كيف أحصل على الدعم؟<span class="faq-x">+</span>',
       faq6_a: 'دعم WhatsApp المباشر مشمول في ترخيصك. راسلنا في أي وقت وسيساعدك فريق COS — بالأردية أو الإنجليزية، كما تفضّل.',
       foot_p: 'برنامج إدارة متاجر ذكي — فوترة ومخزون ودفتر ائتمان ورؤى ذكاء اصطناعي لمتجر التجزئة الحديث، في 31 دولة.',
@@ -837,8 +853,8 @@
       tm_s2_h: '2. البرنامج وترخيصك',
       tm_s2_p: 'shopcos soft هو برنامج فوترة وإدارة متاجر يعمل على جهاز الكمبيوتر أو الهاتف الخاص بك. عند شراء خطة، نمنحك ترخيصاً لاستخدام البرنامج لمتجرك أو عملك بموجب الخطة التي اشتريتها:',
       tm_s2_li1: 'مفتاح الترخيص الخاص بك مرتبط بعنوان البريد الإلكتروني لحسابك على shopcos.shop. يعمل لهذا الحساب فقط.',
-      tm_s2_li2: 'الخطط المدفوعة هي تراخيص مدى الحياة لإصدارات البرنامج التي تشملها خطتك — تدفع مرة واحدة، دون رسوم شهرية.',
-      tm_s2_li3: 'بعض المميزات مشمولة فقط في الخطط الأعلى. على سبيل المثال، مساعد الذكاء الاصطناعي مشمول في خطة Business وما فوق، وليس جزءاً من خطة Starter. تظهر مميزات كل خطة في صفحة الأسعار لدينا وقت الشراء.',
+      tm_s2_li2: 'معظم الخطط المدفوعة هي تراخيص مدى الحياة لنطاق الإصدارات المشمول في خطتك — تدفع مرة واحدة، ولا توجد رسوم شهرية. خطة Yearly مختلفة: إنها ترخيص اشتراك لمدة سنة واحدة، وينتهي مفتاحها بعد سنة من التفعيل.',
+      tm_s2_li3: 'بعض الميزات مشمولة فقط في الخطط الأعلى. على سبيل المثال، مساعد الذكاء الاصطناعي مشمول في خطة Business وما فوق، وليس جزءًا من خطة Starter أو خطة Yearly. تظهر ميزات كل خطة في صفحة الأسعار لدينا وقت الشراء.',
       tm_s2_li4: 'لا يجوز لك مشاركة مفتاح الترخيص أو بيعه أو تأجيره أو نقله إلى شخص أو عمل آخر، ولا استخدام ترخيص واحد لعدة أعمال غير مرتبطة.',
       tm_s3_h: '3. التجربة المجانية',
       tm_s3_p: 'يحصل المستخدمون الجدد على تجربة مجانية لمدة 7 أيام للبرنامج. خلال التجربة، قد يطلب منك البرنامج إدخال الرمز اليومي المجاني المعروض على صفحتنا الرئيسية. بعد انتهاء التجربة، يلزم ترخيص مدفوع للاستمرار في استخدام البرنامج. لا تُحذف بيانات متجرك أبداً عندما تنتهي التجربة أو الترخيص — تبقى على جهاز الكمبيوتر الخاص بك وتصبح متاحة مرة أخرى فور تفعيل الترخيص.',
@@ -877,6 +893,14 @@
       co_plan_h: '1️⃣ راجع خطتك', co_plan_sub: 'أكّد الترخيص الذي تشتريه.',
       co_plan_word: 'خطة', co_plan_meta: 'ترخيص مدى الحياة · متجر واحد · دفعة واحدة',
       co_total: 'إجمالي المستحق اليوم (دفعة واحدة)',
+      co_plan_meta_yearly: 'اشتراك لمدة سنة · متجر واحد · بدون ذكاء اصطناعي',
+      co_sub_yearly: 'دفعة واحدة لعام كامل. تنتهي صلاحية المفتاح بعد سنة.',
+      co_total_yearly: 'الإجمالي المستحق اليوم (لمدة سنة)',
+      yr_title: 'سنوي',
+      yr_note: 'متجر واحد · ترخيص اشتراك لمدة سنة',
+      yr_noai: 'بدون مساعد ذكاء اصطناعي (الذكاء الاصطناعي في Business وما فوق)',
+      yr_exp: 'تنتهي صلاحية مفتاح الترخيص بعد سنة — جدّد للمتابعة',
+      yr_per: 'سنويًا',
       co_ref: '🎁 <b>تم تطبيق خصم الإحالة — خصم 10%!</b>',
       co_change: 'تغيير الخطة →', co_continue: 'متابعة ←',
       co_acct_h: '2️⃣ حسابك', co_acct_sub: 'سيتم ربط ترخيصك بهذا الحساب.',
@@ -1053,7 +1077,7 @@
       faq4_q: '¿Y si se estropea mi ordenador? ¿Están seguros mis datos?<span class="faq-x">+</span>',
       faq4_a: 'El software hace una copia de seguridad automática cada día y conserva un historial de 30 días. Vincula tu cuenta de Google una vez y las copias también se subirán automáticamente a tu Google Drive.',
       faq5_q: '¿La licencia es realmente de por vida? ¿Hay renovaciones?<span class="faq-x">+</span>',
-      faq5_a: 'Sí: los planes empiezan en <span data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $145, Professional $290, Distribution $545, o el equivalente en tu moneda), un solo pago por tienda, y es tuyo para siempre, con actualizaciones gratuitas incluidas. La clave se verifica una vez en línea y después el software funciona sin conexión indefinidamente.',
+      faq5_a: 'Sí: los planes empiezan en <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $<span data-price="business:lifetime:usd">145</span>, Professional $<span data-price="professional:lifetime:usd">290</span>, Distribution $<span data-price="enterprise:lifetime:usd">545</span>, o el equivalente en tu moneda), un solo pago por tienda, y es tuyo para siempre, con actualizaciones gratuitas incluidas. La clave se verifica una vez en línea y después el software funciona sin conexión indefinidamente.',
       faq6_q: '¿Cómo recibo soporte?<span class="faq-x">+</span>',
       faq6_a: 'El soporte directo por WhatsApp está incluido en tu licencia. Escríbenos en cualquier momento y el equipo de COS te ayudará, en urdú o en inglés, como prefieras.',
       foot_p: 'Software inteligente de gestión de tiendas: facturación, inventario, registro de créditos y análisis con IA para la tienda minorista moderna, en 31 países.',
@@ -1141,8 +1165,8 @@
       tm_s2_h: '2. El software y tu licencia',
       tm_s2_p: 'shopcos soft es un software de facturación y gestión de tiendas que funciona en tu propio ordenador o teléfono. Cuando compras un plan, te concedemos una licencia para usar el software en tu tienda o negocio según el plan adquirido:',
       tm_s2_li1: 'Tu clave de licencia está vinculada a la dirección de correo electrónico de tu cuenta de shopcos.shop. Funciona solo para esa cuenta.',
-      tm_s2_li2: 'Los planes de pago son licencias de por vida para el rango de versiones del software incluido en tu plan: pagas una vez, sin cuotas mensuales.',
-      tm_s2_li3: 'Algunas funciones solo están incluidas en los planes superiores. Por ejemplo, el asistente con IA está incluido en el plan Business y superiores, y no forma parte del plan Starter. Las funciones de cada plan se muestran en nuestra página de precios en el momento de la compra.',
+      tm_s2_li2: 'La mayoría de los planes de pago son licencias de por vida para el rango de versiones incluido en tu plan: pagas una vez, sin cuota mensual. El plan Yearly es diferente: es una licencia de suscripción de un año, y su clave caduca un año después de la activación.',
+      tm_s2_li3: 'Algunas funciones solo están incluidas en los planes superiores. Por ejemplo, el Asistente de IA está incluido en el plan Business y superiores, y no forma parte del plan Starter ni del plan Yearly. Las funciones de cada plan se muestran en nuestra página de precios en el momento de la compra.',
       tm_s2_li4: 'No puedes compartir, vender, alquilar ni transferir tu clave de licencia a otra persona o negocio, ni usar una sola licencia para varios negocios no relacionados.',
       tm_s3_h: '3. Prueba gratuita',
       tm_s3_p: 'Los nuevos usuarios reciben una prueba gratuita de 7 días del software. Durante la prueba, el software puede pedirte que introduzcas el código diario gratuito que se muestra en nuestra página principal. Una vez finalizada la prueba, se requiere una licencia de pago para seguir usando el software. Los datos de tu tienda nunca se eliminan cuando finaliza una prueba o una licencia: permanecen en tu ordenador y vuelven a estar disponibles en cuanto se activa una licencia.',
@@ -1181,6 +1205,14 @@
       co_plan_h: '1️⃣ Revisa tu plan', co_plan_sub: 'Confirma la licencia que estás comprando.',
       co_plan_word: 'Plan', co_plan_meta: 'Licencia de por vida · Una tienda · Pago único',
       co_total: 'Total a pagar hoy (único)',
+      co_plan_meta_yearly: 'Suscripción de 1 año · Una tienda · Sin IA incluida',
+      co_sub_yearly: 'Un pago por un año completo. La clave caduca después de 1 año.',
+      co_total_yearly: 'Total a pagar hoy (por 1 año)',
+      yr_title: 'Anual',
+      yr_note: 'Una tienda · Licencia de suscripción de 1 año',
+      yr_noai: 'Sin asistente de IA (la IA está en Business y superiores)',
+      yr_exp: 'La clave de licencia caduca después de 1 año — renueva para continuar',
+      yr_per: 'por año',
       co_ref: '🎁 <b>Descuento por recomendación aplicado: ¡10% de descuento!</b>',
       co_change: 'Cambiar plan →', co_continue: 'Continuar ←',
       co_acct_h: '2️⃣ Tu cuenta', co_acct_sub: 'Tu licencia se activará en esta cuenta.',
@@ -1357,7 +1389,7 @@
       faq4_q: 'Et si mon ordinateur tombe en panne ? Mes données sont-elles en sécurité ?<span class="faq-x">+</span>',
       faq4_a: 'Le logiciel effectue une sauvegarde automatique chaque jour et conserve un historique de 30 jours. Liez votre compte Google une fois et les sauvegardes seront également envoyées automatiquement vers votre Google Drive.',
       faq5_q: 'La licence est-elle vraiment à vie ? Y a-t-il des renouvellements ?<span class="faq-x">+</span>',
-      faq5_a: 'Oui — les formules commencent à <span data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter ; Business $145, Professional $290, Distribution $545 — ou l\'équivalent dans votre devise), un seul paiement par magasin, et elle est à vous pour toujours, mises à jour gratuites incluses. La clé se vérifie une fois en ligne, puis le logiciel fonctionne hors ligne indéfiniment.',
+      faq5_a: 'Oui — les formules commencent à <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter ; Business $<span data-price="business:lifetime:usd">145</span>, Professional $<span data-price="professional:lifetime:usd">290</span>, Distribution $<span data-price="enterprise:lifetime:usd">545</span> — ou l\'équivalent dans votre devise), un seul paiement par magasin, et elle est à vous pour toujours, mises à jour gratuites incluses. La clé se vérifie une fois en ligne, puis le logiciel fonctionne hors ligne indéfiniment.',
       faq6_q: 'Comment obtenir de l\'aide ?<span class="faq-x">+</span>',
       faq6_a: 'L\'assistance WhatsApp directe est incluse dans votre licence. Écrivez-nous à tout moment et l\'équipe COS vous aidera — en ourdou ou en anglais, comme vous préférez.',
       foot_p: 'Logiciel intelligent de gestion de magasin — facturation, stock, registre des crédits et analyses IA pour le commerce de détail moderne, dans 31 pays.',
@@ -1445,8 +1477,8 @@
       tm_s2_h: '2. Le logiciel et votre licence',
       tm_s2_p: 'shopcos soft est un logiciel de facturation et de gestion de magasin qui fonctionne sur votre propre ordinateur ou téléphone. Lorsque vous achetez une formule, nous vous accordons une licence pour utiliser le logiciel pour votre magasin ou votre entreprise selon la formule achetée :',
       tm_s2_li1: 'Votre clé de licence est liée à l\'adresse e-mail de votre compte shopcos.shop. Elle ne fonctionne que pour ce compte.',
-      tm_s2_li2: 'Les formules payantes sont des licences à vie pour la gamme de versions du logiciel incluse dans votre formule — vous payez une fois, sans frais mensuels.',
-      tm_s2_li3: 'Certaines fonctionnalités ne sont incluses que dans les formules supérieures. Par exemple, l\'assistant IA est inclus dans la formule Business et au-dessus, et ne fait pas partie de la formule Starter. Les fonctionnalités de chaque formule sont affichées sur notre page des tarifs au moment de l\'achat.',
+      tm_s2_li2: 'La plupart des forfaits payants sont des licences à vie pour la gamme de versions incluse dans votre forfait — vous payez une fois, sans frais mensuels. Le forfait Yearly est différent : c\'est une licence par abonnement d\'un an, et sa clé expire un an après l\'activation.',
+      tm_s2_li3: 'Certaines fonctionnalités ne sont incluses que dans les forfaits supérieurs. Par exemple, l\'assistant IA est inclus dans le forfait Business et au-delà, et ne fait partie ni du forfait Starter ni du forfait Yearly. Les fonctionnalités de chaque forfait sont indiquées sur notre page de tarifs au moment de l\'achat.',
       tm_s2_li4: 'Vous ne pouvez pas partager, vendre, louer ou transférer votre clé de licence à une autre personne ou entreprise, ni utiliser une seule licence pour plusieurs entreprises sans lien.',
       tm_s3_h: '3. Essai gratuit',
       tm_s3_p: 'Les nouveaux utilisateurs bénéficient d\'un essai gratuit de 7 jours du logiciel. Pendant l\'essai, le logiciel peut vous demander de saisir le code quotidien gratuit affiché sur notre page d\'accueil. Une fois l\'essai terminé, une licence payante est requise pour continuer à utiliser le logiciel. Les données de votre magasin ne sont jamais supprimées lorsqu\'un essai ou une licence prend fin — elles restent sur votre ordinateur et redeviennent disponibles dès qu\'une licence est activée.',
@@ -1485,6 +1517,14 @@
       co_plan_h: '1️⃣ Vérifiez votre formule', co_plan_sub: 'Confirmez la licence que vous achetez.',
       co_plan_word: 'Formule', co_plan_meta: 'Licence à vie · Un magasin · Paiement unique',
       co_total: 'Total à payer aujourd\'hui (unique)',
+      co_plan_meta_yearly: 'Abonnement d\'1 an · Une boutique · IA non incluse',
+      co_sub_yearly: 'Un paiement pour une année complète. La clé expire après 1 an.',
+      co_total_yearly: 'Total dû aujourd\'hui (pour 1 an)',
+      yr_title: 'Annuel',
+      yr_note: 'Une boutique · Licence par abonnement de 1 an',
+      yr_noai: 'Pas d\'assistant IA (l\'IA est dans Business et au-delà)',
+      yr_exp: 'La clé de licence expire après 1 an — renouvelez pour continuer',
+      yr_per: 'par an',
       co_ref: '🎁 <b>Remise de parrainage appliquée — 10 % de réduction !</b>',
       co_change: 'Changer de formule →', co_continue: 'Continuer ←',
       co_acct_h: '2️⃣ Votre compte', co_acct_sub: 'Votre licence sera activée sur ce compte.',
@@ -1661,7 +1701,7 @@
       faq4_q: 'Was, wenn mein PC kaputt geht? Sind meine Daten sicher?<span class="faq-x">+</span>',
       faq4_a: 'Die Software erstellt jeden Tag automatisch eine Sicherung und behält einen 30-Tage-Verlauf. Verknüpfen Sie Ihr Google-Konto einmal, und Sicherungen werden auch automatisch in Ihr Google Drive hochgeladen.',
       faq5_q: 'Ist die Lizenz wirklich lebenslang? Gibt es Verlängerungen?<span class="faq-x">+</span>',
-      faq5_a: 'Ja — Tarife beginnen bei <span data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $145, Professional $290, Distribution $545 — oder das Äquivalent in Ihrer Währung), eine einmalige Zahlung pro Laden, und sie gehört Ihnen für immer, inklusive kostenloser Updates. Der Schlüssel wird einmal online geprüft, danach läuft die Software unbegrenzt offline.',
+      faq5_a: 'Ja — Tarife beginnen bei <span data-price-inline="starter:lifetime" data-usd-inline="90" data-pkr-inline="25000">$90</span> (Starter; Business $<span data-price="business:lifetime:usd">145</span>, Professional $<span data-price="professional:lifetime:usd">290</span>, Distribution $<span data-price="enterprise:lifetime:usd">545</span> — oder das Äquivalent in Ihrer Währung), eine einmalige Zahlung pro Laden, und sie gehört Ihnen für immer, inklusive kostenloser Updates. Der Schlüssel wird einmal online geprüft, danach läuft die Software unbegrenzt offline.',
       faq6_q: 'Wie erhalte ich Support?<span class="faq-x">+</span>',
       faq6_a: 'Direkter WhatsApp-Support ist in Ihrer Lizenz enthalten. Schreiben Sie uns jederzeit, und das COS-Team hilft Ihnen — auf Urdu oder Englisch, wie Sie möchten.',
       foot_p: 'Smarte Laden-Verwaltungssoftware — Abrechnung, Lager, Kreditbuch und KI-Einblicke für den modernen Einzelhandel, in 31 Ländern.',
@@ -1749,8 +1789,8 @@
       tm_s2_h: '2. Die Software und Ihre Lizenz',
       tm_s2_p: 'shopcos soft ist eine Abrechnungs- und Laden-Verwaltungssoftware, die auf Ihrem eigenen PC oder Handy läuft. Wenn Sie einen Tarif kaufen, gewähren wir Ihnen eine Lizenz zur Nutzung der Software für Ihren Laden oder Ihr Geschäft gemäß dem gekauften Tarif:',
       tm_s2_li1: 'Ihr Lizenzschlüssel ist an die E-Mail-Adresse Ihres shopcos.shop-Kontos gebunden. Er funktioniert nur für dieses Konto.',
-      tm_s2_li2: 'Bezahlte Tarife sind lebenslange Lizenzen für den in Ihrem Tarif enthaltenen Versionsbereich der Software — Sie zahlen einmal, ohne Monatsgebühren.',
-      tm_s2_li3: 'Einige Funktionen sind nur in höheren Tarifen enthalten. Zum Beispiel ist der KI-Assistent im Business-Tarif und darüber enthalten und ist nicht Teil des Starter-Tarifs. Die Funktionen jedes Tarifs werden zum Kaufzeitpunkt auf unserer Preisseite angezeigt.',
+      tm_s2_li2: 'Die meisten kostenpflichtigen Pläne sind lebenslange Lizenzen für den in Ihrem Plan enthaltenen Versionsbereich — Sie zahlen einmal, es gibt keine monatliche Gebühr. Der Yearly-Plan ist anders: Er ist eine einjährige Abo-Lizenz, und sein Schlüssel läuft ein Jahr nach der Aktivierung ab.',
+      tm_s2_li3: 'Einige Funktionen sind nur in höheren Plänen enthalten. Zum Beispiel ist der KI-Helfer im Business-Plan und höher enthalten und nicht Teil des Starter-Plans oder des Yearly-Plans. Die Funktionen jedes Plans werden zum Kaufzeitpunkt auf unserer Preisseite angezeigt.',
       tm_s2_li4: 'Sie dürfen Ihren Lizenzschlüssel nicht mit einer anderen Person oder einem anderen Geschäft teilen, verkaufen, vermieten oder übertragen und eine Lizenz nicht für mehrere nicht verbundene Geschäfte verwenden.',
       tm_s3_h: '3. Kostenlose Testphase',
       tm_s3_p: 'Neue Nutzer erhalten eine kostenlose 7-Tage-Testphase der Software. Während der Testphase kann die Software Sie bitten, den kostenlosen Tagescode einzugeben, der auf unserer Startseite angezeigt wird. Nach Ablauf der Testphase ist eine bezahlte Lizenz erforderlich, um die Software weiter zu nutzen. Die Daten Ihres Ladens werden niemals gelöscht, wenn eine Testphase oder Lizenz endet — sie bleiben auf Ihrem PC und werden wieder verfügbar, sobald eine Lizenz aktiviert wird.',
@@ -1789,6 +1829,14 @@
       co_plan_h: '1️⃣ Prüfen Sie Ihren Tarif', co_plan_sub: 'Bestätigen Sie die Lizenz, die Sie kaufen.',
       co_plan_word: 'Tarif', co_plan_meta: 'Lebenslange Lizenz · Ein Laden · Einmalzahlung',
       co_total: 'Heute zu zahlen gesamt (einmalig)',
+      co_plan_meta_yearly: '1-Jahres-Abo · Ein Geschäft · Keine KI enthalten',
+      co_sub_yearly: 'Eine Zahlung für ein ganzes Jahr. Der Schlüssel läuft nach 1 Jahr ab.',
+      co_total_yearly: 'Heute fällig (für 1 Jahr)',
+      yr_title: 'Jährlich',
+      yr_note: 'Ein Geschäft · 1-Jahres-Abo-Lizenz',
+      yr_noai: 'Kein KI-Assistent (KI ab Business enthalten)',
+      yr_exp: 'Lizenzschlüssel läuft nach 1 Jahr ab — zum Fortfahren verlängern',
+      yr_per: 'pro Jahr',
       co_ref: '🎁 <b>Empfehlungsrabatt angewendet — 10 % Rabatt!</b>',
       co_change: 'Tarif ändern →', co_continue: 'Weiter ←',
       co_acct_h: '2️⃣ Ihr Konto', co_acct_sub: 'Ihre Lizenz wird auf diesem Konto aktiviert.',
@@ -1836,16 +1884,38 @@
     }
   };
 
+  // Roman Urdu — selectable only, never the default (hina, 2026-12-15).
+  I18N.roman = {
+    co_sw_h: '1️⃣ Kaun sa software lena hai?',
+    co_sw_sub: 'Pehle software select karein — phir duration select hogi.',
+    co_dur_h: '2️⃣ Duration select karein',
+    co_next_dur: 'Next: Duration →', co_back_sw: '← Software change karein',
+    co_phone: 'Phone / WhatsApp number *', co_city: 'City / Sheher',
+    co_trial_used: 'Trial pehle istemal ho chuka hai',
+    co_review: '⏳ Review mein hai'
+  };
+
+  // Geo-language (hina, 2026-12-15): Arab countries -> Arabic (RTL),
+  // France -> French, Spanish-speaking -> Spanish, Pakistan + India +
+  // English-focused countries -> English. Manual selector choice always
+  // overrides geo and persists (shopcos_lang_manual).
   var COUNTRY_LANG = {
-    PK: 'ur', ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es',
-    SA: 'ar', AE: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar', EG: 'ar', IQ: 'ar',
-    JO: 'ar', LB: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', YE: 'ar', SD: 'ar',
-    FR: 'fr', BE: 'fr', SN: 'fr', CI: 'fr', CM: 'fr', ML: 'fr', BF: 'fr', NE: 'fr',
+    PK: 'en', IN: 'en', GB: 'en', US: 'en', CA: 'en', AU: 'en', NZ: 'en',
+    IE: 'en', ZA: 'en', NG: 'en', KE: 'en', GH: 'en', PH: 'en', SG: 'en',
+    MY: 'en', BD: 'en', LK: 'en', NP: 'en',
+    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es',
+    GT: 'es', HN: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', DO: 'es',
+    CU: 'es', PR: 'es', BO: 'es', PY: 'es', UY: 'es', EC: 'es',
+    SA: 'ar', AE: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar', EG: 'ar',
+    IQ: 'ar', JO: 'ar', LB: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar',
+    YE: 'ar', SD: 'ar', PS: 'ar', MR: 'ar', SY: 'ar',
+    FR: 'fr', BE: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', CM: 'fr',
+    ML: 'fr', BF: 'fr', NE: 'fr', HT: 'fr', MG: 'fr', TD: 'fr', GN: 'fr',
     DE: 'de', AT: 'de', CH: 'de'
   };
 
   // ---------- engine ----------
-  var RTL = { ar: true, ur: true };
+  var RTL = { ar: true, ur: true }; // roman = LTR
 
   function dict(lang) { return I18N[lang] || I18N.en; }
   function t(lang, key) {
@@ -1877,6 +1947,7 @@
     }
   }
 
+  window.shopcosT = function (key) { return t(document.documentElement.lang || 'en', key); };
   window.shopcosSetLang = function (lang, manual) {
     if (manual) {
       try { localStorage.setItem('shopcos_lang_manual', '1'); } catch (e) {}
@@ -1890,6 +1961,9 @@
       saved = localStorage.getItem('shopcos_lang');
       manual = localStorage.getItem('shopcos_lang_manual') === '1';
     } catch (e) {}
+    // Pakistan geo-default was Urdu script before 2026-12-15; hina's rule
+    // now: English by default, Urdu/Roman Urdu only on manual selection.
+    if (saved === 'ur' && !manual) { apply('en'); return; }
     if (saved && I18N[saved]) { apply(saved); return; }
     if (manual) { apply('en'); return; }
     var geoDone = false;

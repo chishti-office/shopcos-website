@@ -832,4 +832,22 @@
       <image:title>A person working on a laptop with a smartphone calculator and notebook nearby</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://shopcos.shop/blog/pos-software-for-small-business.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog48-hero-pos-counter.jpg</image:loc>
+      <image:title>Shopkeeper behind a small shop counter with a POS terminal and laptop serving a customer in a yellow jacket paying by card</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog48-mobile-payment-counter.jpg</image:loc>
+      <image:title>Customer holding a smartphone over a contactless payment terminal on a retail counter</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog48-small-shop-shelves.jpg</image:loc>
+      <image:title>Interior of a small traditional shop densely packed with shelves of colorful packaged goods and stacked stock</image:title>
+    </image:image>
+  </url>
 </urlset>

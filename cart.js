@@ -8,10 +8,13 @@
   'use strict';
 
   var PLANS = {
-    yearly: { id:'yearly', name:'Yearly', tag:'📅', usd:36, pkr:10000, lic:'1-year license' }, starter:      { id:'starter',      name:'Starter',      tag:'🌱', usd:90,  pkr:25000  },
-    business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000  },
-    professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000  },
-    distribution:   { id:'distribution',   name:'Distribution',   tag:'🏢', usd:545, pkr:150000 }
+    yearly:       { id:'yearly',       name:'Yearly',       tag:'📅', usd:36,  pkr:10000,  term:'1-year subscription · Single shop · No AI' },
+    starter:      { id:'starter',      name:'Kiryana Store (POS)', tag:'🏪', usd:90,  pkr:25000,  term:'Lifetime license · Single shop · One-time payment' },
+    business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000,  term:'Lifetime license · Single shop · One-time payment' },
+    professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000,  term:'Lifetime license · Single shop · One-time payment' },
+    enterprise:   { id:'enterprise',   name:'Distribution',   tag:'🏢', usd:545, pkr:150000, term:'Lifetime license · Single shop · One-time payment' },
+    kiryana_distribution: { id:'kiryana_distribution', name:'Kiryana Distribution', tag:'🚚', usd:180, pkr:50000, term:'Lifetime license · Single business · One-time payment' },
+    restaurant: { id:'restaurant', name:'Restaurant', tag:'🍽️', usd:90, pkr:25000, term:'Lifetime license · Single restaurant · One-time payment' }
   };
 
   var KEY = 'shopcos_cart';
@@ -50,16 +53,30 @@
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
       var c = JSON.parse(raw);
+      if (c && c.planId === 'distribution') c.planId = 'enterprise';
       if (!c || !c.planId || !PLANS[c.planId]) return null;
       return c;
     } catch(e){ return null; }
   }
 
-  function set(planId){
+  function set(planId, duration){
+    // 'distribution' (display name) = 'enterprise' (DB id). FIX 2026-12-15:
+    // homepage Distribution button sent 'distribution', which PLANS did not
+    // have, so Add to Cart silently did nothing.
+    if (window.ShopcosPrices) planId = ShopcosPrices.norm(planId);
+    else if (planId === 'distribution') planId = 'enterprise';
     if (!PLANS[planId]) return false;
     var p = PLANS[planId];
+    duration = duration || (planId === 'yearly' ? '1year' : 'lifetime');
+    var usd = p.usd, pkr = p.pkr, term = p.term || '';
+    if (window.ShopcosPrices) {
+      var pr = ShopcosPrices.price(planId, duration);
+      if (!pr) return false;
+      usd = pr.usd; pkr = pr.pkr;
+      term = ShopcosPrices.DURATIONS[duration].label + ' license · Single shop';
+    }
     localStorage.setItem(KEY, JSON.stringify({
-      planId: p.id, name: p.name, tag: p.tag, usd: p.usd, pkr: p.pkr, lic: p.lic || 'Lifetime license',
+      planId: p.id, name: p.name, tag: p.tag, usd: usd, pkr: pkr, duration: duration, term: term,
       addedAt: new Date().toISOString()
     }));
     render();
@@ -176,7 +193,7 @@
     if (!c) {
       body.innerHTML = '<div class="sc-d-empty"><div class="big">🛒</div>' +
         '<p><strong>Your cart is empty.</strong></p>' +
-        '<p style="font-size:.85rem;margin-top:6px">Pick a lifetime plan to get started.</p></div>';
+        '<p style="font-size:.85rem;margin-top:6px">Pick a plan to get started.</p></div>';
       foot.innerHTML = '';
       return;
     }
@@ -184,13 +201,13 @@
     body.innerHTML =
       '<div class="sc-d-item">' +
         '<div class="pname">' + c.tag + ' ' + c.name + ' Plan</div>' +
-        '<div class="plic">' + (c.lic || 'Lifetime license') + ' · Single shop · One-time payment</div>' +
+        '<div class="plic">' + (c.term || 'Lifetime license · Single shop · One-time payment') + '</div>' +
         '<div class="sc-d-price">' + pr.big + '</div>' +
         '<div class="sc-d-pkr">' + pr.sub + '</div>' +
       '</div>' +
       '<p class="sc-d-note">💡 License plans are one per shop.<br>Adding a different plan replaces this one.</p>';
     foot.innerHTML =
-      '<div class="sc-d-total"><span class="t">Total</span>' +
+      '<div class="sc-d-total"><span class="t">' + (c.planId === 'yearly' ? 'Total (for 1 year)' : 'Total (one-time)') + '</span>' +
       '<span class="v">' + totalInCur(c) + '</span></div>' +
       '<a class="sc-btn sc-btn-gold" href="/checkout/">Proceed to Checkout →</a>' +
       '<button class="sc-btn sc-btn-ghost" id="scClearCart">Remove from cart</button>';
@@ -201,10 +218,9 @@
   function open(){ ensureDrawer(); render(); document.getElementById('scDrawerOv').classList.add('open'); }
   function close(){ var ov = document.getElementById('scDrawerOv'); if (ov) ov.classList.remove('open'); }
 
-  function add(planId){
-    if (!PLANS[planId]) return;
+  function add(planId, duration){
     var prev = get();
-    set(planId);
+    if (!set(planId, duration)) return;
     var p = PLANS[planId];
     var code = curCode(), plabel = '$' + fmt(p.usd);
     if (code === 'PKR') plabel = '₨' + fmt(p.pkr);
