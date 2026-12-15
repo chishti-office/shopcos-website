@@ -35,6 +35,13 @@ body{background:#070b1c}
 .dlp-list{display:flex;flex-direction:column;gap:34px}
 .dlp-row{background:#fff;border:1px solid #e3e8f1;border-radius:10px;padding:24px 26px;display:flex;gap:22px;align-items:flex-start;transition:border-color .25s,box-shadow .25s}
 .dlp-row:hover{border-color:#c9d4ea;box-shadow:0 4px 18px rgba(11,30,63,.06)}
+/* Soft POS-style top border — a different light colour per category */
+.dlp-list .dlp-row:nth-child(1){border-top:3px solid #2563eb}
+.dlp-list .dlp-row:nth-child(2){border-top:3px solid #d4a017}
+.dlp-list .dlp-row:nth-child(3){border-top:3px solid #dc2626}
+.dlp-list .dlp-row:nth-child(4){border-top:3px solid #7c3aed}
+.dlp-list .dlp-row:nth-child(5){border-top:3px solid #16a34a}
+.dlp-list .dlp-row:nth-child(6){border-top:3px solid #122c5c}
 .dlp-ph{width:86px;height:86px;flex:none;border-radius:10px;overflow:hidden;border:1px solid #e3e8f1}
 .dlp-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .dlp-bd{flex:1;min-width:0}
