@@ -730,9 +730,34 @@ a{color:inherit;text-decoration:none}
   }
 
   async function fetchLicense() {
-    var res = await sb.from('licenses').select('*').eq('user_id', user.id).limit(1);
-    if (res.error) throw res.error;
-    license = (res.data && res.data[0]) || null;
+    // License rows can exist under user_id (checkout approval) OR under
+    // email only with user_id NULL (admin "Create License" by email).
+    // Querying user_id alone showed "No license" after approval
+    // (2026-12-17, Yassar Traders) — merge both, prefer active + newest.
+    var email = String(user.email || '').trim().toLowerCase();
+    var qs = [sb.from('licenses').select('*').eq('user_id', user.id)];
+    if (email) qs.push(sb.from('licenses').select('*').ilike('email', email));
+    var results = await Promise.all(qs.map(function(q){ return q.catch(function(){ return { data: [] }; }); }));
+    var byId = {};
+    results.forEach(function(res){
+      (res.data || []).forEach(function(r){ if (r && r.id != null) byId[r.id] = r; });
+    });
+    var rows = Object.keys(byId).map(function(k){ return byId[k]; });
+    rows.sort(function(a, b){
+      var rank = function(r){ return r.status === 'active' ? 0 : r.status === 'suspended' || r.status === 'review' ? 1 : 2; };
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    });
+    license = rows[0] || null;
+    // Claim an email-only license into this account so software login
+    // (user_id based) also sees it. Needs the email-claim RLS policy
+    // (db/license-email-claim.sql); failure is harmless.
+    if (license && !license.user_id) {
+      try {
+        var up = await sb.from('licenses').update({ user_id: user.id }).eq('id', license.id).is('user_id', null).select();
+        if (!up.error && up.data && up.data[0]) license = up.data[0];
+      } catch(e) {}
+    }
   }
 
   function activateTrial(btn) {
@@ -831,9 +856,19 @@ a{color:inherit;text-decoration:none}
   async function renderOrders() {
     var box = document.getElementById('ordersList');
     try {
-      var res = await sb.from('orders').select('*').eq('user_id', user.id).order('created_at', { ascending: false });
-      if (res.error) throw res.error;
-      var orders = res.data || [];
+      // Same email fallback as licenses: orders recorded under the
+      // account email must show in history even if user_id differs.
+      var email = String(user.email || '').trim().toLowerCase();
+      var qs = [sb.from('orders').select('*').eq('user_id', user.id).order('created_at', { ascending: false })];
+      if (email) qs.push(sb.from('orders').select('*').ilike('user_email', email).order('created_at', { ascending: false }));
+      var results = await Promise.all(qs.map(function(q){ return q.catch(function(){ return { data: [] }; }); }));
+      if (results[0].error && (!results[1] || results[1].error)) throw results[0].error;
+      var byId = {};
+      results.forEach(function(res){
+        (res.data || []).forEach(function(o){ if (o && o.id != null) byId[o.id] = o; });
+      });
+      var orders = Object.keys(byId).map(function(k){ return byId[k]; })
+        .sort(function(a, b){ return String(b.created_at || '').localeCompare(String(a.created_at || '')); });
       allOrders = orders;
       if (!orders.length) {
         box.innerHTML = '<div class="empty-state">No orders yet.<br>Choose a software and duration in Purchasing to get your license key.</div>';
