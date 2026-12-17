@@ -1348,8 +1348,16 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
         activated_at: new Date().toISOString(), phone: o.phone || null, city: o.city || null };
       var licRes = await sb.from('licenses').select('id').eq('user_id', o.user_id).limit(1);
       if (licRes.error) throw licRes.error;
+      // Also match an email-only license (manual Create License leaves
+      // user_id NULL) — otherwise approval inserts a second row and the
+      // customer dashboard can keep showing "No license".
+      if ((!licRes.data || !licRes.data.length) && o.user_email) {
+        var byEmail = await sb.from('licenses').select('id').ilike('email', o.user_email).limit(1);
+        if (!byEmail.error && byEmail.data && byEmail.data.length) licRes = byEmail;
+      }
       var writeLic = async function(payload){
-        if (licRes.data && licRes.data.length) return sb.from('licenses').update(payload).eq('id', licRes.data[0].id);
+        if (licRes.data && licRes.data.length)
+          return sb.from('licenses').update(Object.assign({ user_id: o.user_id, email: o.user_email }, payload)).eq('id', licRes.data[0].id);
         return sb.from('licenses').insert(Object.assign({ user_id: o.user_id, email: o.user_email }, payload));
       };
       var wr = await writeLic(licPayload);
