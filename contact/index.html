@@ -13,6 +13,43 @@
 <link rel="canonical" href="https://shopcos.shop/contact/">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="/mobile.css">
+<style>
+body{background:#070b1c!important;color:#f2f4fb}
+footer{background:#070b1c;color:#a3adc9;padding:26px 0}
+.ct-wrap{max-width:1060px;margin:0 auto;padding:130px 20px 90px}
+.ct-hero{text-align:center;margin-bottom:44px}
+.ct-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 12px}
+.ct-hero p{color:var(--muted);font-size:1.1rem;max-width:640px;margin:0 auto}
+.ct-grid{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:stretch}
+@media(max-width:860px){.ct-grid{grid-template-columns:1fr}.ct-row strong{font-size:.98rem;word-break:normal;overflow-wrap:anywhere}.ct-row{padding:16px}.ct-card{padding:26px 20px}}
+.ct-card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:24px;padding:34px;position:relative;overflow:hidden}
+.ct-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#1d6fe0 0 33.3%,#f5a623 33.3% 66.6%,#1db954 66.6% 100%)}
+.ct-founder{text-align:center}
+.ct-photo{width:190px;height:190px;margin:6px auto 20px;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,#1d6fe0,#f5a623,#1db954,#1d6fe0);box-shadow:0 18px 50px rgba(29,111,224,.35)}
+.ct-photo img,.ct-photo .ct-ph{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#0b1130}
+.ct-ph{display:flex!important;align-items:center;justify-content:center;font-family:var(--font-d);font-size:4.2rem;font-weight:800;color:var(--gold-lt)}
+.ct-founder h2{margin:0 0 4px;font-size:1.7rem}
+.ct-role{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px}.ct-role .c-blue{color:#4d9bff}.ct-role .c-yellow{color:#f5a623}.ct-role .c-green{color:#2ecc71}
+.ct-founder p{color:var(--muted);line-height:1.65;margin:0}
+.ct-badge{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:999px;border:1px solid rgba(77,155,255,.5);color:#9fc6ff;font-size:.85rem;font-weight:700}
+.ct-rows{display:flex;flex-direction:column;gap:16px}
+.ct-row{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:18px;padding:20px 22px;text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+a.ct-row:hover{transform:translateY(-2px);border-color:rgba(245,183,63,.55)}
+.ct-ico{width:54px;height:54px;flex:0 0 54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;background:rgba(245,183,63,.14);border:1px solid rgba(245,183,63,.35)}
+.ct-ico.wa{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.45)}
+.ct-row small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-size:.72rem;font-weight:700;margin-bottom:3px}
+.ct-row strong{font-size:1.12rem;word-break:break-all}
+.ct-row span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.ct-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.ct-wa-btn{background:#25d366;color:#062b16;box-shadow:0 8px 32px rgba(37,211,102,.3)}
+.ct-note{text-align:center;color:var(--muted);margin-top:34px}
+.ct-bcard{margin-top:26px;text-align:center}
+.ct-bcard h2{margin:0 0 6px;font-size:1.45rem}
+.ct-bcard p{color:var(--muted);margin:0 0 20px}
+.ct-bcard a{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 22px 60px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
+.ct-bcard a:hover{transform:translateY(-2px);border-color:rgba(245,183,63,.55)}
+.ct-bcard img{width:100%;display:block}
+</style>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -34,17 +71,52 @@
     </div>
   </div>
 </header>
-<main class="container" style="max-width:800px;padding:120px 20px 80px;text-align:center">
-  <h1 data-i18n="ct_h1">Contact Us</h1>
-  <p data-i18n="ct_p1">We'd love to hear from you! Reach out for sales, support, or any question.</p>
-  
-  <div style="margin:40px 0">
-    <p style="font-size:1.2rem">📧 <strong>chishtioffice2@gmail.com</strong></p>
-    <p style="font-size:1.2rem">💬 <a href="https://wa.me/923264025618" style="color:#ffd97a" data-i18n="ct_wa">WhatsApp: Chat with us</a></p>
-    <p data-i18n="ct_company">🏢 COS · Chishti Office Samundri<br>Samundri, Punjab, Pakistan</p>
+<main class="ct-wrap">
+  <div class="ct-hero">
+    <h1 data-i18n="ct_h1">Contact <span class="grad">Us</span></h1>
+    <p data-i18n="ct_p1">We'd love to hear from you! Reach out for sales, support, or any question.</p>
   </div>
-  
-  <p data-i18n="ct_reply"><em>We usually reply within a few hours (9 AM – 9 PM PKT).</em></p>
+  <div class="ct-grid">
+    <section class="ct-card ct-founder">
+      <div class="ct-photo">
+        <img src="../img/founder-photo.jpg" alt="Syed Muhammad Rabie Shah — Founder, shopcos soft" onerror="this.outerHTML='&lt;div class=&quot;ct-ph&quot;&gt;S&lt;/div&gt;'">
+      </div>
+      <h2>Syed Muhammad Rabie Shah</h2>
+      <div class="ct-role"><span class="c-blue">Founder</span> · <span class="c-blue">Website</span> <span class="c-yellow">&amp; Software</span> <span class="c-green">Developer</span></div>
+      <p>Building simple, professional billing &amp; distribution software for shops — POS, Kiryana Store, Kiryana Distribution and Restaurant, with honest pricing and real support.</p>
+      <span class="ct-badge">COS · Chishti Office Samundri</span>
+    </section>
+    <section class="ct-rows">
+      <a class="ct-row" href="https://wa.me/923264025618" target="_blank" rel="noopener">
+        <div class="ct-ico wa">💬</div>
+        <div><small>WhatsApp — fastest reply</small><strong>+92 326 4025618</strong><span data-i18n="ct_wa">WhatsApp: Chat with us</span></div>
+      </a>
+      <a class="ct-row" href="mailto:chishtioffice2@gmail.com">
+        <div class="ct-ico" style="background:rgba(29,111,224,.16);border-color:rgba(29,111,224,.5)">📧</div>
+        <div><small>Email</small><strong>chishtioffice2@gmail.com</strong><span>Sales, support &amp; licence help</span></div>
+      </a>
+      <div class="ct-row">
+        <div class="ct-ico" style="background:rgba(245,166,35,.14);border-color:rgba(245,166,35,.5)">🏢</div>
+        <div><small>Office</small><strong>COS · Chishti Office Samundri</strong><span>Samundri, Punjab, Pakistan</span></div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-ico" style="background:rgba(29,185,84,.14);border-color:rgba(29,185,84,.5)">🕘</div>
+        <div><small>Support hours</small><strong>9 AM – 9 PM PKT</strong><span data-i18n="ct_reply">We usually reply within a few hours (9 AM – 9 PM PKT).</span></div>
+      </div>
+      <div class="ct-actions">
+        <a class="btn ct-wa-btn" href="https://wa.me/923264025618" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+        <a class="btn btn-ghost" href="../downloads/">⬇ Download Software</a>
+      </div>
+    </section>
+  </div>
+  <section class="ct-card ct-bcard">
+    <h2>Our Business Card</h2>
+    <p>Scan the QR code on the card, or tap the card, to chat with us on WhatsApp.</p>
+    <a href="https://wa.me/923264025618" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <img src="../img/cos-business-card.jpg" alt="COS — Chishti Office Samundri business card: Syed Muhammad Rabie Shah, Website and Software Developer, WhatsApp +92 3264025618, email chishtioffice2@gmail.com, website shopcos.shop">
+    </a>
+  </section>
+  <p class="ct-note">shopcos soft · POS Billing · Kiryana Store · Kiryana Distribution · Restaurant Software</p>
 </main>
 <footer>
   <div class="container">
@@ -55,7 +127,6 @@
   </div>
 </footer>
 <script src="/i18n.js"></script>
-<script src="/cookie-consent.js" defer></script>
 <script src="/mobile.js" defer></script>
 </body>
 </html>
