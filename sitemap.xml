@@ -886,4 +886,22 @@
       <image:title>Shop owner working on a laptop at his shop counter</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://shopcos.shop/blog/khata-book-app-kya-hai.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog51-hero-khata-notebook.jpg</image:loc>
+      <image:title>Shopkeeper writing udhar entries in a notebook beside cash, coins and a smartphone</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog51-shopkeeper-smartphone.jpg</image:loc>
+      <image:title>Shopkeeper checking customer balances on his smartphone among his shop's goods</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://shopcos.shop/blog/img/blog51-writing-calculations.jpg</image:loc>
+      <image:title>Hands writing calculations in a notebook, the paper khata work a digital udhar khata replaces</image:title>
+    </image:image>
+  </url>
 </urlset>
