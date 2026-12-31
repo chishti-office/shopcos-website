@@ -5,6 +5,7 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - name: Apply cleanup
@@ -16,11 +17,12 @@ jobs:
           def write(p,s):
               with open(p,'w',encoding='utf-8') as f: f.write(s)
           changed=[]
-          ad_pats=[r'[ \t]*<script[^>]*>\s*atOptions\s*=.*?</script>\s*',r'[ \t]*<script[^>]*(?:bauval\.org|googlesyndication|adsbygoogle|5gvci\.com|monetag)[^>]*>.*?</script>\s*',r'[ \t]*<ins[^>]*adsbygoogle.*?</ins>\s*',r'[ \t]*<div[^>]*id="container-[0-9a-f]{32}"[^>]*>\s*</div>\s]
+          ad_pats=[r'[ \t]*<script[^>]*>\s*atOptions\s*=.*?</script>\s*',r'[ \t]*<script[^>]*(?:bauval\.org|googlesyndication|adsbygoogle|5gvci\.com|monetag)[^>]*>.*?</script>\s*',r'[ \t]*<ins[^>]*adsbygoogle.*?</ins>\s*',r'[ \t]*<div[^>]*id="container-[0-9a-f]{32}"[^>]*>\s*</div>\s*']
           for p in glob.glob('**/*.html',recursive=True)+glob.glob('**/*.js',recursive=True):
               if p.startswith('.github'): continue
               s=orig=read(p)
-              for pat in ad_pats: s=re.sub(pat,'',s,flags=re.S|re.I)
+              if any(k in s for k in ('bauval','atOptions','adsbygoogle','googlesyndication','5gvci','monetag','container-')):
+                  for pat in ad_pats: s=re.sub(pat,'',s,flags=re.S|re.I)
               s=s.replace('30-day free trial','7-day free trial').replace('30 day free trial','7-day free trial').replace('Start 30-day','Start 7-day')
               if s!=orig: write(p,s); changed.append(p)
           print('ad/trial files changed',len(changed),changed)
@@ -46,8 +48,13 @@ jobs:
           write('llms.txt','''# shopcos soft\n\n> POS billing and shop management software for retail shops, kiryana stores, restaurants and kiryana distribution businesses in Pakistan and worldwide.\n\n## Pricing (PKR)\n- POS / Kiryana Store / Restaurant: Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime\n- Kiryana Distribution: Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime\n- 7-day free trial on every plan\n\n## Key pages\n- Home: https://shopcos.shop/\n- Pricing: https://shopcos.shop/#pricing\n- Blog: https://shopcos.shop/blog/\n- Privacy: https://shopcos.shop/privacy/\n- Terms: https://shopcos.shop/terms/\n- Contact: https://shopcos.shop/contact/\n\n## Contact\n- WhatsApp: +92 344 4446620\n- Email: support@shopcos.shop\n''')
           for p in glob.glob('privacy/**/*.html',recursive=True)+['cookie-consent.js']:
               if os.path.exists(p):
-                  s=read(p).replace('show ads, ','').replace('Adsterra','advertising partners (currently none - no ads are shown on this website)').replace('Google AdSense','Google AdSense (not currently active)')
+                  s=read(p).replace('show ads, ','').replace('may display advertisements','currently does not display advertisements. If advertising is introduced in future, it may display advertisements').replace('Adsterra','advertising partners (currently none - no ads are shown on this website)').replace('Google AdSense','Google AdSense (not currently active)').replace('Last updated: October 24, 2026','Last updated: December 31, 2026')
                   write(p,s)
+          for p in glob.glob('about/**/*.html',recursive=True):
+              s=read(p)
+              s=re.sub(r'One-time purchase plans from[^<]*','Plans: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial.',s)
+              s=s.replace('no monthly subscriptions, ','').replace('One-time purchase','Monthly, yearly or lifetime plans')
+              write(p,s)
           if os.path.exists('sitemap.xml'):
               s=read('sitemap.xml')
               s=re.sub(r'(<loc>https://shopcos\.shop/</loc>\s*<lastmod>)[^<]+',r'\g<1>2026-12-31',s)
