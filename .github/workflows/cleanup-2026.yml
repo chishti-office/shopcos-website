@@ -16,7 +16,7 @@ jobs:
           def write(p,s):
               with open(p,'w',encoding='utf-8') as f: f.write(s)
           changed=[]
-          ad_pats=[r'[ \t]*<script[^>]*>\s*atOptions\s*=.*?</script>\s*',r'[ \t]*<script[^>]*(?:bauval\.org|googlesyndication|adsbygoogle|5gvci\.com|monetag)[^>]*>.*?</script>\s*',r'[ \t]*<ins[^>]*adsbygoogle.*?</ins>\s*',r'[ \t]*<div[^>]*id="container-[0-9a-f]{32}"[^>]*>\s*</div>\s*',r'[^\n]*(?:bauval\.org|atOptions)[^\n]*\n']
+          ad_pats=[r'[ \t]*<script[^>]*>\s*atOptions\s*=.*?</script>\s*',r'[ \t]*<script[^>]*(?:bauval\.org|googlesyndication|adsbygoogle|5gvci\.com|monetag)[^>]*>.*?</script>\s*',r'[ \t]*<ins[^>]*adsbygoogle.*?</ins>\s*',r'[ \t]*<div[^>]*id="container-[0-9a-f]{32}"[^>]*>\s*</div>\s]
           for p in glob.glob('**/*.html',recursive=True)+glob.glob('**/*.js',recursive=True):
               if p.startswith('.github'): continue
               s=orig=read(p)
