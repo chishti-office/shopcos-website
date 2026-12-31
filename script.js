@@ -920,7 +920,7 @@
       login: 'Login', signup: 'Sign Up',
       hero_eyebrow: '<span class="pulse-dot"></span> <img class="ai-ava-inline ai-ava-eyebrow" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> shopcos AI — Shop Software for 31 Countries · POS Billing · 100% Offline',
       hero_h1: '<img class="ai-ava-inline ai-ava-h1" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> Talk to Your Shop. <span class="grad">Your Entire Business, In Your Pocket.</span>',
-      hero_sub: 'Meet <strong>shopcos AI</strong> — ask <em>"how much did I sell today?"</em> and get instant answers. Billing, stock, credit ledger, reports — on your computer <strong>AND</strong> phone, wherever you are. 28 currencies, 31 countries. No internet needed. No monthly fees. <span class="seo-kw">Best shop software &amp; point of sale (POS) billing software for retail shops, pharmacies &amp; small businesses worldwide.</span>',
+      hero_sub: 'Meet <strong>shopcos AI</strong> — ask <em>"how much did I sell today?"</em> and get instant answers. Billing, stock, credit ledger, reports — on your computer <strong>AND</strong> phone, wherever you are. 28 currencies, 31 countries. No internet needed. Monthly, yearly or lifetime plans. <span class="seo-kw">Best shop software &amp; point of sale (POS) billing software for retail shops, pharmacies &amp; small businesses worldwide.</span>',
       cta_trial: '⚡ Start 7-day Free Trial', cta_trial2: 'Start 7-day Free Trial',
       cta_ai: '<img class="ai-ava-inline ai-ava-btn" src="img/shopcos-ai-avatar.webp" alt=""> Try AI Live',
       cta_download: '⬇ Download',

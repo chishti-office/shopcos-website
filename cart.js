@@ -9,11 +9,11 @@
 
   var PLANS = {
     yearly:       { id:'yearly',       name:'Yearly',       tag:'📅', usd:36,  pkr:10000,  term:'1-year subscription · Single shop · No AI' },
-    starter:      { id:'starter',      name:'Kiryana Store (POS)', tag:'🏪', usd:90,  pkr:25000,  term:'Lifetime license · Single shop · One-time payment' },
-    business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000,  term:'Lifetime license · Single shop · One-time payment' },
-    professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000,  term:'Lifetime license · Single shop · One-time payment' },
-    kiryana_distribution: { id:'kiryana_distribution', name:'Kiryana Distribution', tag:'🚚', usd:180, pkr:50000, term:'Lifetime license · Single business · One-time payment' },
-    restaurant: { id:'restaurant', name:'Restaurant', tag:'🍽️', usd:90, pkr:25000, term:'Lifetime license · Single restaurant · One-time payment' }
+    starter:      { id:'starter',      name:'Kiryana Store (POS)', tag:'🏪', usd:90,  pkr:25000,  term:'Lifetime license · Single shop · Monthly, yearly or lifetime' },
+    business:     { id:'business',     name:'Business',     tag:'💼', usd:145, pkr:40000,  term:'Lifetime license · Single shop · Monthly, yearly or lifetime' },
+    professional: { id:'professional', name:'Professional', tag:'🚀', usd:290, pkr:80000,  term:'Lifetime license · Single shop · Monthly, yearly or lifetime' },
+    kiryana_distribution: { id:'kiryana_distribution', name:'Kiryana Distribution', tag:'🚚', usd:180, pkr:50000, term:'Lifetime license · Single business · Monthly, yearly or lifetime' },
+    restaurant: { id:'restaurant', name:'Restaurant', tag:'🍽️', usd:90, pkr:25000, term:'Lifetime license · Single restaurant · Monthly, yearly or lifetime' }
   };
 
   var KEY = 'shopcos_cart';
@@ -195,7 +195,7 @@
     body.innerHTML =
       '<div class="sc-d-item">' +
         '<div class="pname">' + c.tag + ' ' + c.name + ' Plan</div>' +
-        '<div class="plic">' + (c.term || 'Lifetime license · Single shop · One-time payment') + '</div>' +
+        '<div class="plic">' + (c.term || 'Lifetime license · Single shop · Monthly, yearly or lifetime') + '</div>' +
         '<div class="sc-d-price">' + pr.big + '</div>' +
         '<div class="sc-d-pkr">' + pr.sub + '</div>' +
       '</div>' +
