@@ -39,6 +39,35 @@
 @media(max-width:720px){.post-grid{grid-template-columns:1fr}.blog-index h1{font-size:2rem}.blog-index{padding-top:110px}}
 </style>
 <link rel="stylesheet" href="/mobile.css">
+<style id="blog-rush-design">
+body{background:#f4f6fb!important;color:#14213d!important}
+header,nav,.navbar{background:#fff!important;box-shadow:0 2px 14px rgba(10,25,60,.08)}
+.nav-links a{color:#14213d!important;font-weight:600}
+.nav-cta{background:#14213d;color:#fff!important;padding:9px 16px;border-radius:999px}
+.nav-order{background:linear-gradient(135deg,#f5c542,#d99a16);color:#14213d!important;padding:9px 16px;border-radius:999px;font-weight:800}
+.blog-hero{background:#fff!important;color:#14213d!important;border-bottom:4px solid #f5c542;padding:56px 20px 40px;text-align:center}
+.blog-hero h1{color:#14213d!important;font-size:clamp(30px,5vw,52px)}
+.blog-hero p{color:#52607a!important;max-width:760px;margin:14px auto 0}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1200px;margin:0 auto;padding:34px 20px 60px}
+.blog-card{background:#fff!important;border:1px solid #e3e8f2;border-radius:18px;padding:24px;box-shadow:0 8px 26px rgba(10,25,60,.07);display:flex;flex-direction:column;gap:10px;text-decoration:none;overflow:hidden}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(10,25,60,.13)}
+.blog-card h2{color:#14213d!important;font-size:21px;line-height:1.3;margin:0}
+.blog-card p{color:#52607a!important;margin:0;line-height:1.55}
+.blog-date{color:#b8860b!important;font-weight:700;font-size:13px;margin-top:auto}
+.card-photo{width:calc(100% + 48px);margin:-24px -24px 6px;height:190px;object-fit:cover}
+.blog-card:nth-child(1){grid-column:span 2;grid-row:span 2;padding:34px}
+.blog-card:nth-child(1) h2{font-size:34px}
+.blog-card:nth-child(1) .card-photo{height:320px;width:calc(100% + 68px);margin:-34px -34px 10px}
+.blog-card:nth-child(2),.blog-card:nth-child(3),.blog-card:nth-child(6){flex-direction:row;align-items:stretch}
+.blog-card:nth-child(2) .card-photo,.blog-card:nth-child(3) .card-photo,.blog-card:nth-child(6) .card-photo{width:42%;height:auto;min-height:170px;margin:-24px 4px -24px -24px}
+.blog-card:nth-child(4){background:#14213d!important}
+.blog-card:nth-child(4) h2{color:#fff!important}.blog-card:nth-child(4) p{color:#d7deee!important}
+.blog-card:nth-child(7){background:linear-gradient(135deg,#f5c542,#e0a81c)!important}
+.blog-card:nth-child(7) p{color:#4a3800!important}.blog-card:nth-child(7) .blog-date{color:#14213d!important}
+footer{background:#0d1830!important;color:#d7deee}
+@media(max-width:900px){.blog-grid{grid-template-columns:1fr 1fr}.blog-card:nth-child(1){grid-column:span 2}}
+@media(max-width:600px){.blog-grid{grid-template-columns:1fr;padding:22px 14px 44px}.blog-card:nth-child(1){grid-column:span 1}.blog-card:nth-child(1) h2{font-size:26px}.blog-card:nth-child(1) .card-photo{height:210px}.nav-cta,.nav-order{padding:7px 10px;font-size:13px}}
+</style>
 </head>
 <body>
 <div class="glow glow-a"></div>
@@ -78,16 +107,6 @@
 
 <style>@media (max-width:760px){.ads-desk{display:none!important}}</style>
 <div class="ads-desk" style="text-align:center;margin:20px auto;max-width:728px;overflow:hidden">
-<script>
-  atOptions = {
-    'key' : '3b20b135f61eb40c1990931e5c1160be',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script src="https://bauval.org/22/3b20b135f61eb40c1990931e5c1160be"></script>
 </div>
 <div class="post-grid">
 <div class="post-card">
@@ -448,8 +467,6 @@
 </div>
 </div>
 <div style="margin:26px auto;max-width:760px">
-<script async="async" data-cfasync="false" src="https://bauval.org/21/bab7c6c4a4d540f9d10bb2eb64009fe3"></script>
-<div id="container-bab7c6c4a4d540f9d10bb2eb64009fe3"></div>
 </div>
 </main>
 

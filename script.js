@@ -475,9 +475,9 @@
   var WA_LINK = 'https://wa.me/923264025618?text=' + encodeURIComponent('Assalam-o-Alaikum! Mujhe shopcos soft ke baare mein maloomat chahiye.');
 
   var ANSWERS = [
-    { k: ['konsa plan', 'kaunsa plan', 'which plan', 'konsa loon', 'kaunsa loon', 'konsa le', 'recommend', 'suggest', 'choti shop', 'chhoti shop', 'small shop', 'bari shop', 'badi shop'], a: '🎯 <strong>Mere mashwara:</strong><br><br>🏪 <strong>Choti shop (akelai kaam)</strong> → <strong>$90 Starter</strong> — bas aap ke liye perfect!<br><br>👥 <strong>2-3 staff wali shop</strong> → <strong>$145 Business</strong> ⭐ sab se popular! 1 Editor + 2 Users<br><br>🏬 <strong>Bari shop / multiple counters</strong> → <strong>$290 Professional</strong> — 2 Editors + 10 Users<br><br>🏢 <strong>Chain / bohat bara setup</strong> → <strong>$545 Enterprise</strong> — unlimited!<br><br>💡 <strong>Tip:</strong> Pehle <strong>30-day free trial</strong> lein (Business plan unlocked) — pasand aye to khareed lein! 🆓' },
-    { k: ['plian', 'paln', 'qemat', 'qeemat'], a: '💰 <strong>4 Plans:</strong><br>• <strong>$90</strong> Starter (Rs 25,000) — 1 Admin<br>• <strong>$145</strong> Business ⭐ (Rs 40,000) — 1 Admin + 1 Editor + 2 Users<br>• <strong>$290</strong> Professional (Rs 80,000) — 1 Admin + 2 Editors + 10 Users<br>• <strong>$545</strong> Enterprise (Rs 150,000) — 1 Admin + 5 Editors + Unlimited Users<br><br>Lifetime license, no monthly fee! 🚀' },
-    { k: ['trial', 'free', 'muft', 'azma'], a: '🆓 <strong>30-day free trial</strong> — koi card nahi chahiye! Sign up karein aur trial auto-start ho jayega. Trial mein <strong>Business plan</strong> unlocked (1 Editor + 2 Users)! ✨' },
+    { k: ['price','pricing','plan','plans','qemat','qeemat','cost','rate','rates','konsa plan'], a: 'Pricing: POS / Kiryana Store / Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime. Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. <a href="/#pricing">See pricing</a>' },
+    { k: ['price','pricing','plan','plans','qemat','qeemat','cost','rate','rates','konsa plan'], a: 'Pricing: POS / Kiryana Store / Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime. Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. <a href="/#pricing">See pricing</a>' },
+    { k: ['trial','free','demo','try','azma','test'], a: '7-day free trial available on every plan. Download and use the full software for 7 days, no payment needed. <a href="/#download">Start free trial</a>' },
     { k: ['apk', 'android', 'mobile', 'app'], a: '📱 <strong>Android APK</strong> available hai! Shop ke WiFi se connect karke mobile se billing karein. Dashboard se download karein! 📥' },
     { k: ['medical', 'pharmacy', 'dawai', 'medicine', 'doctor'], a: '💊 Ji haan! <strong>Medical store</strong> ke liye perfect — batch number, generic name, expiry tracking aur expiry alerts sab included! 🏥' },
     { k: ['kiryana', 'grocery', 'general store'], a: '🏪 Kiryana/general store ke liye ideal! Fast barcode billing, stock alerts, khata/udhar management — sab kuch ek screen par! ⚡' },
@@ -561,7 +561,7 @@
     }
   } catch(e) {}
 
-  var AI_SYSTEM = 'You are shopcos AI, friendly assistant for shopcos soft billing software. Plans (LIFETIME, not monthly): Starter $90 (1 admin), Business $145 (1 admin+1 editor+2 users), Professional $290 (1 admin+2 editors+10 users), Enterprise $545 (1 admin+5 editors+unlimited). 30-day free trial with Business plan unlocked. Features: barcode billing, stock alerts, khata/udhar, AI assistant, voice billing, cloud sync, offline mode, 28 currencies, Urdu+English. IMPORTANT: Detect the user\'s language from their message and reply in the SAME language. If they write in Urdu/Roman Urdu, reply in Roman Urdu. If they write in English, reply in English. Keep answers brief (2-3 lines max), friendly. Never mention monthly pricing.';
+  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 344 4446620. Never invent other prices.";
 
   var WORKER_URL = 'https://shopcos-ai-chat.chishtioffice2.workers.dev';
   function workerReplyOk(t){
@@ -591,7 +591,7 @@
     }).catch(function(){
       if (timer) clearTimeout(timer);
       // Fallback: Pollinations (keyless)
-      var url = 'https://text.pollinations.ai/' + encodeURIComponent(q) + '?system=' + encodeURIComponent(AI_SYSTEM);
+  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 344 4446620. Never invent other prices.";
       fetch(url).then(function(r){ return r.text(); }).then(function(t){
         t = (t || '').trim();
         if (t.indexOf('Free limit reached') !== -1 || t.indexOf('Please wait') !== -1) {
@@ -921,7 +921,7 @@
       hero_eyebrow: '<span class="pulse-dot"></span> <img class="ai-ava-inline ai-ava-eyebrow" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> shopcos AI — Shop Software for 31 Countries · POS Billing · 100% Offline',
       hero_h1: '<img class="ai-ava-inline ai-ava-h1" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> Talk to Your Shop. <span class="grad">Your Entire Business, In Your Pocket.</span>',
       hero_sub: 'Meet <strong>shopcos AI</strong> — ask <em>"how much did I sell today?"</em> and get instant answers. Billing, stock, credit ledger, reports — on your computer <strong>AND</strong> phone, wherever you are. 28 currencies, 31 countries. No internet needed. No monthly fees. <span class="seo-kw">Best shop software &amp; point of sale (POS) billing software for retail shops, pharmacies &amp; small businesses worldwide.</span>',
-      cta_trial: '⚡ Start 30-day Free Trial', cta_trial2: 'Start 30-day Free Trial',
+      cta_trial: '⚡ Start 7-day Free Trial', cta_trial2: 'Start 7-day Free Trial',
       cta_ai: '<img class="ai-ava-inline ai-ava-btn" src="img/shopcos-ai-avatar.webp" alt=""> Try AI Live',
       cta_download: '⬇ Download',
       cta_buy: '💎 Buy Now — Lifetime License',
@@ -929,8 +929,8 @@
       cta_p: 'Join the shop owners who bill faster, never run out of stock, and recover every rupee of udhar.',
       trust_1: 'No card required', trust_2: 'Works fully offline', trust_3: 'Urdu + English',
       pricing_kicker: 'Pricing',
-      pricing_h2: 'One payment. <span class="grad">Yours forever.</span>',
-      pricing_sub: 'No subscriptions. No hidden charges. No monthly fees.',
+      pricing_h2: 'Simple, Honest Pricing',
+      pricing_sub: 'Monthly, yearly or lifetime - choose what suits your shop. 7-day free trial.',
       add_cart: '🛒 Add to Cart'
     },
     ur: {
@@ -939,7 +939,7 @@
       hero_eyebrow: '<span class="pulse-dot"></span> <img class="ai-ava-inline ai-ava-eyebrow" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> shopcos AI — 31 ممالک کے لیے شاپ سافٹ ویئر · POS بلنگ · 100% آف لائن',
       hero_h1: '<img class="ai-ava-inline ai-ava-h1" src="img/shopcos-ai-avatar.webp" alt="shopcos AI"> اپنی دکان سے بات کریں۔ <span class="grad">آپ کا پورا کاروبار، آپ کی جیب میں۔</span>',
       hero_sub: '<strong>shopcos AI</strong> سے ملیں — پوچھیں <em>"آج کتنی سیل ہوئی؟"</em> اور فوری جواب پائیں۔ بلنگ، اسٹاک، کھاتہ، رپورٹس — آپ کے کمپیوٹر <strong>اور</strong> فون پر، جہاں بھی آپ ہوں۔ 28 کرنسیاں، 31 ممالک۔ انٹرنیٹ کی ضرورت نہیں۔ کوئی ماہانہ فیس نہیں۔',
-      cta_trial: '⚡ 30 دن کا مفت ٹرائل شروع کریں', cta_trial2: '30 دن کا مفت ٹرائل شروع کریں',
+      cta_trial: '⚡ 7 دن کا مفت ٹرائل شروع کریں', cta_trial2: '7 دن کا مفت ٹرائل شروع کریں',
       cta_ai: '<img class="ai-ava-inline ai-ava-btn" src="img/shopcos-ai-avatar.webp" alt=""> AI لائیو آزمائیں',
       cta_download: '⬇ ڈاؤن لوڈ',
       cta_buy: '💎 ابھی خریدیں — لائف ٹائم لائسنس',
@@ -947,8 +947,8 @@
       cta_p: 'ان دکان مالکان کے ساتھ شامل ہوں جو تیز بلنگ کرتے ہیں، اسٹاک کبھی ختم نہیں ہونے دیتے، اور ادھار کی ہر روپیہ وصول کرتے ہیں۔',
       trust_1: 'کارڈ کی ضرورت نہیں', trust_2: 'مکمل آف لائن کام کرتا ہے', trust_3: 'اردو + انگریزی',
       pricing_kicker: 'قیمت',
-      pricing_h2: 'ایک بار ادائیگی۔ <span class="grad">ہمیشہ آپ کی۔</span>',
-      pricing_sub: 'کوئی سبسکرپشن نہیں۔ کوئی چھپی فیس نہیں۔ کوئی ماہانہ چارجز نہیں۔',
+      pricing_h2: 'Simple, Honest Pricing',
+      pricing_sub: 'Monthly, yearly or lifetime - choose what suits your shop. 7-day free trial.',
       add_cart: '🛒 کارٹ میں ڈالیں'
     }
   };
@@ -1075,7 +1075,7 @@
   var geoDone = false;
   try { geoDone = !!localStorage.getItem('shopcos_geo'); } catch(e){}
   if (!geoDone) {
-    fetch('http://ip-api.com/json/?fields=countryCode')
+    fetch('https://ipapi.co/json/?fields=countryCode')
       .then(function(r){ return r.json(); })
       .then(function(d){
         var cc = (d.countryCode || 'US').toUpperCase();

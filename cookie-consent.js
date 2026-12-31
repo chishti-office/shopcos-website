@@ -66,7 +66,7 @@
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML =
       '<div class="sc-cc-inner">' +
-      '<p>We use cookies to show ads, understand how visitors use this site ' +
+      '<p>We use cookies to understand how visitors use this site ' +
       '(analytics) and remember your preferences such as language and currency. ' +
       '<a href="/privacy/#cookies">Learn more</a></p>' +
       '<div class="sc-cc-btns">' +
