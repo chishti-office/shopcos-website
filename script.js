@@ -561,7 +561,7 @@
     }
   } catch(e) {}
 
-  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 344 4446620. Never invent other prices.";
+  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 326 4025618. Never invent other prices.";
 
   var WORKER_URL = 'https://shopcos-ai-chat.chishtioffice2.workers.dev';
   function workerReplyOk(t){
@@ -591,7 +591,7 @@
     }).catch(function(){
       if (timer) clearTimeout(timer);
       // Fallback: Pollinations (keyless)
-  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 344 4446620. Never invent other prices.";
+  var AI_SYSTEM = "You are the shopcos soft assistant. Answer briefly in the user language. Pricing: POS/Kiryana Store/Restaurant Rs 2,000/month, Rs 10,000/year, Rs 25,000 lifetime; Kiryana Distribution Rs 3,000/month, Rs 15,000/year, Rs 50,000 lifetime. 7-day free trial. WhatsApp +92 326 4025618. Never invent other prices.";
       fetch(url).then(function(r){ return r.text(); }).then(function(t){
         t = (t || '').trim();
         if (t.indexOf('Free limit reached') !== -1 || t.indexOf('Please wait') !== -1) {
