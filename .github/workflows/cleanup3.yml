@@ -1,0 +1,51 @@
+name: site-cleanup3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          python3 - <<'PY'
+          import os,re,glob
+          def read(p):
+              with open(p,encoding='utf-8',errors='ignore') as f: return f.read()
+          def write(p,s):
+              with open(p,'w',encoding='utf-8') as f: f.write(s)
+          for p in glob.glob('**/*.html',recursive=True):
+              s=orig=read(p)
+              s=re.sub(r'\.ads-desk\{[^}]*\}','',s)
+              s=re.sub(r'@media\(max-width:900px\)\{\}','',s)
+              if s!=orig: write(p,s)
+          bp='blog/index.html'; s=read(bp)
+          s=s.replace('.nav-cta{background:#14213d;color:#fff!important;padding:9px 16px;border-radius:999px}','.nav-cta{background:transparent!important;padding:0}')
+          if '.blog-index .sub{' not in s:
+              s=s.replace('</style>','.blog-index .sub{color:#52607a!important;text-align:center;max-width:780px;margin:0 auto 34px;font-size:18px;line-height:1.6}.glow{display:none!important}</style>',1)
+          imgs={}
+          for f in glob.glob('blog/*.html'):
+              m=re.search(r'property="og:image" content="([^"]+)"',read(f))
+              if m: imgs[os.path.basename(f)]=m.group(1).replace('https://shopcos.shop/','/')
+          parts=s.split('<div class="post-card">'); added=0
+          for i in range(1,min(len(parts),14)):
+              h=re.search(r'href="([^"]+\.html)"',parts[i])
+              if h and h.group(1) in imgs and 'card-photo' not in parts[i][:200]:
+                  parts[i]='<img class="card-photo" src="'+imgs[h.group(1)]+'" alt="" loading="lazy">'+parts[i]; added+=1
+          s='<div class="post-card">'.join(parts)
+          print('cards',len(parts)-1,'photos added',added)
+          write(bp,s)
+          for p in glob.glob('**/*.html',recursive=True)+glob.glob('**/*.js',recursive=True):
+              if '30-day' in read(p): print('30-day in',p,read(p).count('30-day'))
+          if os.path.exists('.github/workflows/cleanup3.yml'): os.remove('.github/workflows/cleanup3.yml')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "chishti-office"
+          git config user.email "actions@github.com"
+          git add -A
+          git status --short
+          git commit -m "Add blog card photos, remove ad CSS" || echo "nothing"
+          git push
