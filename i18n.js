@@ -185,7 +185,7 @@
       ab_li4: '<strong>WhatsApp support</strong> — Real help in Urdu or English, from the team that built the software',
       ab_li5: '<strong>Free guide book</strong> — Learn every feature step by step',
       ab_how_h: 'How We Work',
-      ab_p6: 'Three principles guide everything we build. <strong>Your data is yours</strong> — shop data stays on your own computer, never held hostage on our servers. <strong>Simple beats fancy</strong> — if a shop\'s staff cannot use a feature without training, we redesign it. <strong>Honest pricing</strong> — one payment, yours forever; plans from $90 to $545 depending on shop size, with monthly, yearly or lifetime and no hidden charges.',
+      ab_p6: 'Three principles guide everything we build. <strong>Your data is yours</strong> — shop data stays on your own computer, never held hostage on our servers. <strong>Simple beats fancy</strong> — if a shop\'s staff cannot use a feature without training, we redesign it. <strong>Honest pricing</strong> — plans from Rs 2,000/month, Rs 10,000/year or Rs 25,000 lifetime depending on shop type, with monthly, yearly or lifetime and no hidden charges.',
       ab_mission_h: 'Our Mission',
       ab_p7: 'To bring modern technology to every small shop — so no shopkeeper anywhere ever loses money to poor records again.',
       ab_contact_h: 'Contact',
